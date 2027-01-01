@@ -1,0 +1,2903 @@
+[
+  {
+    "latency_sec": 0.32903466599964304,
+    "tables": 2,
+    "columns": 5,
+    "statement_read_ratio": 0.6,
+    "transaction_id": "chbenchmark-calibration-1-64",
+    "business_intent": "Reconcile stock order counts with recorded order-line supply for the selected item cohort.",
+    "table_names": [
+      "order_line",
+      "stock"
+    ],
+    "column_names": [
+      "order_line.ol_i_id",
+      "order_line.ol_supply_w_id",
+      "stock.s_i_id",
+      "stock.s_order_cnt",
+      "stock.s_w_id"
+    ],
+    "statement_counts": {},
+    "sql_statements": [
+      {
+        "kind": "SELECT",
+        "sql": "SELECT s.s_w_id,s.s_i_id,s.s_order_cnt FROM chbenchmark.stock s WHERE s.s_i_id BETWEEN 1 AND 64"
+      },
+      {
+        "kind": "UPDATE",
+        "sql": "UPDATE chbenchmark.stock s SET s_order_cnt=(SELECT COUNT(*) FROM chbenchmark.order_line ol WHERE ol.ol_supply_w_id=s.s_w_id AND ol.ol_i_id=s.s_i_id) WHERE s.s_i_id BETWEEN 1 AND 64"
+      }
+    ],
+    "latency_samples_sec": [
+      0.26965387600012036,
+      0.32903466599964304,
+      0.3495444190002672
+    ],
+    "read_time_sec": 0.13832297199951427,
+    "write_time_sec": 0.18898764599998685,
+    "read_time_ratio": 0.42260459756831076,
+    "read_time_samples_sec": [
+      0.12201120499958051,
+      0.13832297199951427,
+      0.14964917399993283
+    ],
+    "write_time_samples_sec": [
+      0.14565541699994355,
+      0.18898764599998685,
+      0.19744011200054956
+    ],
+    "measured_at_utc": "2026-11-09T11:20:57.357742+00:00",
+    "database_profile": "chbenchmark_postgres",
+    "dataset_row_counts": {
+      "warehouse": 100,
+      "item": 100000,
+      "stock": 10000000,
+      "district": 1000,
+      "customer": 3000000,
+      "history": 3000000,
+      "oorder": 3000000,
+      "new_order": 900000,
+      "order_line": 30001892,
+      "region": 5,
+      "nation": 62,
+      "supplier": 10000
+    },
+    "measurement_method": "client_wall real execution/full fetch + rollback",
+    "rollback": true,
+    "execution_profile": {
+      "provenance": {
+        "schema_sha256": "1e57c971d75f96f0e141ce5902397657a2c4f1f30eefe3b52c447c140b419137",
+        "backend": "postgres",
+        "measurement_protocol": "client_wall",
+        "dataset_id": "2b921112985349adcdf33a00cdced349f35e9f762538fb37b3070a70d05e51d6"
+      },
+      "median_read_time_ratio": 0.43115469141771445,
+      "calibration_only": true,
+      "rollback_verified": true,
+      "resource_measurement": {
+        "protocol": "linux_proc_rss_anon_rollback_v1",
+        "backend": "postgres",
+        "benchmark": "chbenchmark",
+        "transaction_id": "chbenchmark-calibration-1-64",
+        "dataset_id": "2b921112985349adcdf33a00cdced349f35e9f762538fb37b3070a70d05e51d6",
+        "dataset_row_counts": {
+          "warehouse": 100,
+          "item": 100000,
+          "stock": 10000000,
+          "district": 1000,
+          "customer": 3000000,
+          "history": 3000000,
+          "oorder": 3000000,
+          "new_order": 900000,
+          "order_line": 30001892,
+          "region": 5,
+          "nation": 62,
+          "supplier": 10000
+        },
+        "same_row_counts_as_original_history": true,
+        "cpu_scope": "postgresql_connection_backend",
+        "memory_scope": "postgresql_connection_backend",
+        "memory_field": "RssAnon",
+        "memory_mean": "sum of all active RssAnon samples divided by sample count",
+        "wall_window": "BEGIN through acknowledged ROLLBACK, including full result fetch",
+        "sampling_interval_requested_ms": 1.0,
+        "post_warm_idle_sample_sec": 0.25,
+        "warmup_rollbacks_per_instance": 1,
+        "min_measured_wall_sec_per_instance": 0.75,
+        "statement_timeout_sec": 180,
+        "fetch_batch_rows": 4096,
+        "requested_instances": [
+          1,
+          2,
+          3
+        ],
+        "status": "MEASURED",
+        "trials": [
+          {
+            "instance": 1,
+            "endpoint": "127.0.0.1:55450/chbenchmark",
+            "server_version": "PostgreSQL 16.9",
+            "cpu_task_start_ticks": 2622981565,
+            "rss_process_start_ticks": 2622981565,
+            "cpu_source": "schedstat",
+            "rollback_executions": 1,
+            "statement_rows": [
+              6400,
+              6400
+            ],
+            "statement_rows_consistent": true,
+            "wall_ns": 787946302,
+            "cpu_ns": 777335308,
+            "rss_anon_sample_count": 568,
+            "rss_anon_sum_kib": 1556320,
+            "rss_anon_peak_kib": 2740,
+            "idle_rss_anon_sample_count": 185,
+            "idle_rss_anon_sum_kib": 506900,
+            "sampling_interval_median_ms": 1.4118305,
+            "sampling_interval_max_ms": 1.459667,
+            "raw_samples_sha256": "2e3b0d67587d8a3180e90ce1140b87e8cf8195d69fe0d328ed5efc6264991493"
+          },
+          {
+            "instance": 2,
+            "endpoint": "127.0.0.1:55451/chbenchmark",
+            "server_version": "PostgreSQL 16.9",
+            "cpu_task_start_ticks": 2622981834,
+            "rss_process_start_ticks": 2622981834,
+            "cpu_source": "schedstat",
+            "rollback_executions": 1,
+            "statement_rows": [
+              6400,
+              6400
+            ],
+            "statement_rows_consistent": true,
+            "wall_ns": 789951702,
+            "cpu_ns": 778119729,
+            "rss_anon_sample_count": 586,
+            "rss_anon_sum_kib": 1605640,
+            "rss_anon_peak_kib": 2740,
+            "idle_rss_anon_sample_count": 191,
+            "idle_rss_anon_sum_kib": 523340,
+            "sampling_interval_median_ms": 1.369691,
+            "sampling_interval_max_ms": 1.456255,
+            "raw_samples_sha256": "d846436a9ca953834107d8704e798db823bda434ef274fb3bf18550a3894cbd4"
+          },
+          {
+            "instance": 3,
+            "endpoint": "127.0.0.1:55452/chbenchmark",
+            "server_version": "PostgreSQL 16.9",
+            "cpu_task_start_ticks": 2622982201,
+            "rss_process_start_ticks": 2622982201,
+            "cpu_source": "schedstat",
+            "rollback_executions": 1,
+            "statement_rows": [
+              6400,
+              6400
+            ],
+            "statement_rows_consistent": true,
+            "wall_ns": 783311592,
+            "cpu_ns": 769685206,
+            "rss_anon_sample_count": 564,
+            "rss_anon_sum_kib": 1545360,
+            "rss_anon_peak_kib": 2740,
+            "idle_rss_anon_sample_count": 184,
+            "idle_rss_anon_sum_kib": 504160,
+            "sampling_interval_median_ms": 1.412396,
+            "sampling_interval_max_ms": 1.485103,
+            "raw_samples_sha256": "dc5c9909a75b5cbb741b737607ece50f6f2f69c240da73640999ce48dee69c1c"
+          }
+        ],
+        "session_settings": {
+          "max_parallel_workers_per_gather": "0",
+          "jit": "off",
+          "cursor_tuple_fraction": "1.0",
+          "lock_timeout": "2000ms"
+        },
+        "executed_sql_sha256": "8e31391f6ac86a49ef3ddaaae5299bf051c97c04c977a3f9821862a506af0399",
+        "rollback_executions": 3,
+        "cpu_time_total_ns": 2325140243,
+        "transaction_wall_total_ns": 2361209596,
+        "cpu_time_mean_ms": 775.0467476666666,
+        "transaction_wall_mean_sec": 0.7870698653333333,
+        "cpu_utilization_percent_one_core": 98.47242053136226,
+        "rss_anon_sample_count": 1718,
+        "rss_anon_sum_kib": 4707320,
+        "rss_anon_mean_mib": 2.67578125,
+        "rss_anon_peak_mib": 2.67578125,
+        "post_warm_idle_rss_anon_mean_mib": 2.67578125,
+        "rss_anon_mean_minus_idle_mib": 0.0,
+        "measured_at_utc": "2026-11-15T14:36:08.224668+00:00",
+        "replay_timing": {
+          "latency_mean_sec_excluding_rollback": 0.7863000033333334,
+          "read_time_ratio": 0.46941289773370287,
+          "read_time_total_ns": 1105831256,
+          "write_time_total_ns": 1249943929,
+          "definition": "same executions as resource samples; read ratio based on full-fetch statement wall time"
+        }
+      }
+    },
+    "refresh_metadata": {},
+    "semantic_evaluation": {},
+    "business_closure": {},
+    "repair_metadata": {},
+    "execution_evidence": {
+      "status": "SUCCESS",
+      "latency_sec": 0.32903466599964304,
+      "statement_execution_sum_sec": 0.3273106179995011,
+      "statement_latencies_sec": [
+        0.13832297199951427,
+        0.18898764599998685
+      ],
+      "statement_kinds": [
+        "SELECT",
+        "UPDATE"
+      ],
+      "statement_actual_rows": [
+        6400,
+        6400
+      ],
+      "statement_returned_rows": [
+        6400,
+        0
+      ],
+      "statement_write_input_rows": [
+        null,
+        6400
+      ],
+      "statement_work_metrics": [
+        {
+          "actual_rows_total": 0,
+          "shared_blocks_total": 0,
+          "temp_blocks_total": 0,
+          "work_index": 1.0
+        },
+        {
+          "actual_rows_total": 0,
+          "shared_blocks_total": 0,
+          "temp_blocks_total": 0,
+          "work_index": 1.0
+        }
+      ],
+      "read_execution_sec": 0.13832297199951427,
+      "write_execution_sec": 0.18898764599998685,
+      "actual_read_time_ratio": 0.42260459756831076,
+      "work_metrics": {
+        "actual_rows_total": 12800,
+        "work_index": 12800.0,
+        "shared_blocks_total": 0,
+        "temp_blocks_total": 0,
+        "block_counters_available": false
+      },
+      "plans": [
+        {
+          "Plan": {
+            "Node Type": "Index Scan",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Scan Direction": "Forward",
+            "Index Name": "stock_pkey",
+            "Relation Name": "stock",
+            "Alias": "s",
+            "Startup Cost": 0.43,
+            "Total Cost": 222814.27,
+            "Plan Rows": 5847,
+            "Plan Width": 12,
+            "Index Cond": "((s_i_id >= 1) AND (s_i_id <= 64))"
+          }
+        },
+        {
+          "Plan": {
+            "Node Type": "ModifyTable",
+            "Operation": "Update",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "stock",
+            "Alias": "s",
+            "Startup Cost": 0.43,
+            "Total Cost": 272616.09,
+            "Plan Rows": 0,
+            "Plan Width": 0,
+            "Plans": [
+              {
+                "Node Type": "Index Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Scan Direction": "Forward",
+                "Index Name": "stock_pkey",
+                "Relation Name": "stock",
+                "Alias": "s",
+                "Startup Cost": 0.43,
+                "Total Cost": 272616.09,
+                "Plan Rows": 5847,
+                "Plan Width": 10,
+                "Index Cond": "((s_i_id >= 1) AND (s_i_id <= 64))",
+                "Plans": [
+                  {
+                    "Node Type": "Aggregate",
+                    "Strategy": "Plain",
+                    "Partial Mode": "Simple",
+                    "Parent Relationship": "SubPlan",
+                    "Subplan Name": "SubPlan 1",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Startup Cost": 8.51,
+                    "Total Cost": 8.52,
+                    "Plan Rows": 1,
+                    "Plan Width": 8,
+                    "Plans": [
+                      {
+                        "Node Type": "Index Only Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Scan Direction": "Forward",
+                        "Index Name": "idx_order_line_supply",
+                        "Relation Name": "order_line",
+                        "Alias": "ol",
+                        "Startup Cost": 0.44,
+                        "Total Cost": 8.5,
+                        "Plan Rows": 3,
+                        "Plan Width": 0,
+                        "Index Cond": "((ol_supply_w_id = s.s_w_id) AND (ol_i_id = s.s_i_id))"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "rollback": true,
+      "latency_definition": "client wall-clock from BEGIN through final statement; rollback excluded",
+      "read_write_time_definition": "sum of client execution+full-fetch time for SELECT / total SELECT+UPDATE time; both engines use the same protocol",
+      "audit": {
+        "statement_counts": {
+          "SELECT": 1,
+          "UPDATE": 1
+        },
+        "tables": [
+          "order_line",
+          "stock"
+        ],
+        "columns": [
+          "order_line.ol_i_id",
+          "order_line.ol_supply_w_id",
+          "stock.s_i_id",
+          "stock.s_order_cnt",
+          "stock.s_w_id"
+        ],
+        "read_columns": [
+          "order_line.ol_i_id",
+          "order_line.ol_supply_w_id",
+          "stock.s_i_id",
+          "stock.s_order_cnt",
+          "stock.s_w_id"
+        ],
+        "write_columns": [
+          "stock.s_order_cnt"
+        ],
+        "column_count": 5
+      },
+      "backend": "postgres",
+      "measurement_protocol": "client_wall",
+      "executed_sql": [
+        "SELECT s.s_w_id,s.s_i_id,s.s_order_cnt FROM chbenchmark.stock s WHERE s.s_i_id BETWEEN 1 AND 64",
+        "UPDATE chbenchmark.stock s SET s_order_cnt=(SELECT COUNT(*) FROM chbenchmark.order_line ol WHERE ol.ol_supply_w_id=s.s_w_id AND ol.ol_i_id=s.s_i_id) WHERE s.s_i_id BETWEEN 1 AND 64"
+      ],
+      "select_fetch_protocol": "streaming full result in batches of 4096; PostgreSQL cursor_tuple_fraction=1.0",
+      "row_evidence_definition": "SELECT returned rows; UPDATE matched rows; no committed writes",
+      "plans_are": "non-executing EXPLAIN collected before timing with matching session settings",
+      "requested_repetitions": 3,
+      "effective_repetitions": 3,
+      "warmup_repetitions": 1,
+      "warmup_latencies_sec": [
+        0.9680313640001259
+      ],
+      "median_latency_sec": 0.32903466599964304,
+      "median_read_time_ratio": 0.43115469141771445,
+      "measurement_aggregation": "observed sample nearest median latency; paired read/write evidence",
+      "latency_relative_spread": 0.2428028145831708,
+      "repetitions": 3,
+      "successful_repetitions": 3,
+      "validation_complete": true,
+      "budget_limited": false,
+      "latency_samples_sec": [
+        0.26965387600012036,
+        0.32903466599964304,
+        0.3495444190002672
+      ],
+      "read_execution_samples_sec": [
+        0.12201120499958051,
+        0.13832297199951427,
+        0.14964917399993283
+      ],
+      "write_execution_samples_sec": [
+        0.14565541699994355,
+        0.18898764599998685,
+        0.19744011200054956
+      ],
+      "read_time_ratio_samples": [
+        0.45583272239225053,
+        0.42260459756831076,
+        0.43115469141771445
+      ],
+      "median_work_metrics": {
+        "actual_rows_total": 12800.0,
+        "shared_blocks_total": 0.0,
+        "temp_blocks_total": 0.0,
+        "work_index": 12800.0
+      },
+      "measurement_samples": [
+        {
+          "status": "SUCCESS",
+          "latency_sec": 0.26965387600012036,
+          "statement_execution_sum_sec": 0.26766662199952407,
+          "statement_latencies_sec": [
+            0.12201120499958051,
+            0.14565541699994355
+          ],
+          "statement_kinds": [
+            "SELECT",
+            "UPDATE"
+          ],
+          "statement_actual_rows": [
+            6400,
+            6400
+          ],
+          "statement_returned_rows": [
+            6400,
+            0
+          ],
+          "statement_write_input_rows": [
+            null,
+            6400
+          ],
+          "statement_work_metrics": [
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            },
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            }
+          ],
+          "read_execution_sec": 0.12201120499958051,
+          "write_execution_sec": 0.14565541699994355,
+          "actual_read_time_ratio": 0.45583272239225053,
+          "work_metrics": {
+            "actual_rows_total": 12800,
+            "work_index": 12800.0,
+            "shared_blocks_total": 0,
+            "temp_blocks_total": 0,
+            "block_counters_available": false
+          },
+          "plans": [
+            {
+              "Plan": {
+                "Node Type": "Index Scan",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Scan Direction": "Forward",
+                "Index Name": "stock_pkey",
+                "Relation Name": "stock",
+                "Alias": "s",
+                "Startup Cost": 0.43,
+                "Total Cost": 222743.33,
+                "Plan Rows": 5843,
+                "Plan Width": 12,
+                "Index Cond": "((s_i_id >= 1) AND (s_i_id <= 64))"
+              }
+            },
+            {
+              "Plan": {
+                "Node Type": "ModifyTable",
+                "Operation": "Update",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "stock",
+                "Alias": "s",
+                "Startup Cost": 0.43,
+                "Total Cost": 272511.08,
+                "Plan Rows": 0,
+                "Plan Width": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Index Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Scan Direction": "Forward",
+                    "Index Name": "stock_pkey",
+                    "Relation Name": "stock",
+                    "Alias": "s",
+                    "Startup Cost": 0.43,
+                    "Total Cost": 272511.08,
+                    "Plan Rows": 5843,
+                    "Plan Width": 10,
+                    "Index Cond": "((s_i_id >= 1) AND (s_i_id <= 64))",
+                    "Plans": [
+                      {
+                        "Node Type": "Aggregate",
+                        "Strategy": "Plain",
+                        "Partial Mode": "Simple",
+                        "Parent Relationship": "SubPlan",
+                        "Subplan Name": "SubPlan 1",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Startup Cost": 8.51,
+                        "Total Cost": 8.52,
+                        "Plan Rows": 1,
+                        "Plan Width": 8,
+                        "Plans": [
+                          {
+                            "Node Type": "Index Only Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": false,
+                            "Async Capable": false,
+                            "Scan Direction": "Forward",
+                            "Index Name": "idx_order_line_supply",
+                            "Relation Name": "order_line",
+                            "Alias": "ol",
+                            "Startup Cost": 0.44,
+                            "Total Cost": 8.5,
+                            "Plan Rows": 3,
+                            "Plan Width": 0,
+                            "Index Cond": "((ol_supply_w_id = s.s_w_id) AND (ol_i_id = s.s_i_id))"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "rollback": true,
+          "latency_definition": "client wall-clock from BEGIN through final statement; rollback excluded",
+          "read_write_time_definition": "sum of client execution+full-fetch time for SELECT / total SELECT+UPDATE time; both engines use the same protocol",
+          "audit": {
+            "statement_counts": {
+              "SELECT": 1,
+              "UPDATE": 1
+            },
+            "tables": [
+              "order_line",
+              "stock"
+            ],
+            "columns": [
+              "order_line.ol_i_id",
+              "order_line.ol_supply_w_id",
+              "stock.s_i_id",
+              "stock.s_order_cnt",
+              "stock.s_w_id"
+            ],
+            "read_columns": [
+              "order_line.ol_i_id",
+              "order_line.ol_supply_w_id",
+              "stock.s_i_id",
+              "stock.s_order_cnt",
+              "stock.s_w_id"
+            ],
+            "write_columns": [
+              "stock.s_order_cnt"
+            ],
+            "column_count": 5
+          },
+          "backend": "postgres",
+          "measurement_protocol": "client_wall",
+          "executed_sql": [
+            "SELECT s.s_w_id,s.s_i_id,s.s_order_cnt FROM chbenchmark.stock s WHERE s.s_i_id BETWEEN 1 AND 64",
+            "UPDATE chbenchmark.stock s SET s_order_cnt=(SELECT COUNT(*) FROM chbenchmark.order_line ol WHERE ol.ol_supply_w_id=s.s_w_id AND ol.ol_i_id=s.s_i_id) WHERE s.s_i_id BETWEEN 1 AND 64"
+          ],
+          "select_fetch_protocol": "streaming full result in batches of 4096; PostgreSQL cursor_tuple_fraction=1.0",
+          "row_evidence_definition": "SELECT returned rows; UPDATE matched rows; no committed writes",
+          "plans_are": "non-executing EXPLAIN collected before timing with matching session settings"
+        },
+        {
+          "status": "SUCCESS",
+          "latency_sec": 0.32903466599964304,
+          "statement_execution_sum_sec": 0.3273106179995011,
+          "statement_latencies_sec": [
+            0.13832297199951427,
+            0.18898764599998685
+          ],
+          "statement_kinds": [
+            "SELECT",
+            "UPDATE"
+          ],
+          "statement_actual_rows": [
+            6400,
+            6400
+          ],
+          "statement_returned_rows": [
+            6400,
+            0
+          ],
+          "statement_write_input_rows": [
+            null,
+            6400
+          ],
+          "statement_work_metrics": [
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            },
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            }
+          ],
+          "read_execution_sec": 0.13832297199951427,
+          "write_execution_sec": 0.18898764599998685,
+          "actual_read_time_ratio": 0.42260459756831076,
+          "work_metrics": {
+            "actual_rows_total": 12800,
+            "work_index": 12800.0,
+            "shared_blocks_total": 0,
+            "temp_blocks_total": 0,
+            "block_counters_available": false
+          },
+          "plans": [
+            {
+              "Plan": {
+                "Node Type": "Index Scan",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Scan Direction": "Forward",
+                "Index Name": "stock_pkey",
+                "Relation Name": "stock",
+                "Alias": "s",
+                "Startup Cost": 0.43,
+                "Total Cost": 222814.27,
+                "Plan Rows": 5847,
+                "Plan Width": 12,
+                "Index Cond": "((s_i_id >= 1) AND (s_i_id <= 64))"
+              }
+            },
+            {
+              "Plan": {
+                "Node Type": "ModifyTable",
+                "Operation": "Update",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "stock",
+                "Alias": "s",
+                "Startup Cost": 0.43,
+                "Total Cost": 272616.09,
+                "Plan Rows": 0,
+                "Plan Width": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Index Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Scan Direction": "Forward",
+                    "Index Name": "stock_pkey",
+                    "Relation Name": "stock",
+                    "Alias": "s",
+                    "Startup Cost": 0.43,
+                    "Total Cost": 272616.09,
+                    "Plan Rows": 5847,
+                    "Plan Width": 10,
+                    "Index Cond": "((s_i_id >= 1) AND (s_i_id <= 64))",
+                    "Plans": [
+                      {
+                        "Node Type": "Aggregate",
+                        "Strategy": "Plain",
+                        "Partial Mode": "Simple",
+                        "Parent Relationship": "SubPlan",
+                        "Subplan Name": "SubPlan 1",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Startup Cost": 8.51,
+                        "Total Cost": 8.52,
+                        "Plan Rows": 1,
+                        "Plan Width": 8,
+                        "Plans": [
+                          {
+                            "Node Type": "Index Only Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": false,
+                            "Async Capable": false,
+                            "Scan Direction": "Forward",
+                            "Index Name": "idx_order_line_supply",
+                            "Relation Name": "order_line",
+                            "Alias": "ol",
+                            "Startup Cost": 0.44,
+                            "Total Cost": 8.5,
+                            "Plan Rows": 3,
+                            "Plan Width": 0,
+                            "Index Cond": "((ol_supply_w_id = s.s_w_id) AND (ol_i_id = s.s_i_id))"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "rollback": true,
+          "latency_definition": "client wall-clock from BEGIN through final statement; rollback excluded",
+          "read_write_time_definition": "sum of client execution+full-fetch time for SELECT / total SELECT+UPDATE time; both engines use the same protocol",
+          "audit": {
+            "statement_counts": {
+              "SELECT": 1,
+              "UPDATE": 1
+            },
+            "tables": [
+              "order_line",
+              "stock"
+            ],
+            "columns": [
+              "order_line.ol_i_id",
+              "order_line.ol_supply_w_id",
+              "stock.s_i_id",
+              "stock.s_order_cnt",
+              "stock.s_w_id"
+            ],
+            "read_columns": [
+              "order_line.ol_i_id",
+              "order_line.ol_supply_w_id",
+              "stock.s_i_id",
+              "stock.s_order_cnt",
+              "stock.s_w_id"
+            ],
+            "write_columns": [
+              "stock.s_order_cnt"
+            ],
+            "column_count": 5
+          },
+          "backend": "postgres",
+          "measurement_protocol": "client_wall",
+          "executed_sql": [
+            "SELECT s.s_w_id,s.s_i_id,s.s_order_cnt FROM chbenchmark.stock s WHERE s.s_i_id BETWEEN 1 AND 64",
+            "UPDATE chbenchmark.stock s SET s_order_cnt=(SELECT COUNT(*) FROM chbenchmark.order_line ol WHERE ol.ol_supply_w_id=s.s_w_id AND ol.ol_i_id=s.s_i_id) WHERE s.s_i_id BETWEEN 1 AND 64"
+          ],
+          "select_fetch_protocol": "streaming full result in batches of 4096; PostgreSQL cursor_tuple_fraction=1.0",
+          "row_evidence_definition": "SELECT returned rows; UPDATE matched rows; no committed writes",
+          "plans_are": "non-executing EXPLAIN collected before timing with matching session settings"
+        },
+        {
+          "status": "SUCCESS",
+          "latency_sec": 0.3495444190002672,
+          "statement_execution_sum_sec": 0.3470892860004824,
+          "statement_latencies_sec": [
+            0.14964917399993283,
+            0.19744011200054956
+          ],
+          "statement_kinds": [
+            "SELECT",
+            "UPDATE"
+          ],
+          "statement_actual_rows": [
+            6400,
+            6400
+          ],
+          "statement_returned_rows": [
+            6400,
+            0
+          ],
+          "statement_write_input_rows": [
+            null,
+            6400
+          ],
+          "statement_work_metrics": [
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            },
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            }
+          ],
+          "read_execution_sec": 0.14964917399993283,
+          "write_execution_sec": 0.19744011200054956,
+          "actual_read_time_ratio": 0.43115469141771445,
+          "work_metrics": {
+            "actual_rows_total": 12800,
+            "work_index": 12800.0,
+            "shared_blocks_total": 0,
+            "temp_blocks_total": 0,
+            "block_counters_available": false
+          },
+          "plans": [
+            {
+              "Plan": {
+                "Node Type": "Index Scan",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Scan Direction": "Forward",
+                "Index Name": "stock_pkey",
+                "Relation Name": "stock",
+                "Alias": "s",
+                "Startup Cost": 0.43,
+                "Total Cost": 222885.43,
+                "Plan Rows": 5851,
+                "Plan Width": 12,
+                "Index Cond": "((s_i_id >= 1) AND (s_i_id <= 64))"
+              }
+            },
+            {
+              "Plan": {
+                "Node Type": "ModifyTable",
+                "Operation": "Update",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "stock",
+                "Alias": "s",
+                "Startup Cost": 0.43,
+                "Total Cost": 272721.32,
+                "Plan Rows": 0,
+                "Plan Width": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Index Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Scan Direction": "Forward",
+                    "Index Name": "stock_pkey",
+                    "Relation Name": "stock",
+                    "Alias": "s",
+                    "Startup Cost": 0.43,
+                    "Total Cost": 272721.32,
+                    "Plan Rows": 5851,
+                    "Plan Width": 10,
+                    "Index Cond": "((s_i_id >= 1) AND (s_i_id <= 64))",
+                    "Plans": [
+                      {
+                        "Node Type": "Aggregate",
+                        "Strategy": "Plain",
+                        "Partial Mode": "Simple",
+                        "Parent Relationship": "SubPlan",
+                        "Subplan Name": "SubPlan 1",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Startup Cost": 8.51,
+                        "Total Cost": 8.52,
+                        "Plan Rows": 1,
+                        "Plan Width": 8,
+                        "Plans": [
+                          {
+                            "Node Type": "Index Only Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": false,
+                            "Async Capable": false,
+                            "Scan Direction": "Forward",
+                            "Index Name": "idx_order_line_supply",
+                            "Relation Name": "order_line",
+                            "Alias": "ol",
+                            "Startup Cost": 0.44,
+                            "Total Cost": 8.5,
+                            "Plan Rows": 3,
+                            "Plan Width": 0,
+                            "Index Cond": "((ol_supply_w_id = s.s_w_id) AND (ol_i_id = s.s_i_id))"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "rollback": true,
+          "latency_definition": "client wall-clock from BEGIN through final statement; rollback excluded",
+          "read_write_time_definition": "sum of client execution+full-fetch time for SELECT / total SELECT+UPDATE time; both engines use the same protocol",
+          "audit": {
+            "statement_counts": {
+              "SELECT": 1,
+              "UPDATE": 1
+            },
+            "tables": [
+              "order_line",
+              "stock"
+            ],
+            "columns": [
+              "order_line.ol_i_id",
+              "order_line.ol_supply_w_id",
+              "stock.s_i_id",
+              "stock.s_order_cnt",
+              "stock.s_w_id"
+            ],
+            "read_columns": [
+              "order_line.ol_i_id",
+              "order_line.ol_supply_w_id",
+              "stock.s_i_id",
+              "stock.s_order_cnt",
+              "stock.s_w_id"
+            ],
+            "write_columns": [
+              "stock.s_order_cnt"
+            ],
+            "column_count": 5
+          },
+          "backend": "postgres",
+          "measurement_protocol": "client_wall",
+          "executed_sql": [
+            "SELECT s.s_w_id,s.s_i_id,s.s_order_cnt FROM chbenchmark.stock s WHERE s.s_i_id BETWEEN 1 AND 64",
+            "UPDATE chbenchmark.stock s SET s_order_cnt=(SELECT COUNT(*) FROM chbenchmark.order_line ol WHERE ol.ol_supply_w_id=s.s_w_id AND ol.ol_i_id=s.s_i_id) WHERE s.s_i_id BETWEEN 1 AND 64"
+          ],
+          "select_fetch_protocol": "streaming full result in batches of 4096; PostgreSQL cursor_tuple_fraction=1.0",
+          "row_evidence_definition": "SELECT returned rows; UPDATE matched rows; no committed writes",
+          "plans_are": "non-executing EXPLAIN collected before timing with matching session settings"
+        }
+      ],
+      "measurement_stability": {
+        "sample_count": 3,
+        "latency_relative_spread": 0.2428028145831708,
+        "read_ratio_spread": 0.033228124823939775,
+        "plan_shape_changed": false,
+        "plan_estimates_changed": true,
+        "calibration_reliable": false
+      },
+      "work_quality": {
+        "effective_work": true,
+        "reason": "measured row-producing work is present",
+        "read_actual_rows": 6400.0,
+        "write_actual_rows": 6400.0,
+        "nonzero_statement_count": 2,
+        "select_statement_count": 1,
+        "update_statement_count": 1,
+        "write_input_rows": 6400,
+        "empty_write_input": false
+      }
+    },
+    "score": {},
+    "target_latency_sec": null,
+    "target_read_time_ratio": null
+  },
+  {
+    "latency_sec": 0.5114062339998782,
+    "tables": 2,
+    "columns": 5,
+    "statement_read_ratio": 0.6,
+    "transaction_id": "chbenchmark-calibration-1-128",
+    "business_intent": "Reconcile stock order counts with recorded order-line supply for the selected item cohort.",
+    "table_names": [
+      "order_line",
+      "stock"
+    ],
+    "column_names": [
+      "order_line.ol_i_id",
+      "order_line.ol_supply_w_id",
+      "stock.s_i_id",
+      "stock.s_order_cnt",
+      "stock.s_w_id"
+    ],
+    "statement_counts": {},
+    "sql_statements": [
+      {
+        "kind": "SELECT",
+        "sql": "SELECT s.s_w_id,s.s_i_id,s.s_order_cnt FROM chbenchmark.stock s WHERE s.s_i_id BETWEEN 1 AND 128"
+      },
+      {
+        "kind": "UPDATE",
+        "sql": "UPDATE chbenchmark.stock s SET s_order_cnt=(SELECT COUNT(*) FROM chbenchmark.order_line ol WHERE ol.ol_supply_w_id=s.s_w_id AND ol.ol_i_id=s.s_i_id) WHERE s.s_i_id BETWEEN 1 AND 128"
+      }
+    ],
+    "latency_samples_sec": [
+      0.49422618500011595,
+      0.5118155549998846,
+      0.5114062339998782
+    ],
+    "read_time_sec": 0.21359963000031712,
+    "write_time_sec": 0.29534300999966945,
+    "read_time_ratio": 0.4196929343556727,
+    "read_time_samples_sec": [
+      0.18950622600004863,
+      0.22148010000000795,
+      0.21359963000031712
+    ],
+    "write_time_samples_sec": [
+      0.3027118800000608,
+      0.28776524500062806,
+      0.29534300999966945
+    ],
+    "measured_at_utc": "2026-11-09T11:21:01.108705+00:00",
+    "database_profile": "chbenchmark_postgres",
+    "dataset_row_counts": {
+      "warehouse": 100,
+      "item": 100000,
+      "stock": 10000000,
+      "district": 1000,
+      "customer": 3000000,
+      "history": 3000000,
+      "oorder": 3000000,
+      "new_order": 900000,
+      "order_line": 30001892,
+      "region": 5,
+      "nation": 62,
+      "supplier": 10000
+    },
+    "measurement_method": "client_wall real execution/full fetch + rollback",
+    "rollback": true,
+    "execution_profile": {
+      "provenance": {
+        "schema_sha256": "1e57c971d75f96f0e141ce5902397657a2c4f1f30eefe3b52c447c140b419137",
+        "backend": "postgres",
+        "measurement_protocol": "client_wall",
+        "dataset_id": "2b921112985349adcdf33a00cdced349f35e9f762538fb37b3070a70d05e51d6"
+      },
+      "median_read_time_ratio": 0.4196929343556727,
+      "calibration_only": true,
+      "rollback_verified": true,
+      "resource_measurement": {
+        "protocol": "linux_proc_rss_anon_rollback_v1",
+        "backend": "postgres",
+        "benchmark": "chbenchmark",
+        "transaction_id": "chbenchmark-calibration-1-128",
+        "dataset_id": "2b921112985349adcdf33a00cdced349f35e9f762538fb37b3070a70d05e51d6",
+        "dataset_row_counts": {
+          "warehouse": 100,
+          "item": 100000,
+          "stock": 10000000,
+          "district": 1000,
+          "customer": 3000000,
+          "history": 3000000,
+          "oorder": 3000000,
+          "new_order": 900000,
+          "order_line": 30001892,
+          "region": 5,
+          "nation": 62,
+          "supplier": 10000
+        },
+        "same_row_counts_as_original_history": true,
+        "cpu_scope": "postgresql_connection_backend",
+        "memory_scope": "postgresql_connection_backend",
+        "memory_field": "RssAnon",
+        "memory_mean": "sum of all active RssAnon samples divided by sample count",
+        "wall_window": "BEGIN through acknowledged ROLLBACK, including full result fetch",
+        "sampling_interval_requested_ms": 1.0,
+        "post_warm_idle_sample_sec": 0.25,
+        "warmup_rollbacks_per_instance": 1,
+        "min_measured_wall_sec_per_instance": 0.75,
+        "statement_timeout_sec": 180,
+        "fetch_batch_rows": 4096,
+        "requested_instances": [
+          1,
+          2,
+          3
+        ],
+        "status": "MEASURED",
+        "trials": [
+          {
+            "instance": 1,
+            "endpoint": "127.0.0.1:55450/chbenchmark",
+            "server_version": "PostgreSQL 16.9",
+            "connection_id": 1456,
+            "cpu_task_start_ticks": 2623005590,
+            "rss_process_start_ticks": 2623005590,
+            "cpu_source": "schedstat",
+            "rollback_executions": 1,
+            "statement_rows": [
+              12800,
+              12800
+            ],
+            "statement_rows_consistent": true,
+            "wall_ns": 885600771,
+            "cpu_ns": 867083282,
+            "rss_anon_sample_count": 640,
+            "rss_anon_sum_kib": 1753600,
+            "rss_anon_peak_kib": 2740,
+            "idle_rss_anon_sample_count": 184,
+            "idle_rss_anon_sum_kib": 504160,
+            "sampling_interval_median_ms": 1.4100065,
+            "sampling_interval_max_ms": 1.489749,
+            "raw_samples_sha256": "43f7f9218db4a787c994125d23274a7a74dc32e0ae58ba35c25c723e6d49b681"
+          },
+          {
+            "instance": 2,
+            "endpoint": "127.0.0.1:55451/chbenchmark",
+            "server_version": "PostgreSQL 16.9",
+            "connection_id": 1450,
+            "cpu_task_start_ticks": 2623005814,
+            "rss_process_start_ticks": 2623005814,
+            "cpu_source": "schedstat",
+            "rollback_executions": 1,
+            "statement_rows": [
+              12800,
+              12800
+            ],
+            "statement_rows_consistent": true,
+            "wall_ns": 866375911,
+            "cpu_ns": 851128523,
+            "rss_anon_sample_count": 627,
+            "rss_anon_sum_kib": 1717980,
+            "rss_anon_peak_kib": 2740,
+            "idle_rss_anon_sample_count": 184,
+            "idle_rss_anon_sum_kib": 504160,
+            "sampling_interval_median_ms": 1.4051809999999998,
+            "sampling_interval_max_ms": 1.516711,
+            "raw_samples_sha256": "044b64397b31378857a9fc596479e8b6e8b1572f3bc290fec0ea1d36878eec85"
+          },
+          {
+            "instance": 3,
+            "endpoint": "127.0.0.1:55452/chbenchmark",
+            "server_version": "PostgreSQL 16.9",
+            "connection_id": 1447,
+            "cpu_task_start_ticks": 2623006045,
+            "rss_process_start_ticks": 2623006045,
+            "cpu_source": "schedstat",
+            "rollback_executions": 1,
+            "statement_rows": [
+              12800,
+              12800
+            ],
+            "statement_rows_consistent": true,
+            "wall_ns": 888569968,
+            "cpu_ns": 875540241,
+            "rss_anon_sample_count": 732,
+            "rss_anon_sum_kib": 2005680,
+            "rss_anon_peak_kib": 2740,
+            "idle_rss_anon_sample_count": 208,
+            "idle_rss_anon_sum_kib": 569920,
+            "sampling_interval_median_ms": 1.212697,
+            "sampling_interval_max_ms": 1.475343,
+            "raw_samples_sha256": "6c5ccffab8a82c723e2d743ee57e43d8b78ab616e5a68196bc94a3f7f75cbb5d"
+          }
+        ],
+        "session_settings": {
+          "max_parallel_workers_per_gather": "0",
+          "jit": "off",
+          "cursor_tuple_fraction": "1.0",
+          "lock_timeout": "2000ms"
+        },
+        "executed_sql_sha256": "ca319c7f90f7711d4606e4e6bb5651e6f7694014c1df88dcddd3cc316bfdf49c",
+        "rollback_executions": 3,
+        "cpu_time_total_ns": 2593752046,
+        "transaction_wall_total_ns": 2640546650,
+        "cpu_time_mean_ms": 864.5840153333334,
+        "transaction_wall_mean_sec": 0.8801822166666666,
+        "cpu_utilization_percent_one_core": 98.2278440716054,
+        "rss_anon_sample_count": 1999,
+        "rss_anon_sum_kib": 5477260,
+        "rss_anon_mean_mib": 2.67578125,
+        "rss_anon_peak_mib": 2.67578125,
+        "post_warm_idle_rss_anon_mean_mib": 2.67578125,
+        "rss_anon_mean_minus_idle_mib": 0.0,
+        "measured_at_utc": "2026-11-15T14:40:04.994881+00:00",
+        "replay_timing": {
+          "latency_mean_sec_excluding_rollback": 0.8795410103333334,
+          "read_time_ratio": 0.44231887258906977,
+          "read_time_total_ns": 1166074637,
+          "write_time_total_ns": 1470201383,
+          "definition": "same executions as resource samples; read ratio based on full-fetch statement wall time"
+        }
+      }
+    },
+    "refresh_metadata": {},
+    "semantic_evaluation": {},
+    "business_closure": {},
+    "repair_metadata": {},
+    "execution_evidence": {
+      "status": "SUCCESS",
+      "latency_sec": 0.5114062339998782,
+      "statement_execution_sum_sec": 0.5089426399999866,
+      "statement_latencies_sec": [
+        0.21359963000031712,
+        0.29534300999966945
+      ],
+      "statement_kinds": [
+        "SELECT",
+        "UPDATE"
+      ],
+      "statement_actual_rows": [
+        12800,
+        12800
+      ],
+      "statement_returned_rows": [
+        12800,
+        0
+      ],
+      "statement_write_input_rows": [
+        null,
+        12800
+      ],
+      "statement_work_metrics": [
+        {
+          "actual_rows_total": 0,
+          "shared_blocks_total": 0,
+          "temp_blocks_total": 0,
+          "work_index": 1.0
+        },
+        {
+          "actual_rows_total": 0,
+          "shared_blocks_total": 0,
+          "temp_blocks_total": 0,
+          "work_index": 1.0
+        }
+      ],
+      "read_execution_sec": 0.21359963000031712,
+      "write_execution_sec": 0.29534300999966945,
+      "actual_read_time_ratio": 0.4196929343556727,
+      "work_metrics": {
+        "actual_rows_total": 25600,
+        "work_index": 25600.0,
+        "shared_blocks_total": 0,
+        "temp_blocks_total": 0,
+        "block_counters_available": false
+      },
+      "plans": [
+        {
+          "Plan": {
+            "Node Type": "Index Scan",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Scan Direction": "Forward",
+            "Index Name": "stock_pkey",
+            "Relation Name": "stock",
+            "Alias": "s",
+            "Startup Cost": 0.43,
+            "Total Cost": 235562.34,
+            "Plan Rows": 12785,
+            "Plan Width": 12,
+            "Index Cond": "((s_i_id >= 1) AND (s_i_id <= 128))"
+          }
+        },
+        {
+          "Plan": {
+            "Node Type": "ModifyTable",
+            "Operation": "Update",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "stock",
+            "Alias": "s",
+            "Startup Cost": 0.43,
+            "Total Cost": 344458.58,
+            "Plan Rows": 0,
+            "Plan Width": 0,
+            "Plans": [
+              {
+                "Node Type": "Index Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Scan Direction": "Forward",
+                "Index Name": "stock_pkey",
+                "Relation Name": "stock",
+                "Alias": "s",
+                "Startup Cost": 0.43,
+                "Total Cost": 344458.58,
+                "Plan Rows": 12785,
+                "Plan Width": 10,
+                "Index Cond": "((s_i_id >= 1) AND (s_i_id <= 128))",
+                "Plans": [
+                  {
+                    "Node Type": "Aggregate",
+                    "Strategy": "Plain",
+                    "Partial Mode": "Simple",
+                    "Parent Relationship": "SubPlan",
+                    "Subplan Name": "SubPlan 1",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Startup Cost": 8.51,
+                    "Total Cost": 8.52,
+                    "Plan Rows": 1,
+                    "Plan Width": 8,
+                    "Plans": [
+                      {
+                        "Node Type": "Index Only Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Scan Direction": "Forward",
+                        "Index Name": "idx_order_line_supply",
+                        "Relation Name": "order_line",
+                        "Alias": "ol",
+                        "Startup Cost": 0.44,
+                        "Total Cost": 8.5,
+                        "Plan Rows": 3,
+                        "Plan Width": 0,
+                        "Index Cond": "((ol_supply_w_id = s.s_w_id) AND (ol_i_id = s.s_i_id))"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "rollback": true,
+      "latency_definition": "client wall-clock from BEGIN through final statement; rollback excluded",
+      "read_write_time_definition": "sum of client execution+full-fetch time for SELECT / total SELECT+UPDATE time; both engines use the same protocol",
+      "audit": {
+        "statement_counts": {
+          "SELECT": 1,
+          "UPDATE": 1
+        },
+        "tables": [
+          "order_line",
+          "stock"
+        ],
+        "columns": [
+          "order_line.ol_i_id",
+          "order_line.ol_supply_w_id",
+          "stock.s_i_id",
+          "stock.s_order_cnt",
+          "stock.s_w_id"
+        ],
+        "read_columns": [
+          "order_line.ol_i_id",
+          "order_line.ol_supply_w_id",
+          "stock.s_i_id",
+          "stock.s_order_cnt",
+          "stock.s_w_id"
+        ],
+        "write_columns": [
+          "stock.s_order_cnt"
+        ],
+        "column_count": 5
+      },
+      "backend": "postgres",
+      "measurement_protocol": "client_wall",
+      "executed_sql": [
+        "SELECT s.s_w_id,s.s_i_id,s.s_order_cnt FROM chbenchmark.stock s WHERE s.s_i_id BETWEEN 1 AND 128",
+        "UPDATE chbenchmark.stock s SET s_order_cnt=(SELECT COUNT(*) FROM chbenchmark.order_line ol WHERE ol.ol_supply_w_id=s.s_w_id AND ol.ol_i_id=s.s_i_id) WHERE s.s_i_id BETWEEN 1 AND 128"
+      ],
+      "select_fetch_protocol": "streaming full result in batches of 4096; PostgreSQL cursor_tuple_fraction=1.0",
+      "row_evidence_definition": "SELECT returned rows; UPDATE matched rows; no committed writes",
+      "plans_are": "non-executing EXPLAIN collected before timing with matching session settings",
+      "requested_repetitions": 3,
+      "effective_repetitions": 3,
+      "warmup_repetitions": 1,
+      "warmup_latencies_sec": [
+        1.1057036009997319
+      ],
+      "median_latency_sec": 0.5114062339998782,
+      "median_read_time_ratio": 0.4196929343556727,
+      "measurement_aggregation": "observed sample nearest median latency; paired read/write evidence",
+      "latency_relative_spread": 0.03439412512083861,
+      "repetitions": 3,
+      "successful_repetitions": 3,
+      "validation_complete": true,
+      "budget_limited": false,
+      "latency_samples_sec": [
+        0.49422618500011595,
+        0.5118155549998846,
+        0.5114062339998782
+      ],
+      "read_execution_samples_sec": [
+        0.18950622600004863,
+        0.22148010000000795,
+        0.21359963000031712
+      ],
+      "write_execution_samples_sec": [
+        0.3027118800000608,
+        0.28776524500062806,
+        0.29534300999966945
+      ],
+      "read_time_ratio_samples": [
+        0.3850045816884406,
+        0.4349182612552528,
+        0.4196929343556727
+      ],
+      "median_work_metrics": {
+        "actual_rows_total": 25600.0,
+        "shared_blocks_total": 0.0,
+        "temp_blocks_total": 0.0,
+        "work_index": 25600.0
+      },
+      "measurement_samples": [
+        {
+          "status": "SUCCESS",
+          "latency_sec": 0.49422618500011595,
+          "statement_execution_sum_sec": 0.4922181060001094,
+          "statement_latencies_sec": [
+            0.18950622600004863,
+            0.3027118800000608
+          ],
+          "statement_kinds": [
+            "SELECT",
+            "UPDATE"
+          ],
+          "statement_actual_rows": [
+            12800,
+            12800
+          ],
+          "statement_returned_rows": [
+            12800,
+            0
+          ],
+          "statement_write_input_rows": [
+            null,
+            12800
+          ],
+          "statement_work_metrics": [
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            },
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            }
+          ],
+          "read_execution_sec": 0.18950622600004863,
+          "write_execution_sec": 0.3027118800000608,
+          "actual_read_time_ratio": 0.3850045816884406,
+          "work_metrics": {
+            "actual_rows_total": 25600,
+            "work_index": 25600.0,
+            "shared_blocks_total": 0,
+            "temp_blocks_total": 0,
+            "block_counters_available": false
+          },
+          "plans": [
+            {
+              "Plan": {
+                "Node Type": "Index Scan",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Scan Direction": "Forward",
+                "Index Name": "stock_pkey",
+                "Relation Name": "stock",
+                "Alias": "s",
+                "Startup Cost": 0.43,
+                "Total Cost": 235250.93,
+                "Plan Rows": 12753,
+                "Plan Width": 12,
+                "Index Cond": "((s_i_id >= 1) AND (s_i_id <= 128))"
+              }
+            },
+            {
+              "Plan": {
+                "Node Type": "ModifyTable",
+                "Operation": "Update",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "stock",
+                "Alias": "s",
+                "Startup Cost": 0.43,
+                "Total Cost": 343874.61,
+                "Plan Rows": 0,
+                "Plan Width": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Index Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Scan Direction": "Forward",
+                    "Index Name": "stock_pkey",
+                    "Relation Name": "stock",
+                    "Alias": "s",
+                    "Startup Cost": 0.43,
+                    "Total Cost": 343874.61,
+                    "Plan Rows": 12753,
+                    "Plan Width": 10,
+                    "Index Cond": "((s_i_id >= 1) AND (s_i_id <= 128))",
+                    "Plans": [
+                      {
+                        "Node Type": "Aggregate",
+                        "Strategy": "Plain",
+                        "Partial Mode": "Simple",
+                        "Parent Relationship": "SubPlan",
+                        "Subplan Name": "SubPlan 1",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Startup Cost": 8.51,
+                        "Total Cost": 8.52,
+                        "Plan Rows": 1,
+                        "Plan Width": 8,
+                        "Plans": [
+                          {
+                            "Node Type": "Index Only Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": false,
+                            "Async Capable": false,
+                            "Scan Direction": "Forward",
+                            "Index Name": "idx_order_line_supply",
+                            "Relation Name": "order_line",
+                            "Alias": "ol",
+                            "Startup Cost": 0.44,
+                            "Total Cost": 8.5,
+                            "Plan Rows": 3,
+                            "Plan Width": 0,
+                            "Index Cond": "((ol_supply_w_id = s.s_w_id) AND (ol_i_id = s.s_i_id))"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "rollback": true,
+          "latency_definition": "client wall-clock from BEGIN through final statement; rollback excluded",
+          "read_write_time_definition": "sum of client execution+full-fetch time for SELECT / total SELECT+UPDATE time; both engines use the same protocol",
+          "audit": {
+            "statement_counts": {
+              "SELECT": 1,
+              "UPDATE": 1
+            },
+            "tables": [
+              "order_line",
+              "stock"
+            ],
+            "columns": [
+              "order_line.ol_i_id",
+              "order_line.ol_supply_w_id",
+              "stock.s_i_id",
+              "stock.s_order_cnt",
+              "stock.s_w_id"
+            ],
+            "read_columns": [
+              "order_line.ol_i_id",
+              "order_line.ol_supply_w_id",
+              "stock.s_i_id",
+              "stock.s_order_cnt",
+              "stock.s_w_id"
+            ],
+            "write_columns": [
+              "stock.s_order_cnt"
+            ],
+            "column_count": 5
+          },
+          "backend": "postgres",
+          "measurement_protocol": "client_wall",
+          "executed_sql": [
+            "SELECT s.s_w_id,s.s_i_id,s.s_order_cnt FROM chbenchmark.stock s WHERE s.s_i_id BETWEEN 1 AND 128",
+            "UPDATE chbenchmark.stock s SET s_order_cnt=(SELECT COUNT(*) FROM chbenchmark.order_line ol WHERE ol.ol_supply_w_id=s.s_w_id AND ol.ol_i_id=s.s_i_id) WHERE s.s_i_id BETWEEN 1 AND 128"
+          ],
+          "select_fetch_protocol": "streaming full result in batches of 4096; PostgreSQL cursor_tuple_fraction=1.0",
+          "row_evidence_definition": "SELECT returned rows; UPDATE matched rows; no committed writes",
+          "plans_are": "non-executing EXPLAIN collected before timing with matching session settings"
+        },
+        {
+          "status": "SUCCESS",
+          "latency_sec": 0.5118155549998846,
+          "statement_execution_sum_sec": 0.509245345000636,
+          "statement_latencies_sec": [
+            0.22148010000000795,
+            0.28776524500062806
+          ],
+          "statement_kinds": [
+            "SELECT",
+            "UPDATE"
+          ],
+          "statement_actual_rows": [
+            12800,
+            12800
+          ],
+          "statement_returned_rows": [
+            12800,
+            0
+          ],
+          "statement_write_input_rows": [
+            null,
+            12800
+          ],
+          "statement_work_metrics": [
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            },
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            }
+          ],
+          "read_execution_sec": 0.22148010000000795,
+          "write_execution_sec": 0.28776524500062806,
+          "actual_read_time_ratio": 0.4349182612552528,
+          "work_metrics": {
+            "actual_rows_total": 25600,
+            "work_index": 25600.0,
+            "shared_blocks_total": 0,
+            "temp_blocks_total": 0,
+            "block_counters_available": false
+          },
+          "plans": [
+            {
+              "Plan": {
+                "Node Type": "Index Scan",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Scan Direction": "Forward",
+                "Index Name": "stock_pkey",
+                "Relation Name": "stock",
+                "Alias": "s",
+                "Startup Cost": 0.43,
+                "Total Cost": 235406.04,
+                "Plan Rows": 12769,
+                "Plan Width": 12,
+                "Index Cond": "((s_i_id >= 1) AND (s_i_id <= 128))"
+              }
+            },
+            {
+              "Plan": {
+                "Node Type": "ModifyTable",
+                "Operation": "Update",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "stock",
+                "Alias": "s",
+                "Startup Cost": 0.43,
+                "Total Cost": 344166.0,
+                "Plan Rows": 0,
+                "Plan Width": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Index Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Scan Direction": "Forward",
+                    "Index Name": "stock_pkey",
+                    "Relation Name": "stock",
+                    "Alias": "s",
+                    "Startup Cost": 0.43,
+                    "Total Cost": 344166.0,
+                    "Plan Rows": 12769,
+                    "Plan Width": 10,
+                    "Index Cond": "((s_i_id >= 1) AND (s_i_id <= 128))",
+                    "Plans": [
+                      {
+                        "Node Type": "Aggregate",
+                        "Strategy": "Plain",
+                        "Partial Mode": "Simple",
+                        "Parent Relationship": "SubPlan",
+                        "Subplan Name": "SubPlan 1",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Startup Cost": 8.51,
+                        "Total Cost": 8.52,
+                        "Plan Rows": 1,
+                        "Plan Width": 8,
+                        "Plans": [
+                          {
+                            "Node Type": "Index Only Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": false,
+                            "Async Capable": false,
+                            "Scan Direction": "Forward",
+                            "Index Name": "idx_order_line_supply",
+                            "Relation Name": "order_line",
+                            "Alias": "ol",
+                            "Startup Cost": 0.44,
+                            "Total Cost": 8.5,
+                            "Plan Rows": 3,
+                            "Plan Width": 0,
+                            "Index Cond": "((ol_supply_w_id = s.s_w_id) AND (ol_i_id = s.s_i_id))"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "rollback": true,
+          "latency_definition": "client wall-clock from BEGIN through final statement; rollback excluded",
+          "read_write_time_definition": "sum of client execution+full-fetch time for SELECT / total SELECT+UPDATE time; both engines use the same protocol",
+          "audit": {
+            "statement_counts": {
+              "SELECT": 1,
+              "UPDATE": 1
+            },
+            "tables": [
+              "order_line",
+              "stock"
+            ],
+            "columns": [
+              "order_line.ol_i_id",
+              "order_line.ol_supply_w_id",
+              "stock.s_i_id",
+              "stock.s_order_cnt",
+              "stock.s_w_id"
+            ],
+            "read_columns": [
+              "order_line.ol_i_id",
+              "order_line.ol_supply_w_id",
+              "stock.s_i_id",
+              "stock.s_order_cnt",
+              "stock.s_w_id"
+            ],
+            "write_columns": [
+              "stock.s_order_cnt"
+            ],
+            "column_count": 5
+          },
+          "backend": "postgres",
+          "measurement_protocol": "client_wall",
+          "executed_sql": [
+            "SELECT s.s_w_id,s.s_i_id,s.s_order_cnt FROM chbenchmark.stock s WHERE s.s_i_id BETWEEN 1 AND 128",
+            "UPDATE chbenchmark.stock s SET s_order_cnt=(SELECT COUNT(*) FROM chbenchmark.order_line ol WHERE ol.ol_supply_w_id=s.s_w_id AND ol.ol_i_id=s.s_i_id) WHERE s.s_i_id BETWEEN 1 AND 128"
+          ],
+          "select_fetch_protocol": "streaming full result in batches of 4096; PostgreSQL cursor_tuple_fraction=1.0",
+          "row_evidence_definition": "SELECT returned rows; UPDATE matched rows; no committed writes",
+          "plans_are": "non-executing EXPLAIN collected before timing with matching session settings"
+        },
+        {
+          "status": "SUCCESS",
+          "latency_sec": 0.5114062339998782,
+          "statement_execution_sum_sec": 0.5089426399999866,
+          "statement_latencies_sec": [
+            0.21359963000031712,
+            0.29534300999966945
+          ],
+          "statement_kinds": [
+            "SELECT",
+            "UPDATE"
+          ],
+          "statement_actual_rows": [
+            12800,
+            12800
+          ],
+          "statement_returned_rows": [
+            12800,
+            0
+          ],
+          "statement_write_input_rows": [
+            null,
+            12800
+          ],
+          "statement_work_metrics": [
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            },
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            }
+          ],
+          "read_execution_sec": 0.21359963000031712,
+          "write_execution_sec": 0.29534300999966945,
+          "actual_read_time_ratio": 0.4196929343556727,
+          "work_metrics": {
+            "actual_rows_total": 25600,
+            "work_index": 25600.0,
+            "shared_blocks_total": 0,
+            "temp_blocks_total": 0,
+            "block_counters_available": false
+          },
+          "plans": [
+            {
+              "Plan": {
+                "Node Type": "Index Scan",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Scan Direction": "Forward",
+                "Index Name": "stock_pkey",
+                "Relation Name": "stock",
+                "Alias": "s",
+                "Startup Cost": 0.43,
+                "Total Cost": 235562.34,
+                "Plan Rows": 12785,
+                "Plan Width": 12,
+                "Index Cond": "((s_i_id >= 1) AND (s_i_id <= 128))"
+              }
+            },
+            {
+              "Plan": {
+                "Node Type": "ModifyTable",
+                "Operation": "Update",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "stock",
+                "Alias": "s",
+                "Startup Cost": 0.43,
+                "Total Cost": 344458.58,
+                "Plan Rows": 0,
+                "Plan Width": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Index Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Scan Direction": "Forward",
+                    "Index Name": "stock_pkey",
+                    "Relation Name": "stock",
+                    "Alias": "s",
+                    "Startup Cost": 0.43,
+                    "Total Cost": 344458.58,
+                    "Plan Rows": 12785,
+                    "Plan Width": 10,
+                    "Index Cond": "((s_i_id >= 1) AND (s_i_id <= 128))",
+                    "Plans": [
+                      {
+                        "Node Type": "Aggregate",
+                        "Strategy": "Plain",
+                        "Partial Mode": "Simple",
+                        "Parent Relationship": "SubPlan",
+                        "Subplan Name": "SubPlan 1",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Startup Cost": 8.51,
+                        "Total Cost": 8.52,
+                        "Plan Rows": 1,
+                        "Plan Width": 8,
+                        "Plans": [
+                          {
+                            "Node Type": "Index Only Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": false,
+                            "Async Capable": false,
+                            "Scan Direction": "Forward",
+                            "Index Name": "idx_order_line_supply",
+                            "Relation Name": "order_line",
+                            "Alias": "ol",
+                            "Startup Cost": 0.44,
+                            "Total Cost": 8.5,
+                            "Plan Rows": 3,
+                            "Plan Width": 0,
+                            "Index Cond": "((ol_supply_w_id = s.s_w_id) AND (ol_i_id = s.s_i_id))"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "rollback": true,
+          "latency_definition": "client wall-clock from BEGIN through final statement; rollback excluded",
+          "read_write_time_definition": "sum of client execution+full-fetch time for SELECT / total SELECT+UPDATE time; both engines use the same protocol",
+          "audit": {
+            "statement_counts": {
+              "SELECT": 1,
+              "UPDATE": 1
+            },
+            "tables": [
+              "order_line",
+              "stock"
+            ],
+            "columns": [
+              "order_line.ol_i_id",
+              "order_line.ol_supply_w_id",
+              "stock.s_i_id",
+              "stock.s_order_cnt",
+              "stock.s_w_id"
+            ],
+            "read_columns": [
+              "order_line.ol_i_id",
+              "order_line.ol_supply_w_id",
+              "stock.s_i_id",
+              "stock.s_order_cnt",
+              "stock.s_w_id"
+            ],
+            "write_columns": [
+              "stock.s_order_cnt"
+            ],
+            "column_count": 5
+          },
+          "backend": "postgres",
+          "measurement_protocol": "client_wall",
+          "executed_sql": [
+            "SELECT s.s_w_id,s.s_i_id,s.s_order_cnt FROM chbenchmark.stock s WHERE s.s_i_id BETWEEN 1 AND 128",
+            "UPDATE chbenchmark.stock s SET s_order_cnt=(SELECT COUNT(*) FROM chbenchmark.order_line ol WHERE ol.ol_supply_w_id=s.s_w_id AND ol.ol_i_id=s.s_i_id) WHERE s.s_i_id BETWEEN 1 AND 128"
+          ],
+          "select_fetch_protocol": "streaming full result in batches of 4096; PostgreSQL cursor_tuple_fraction=1.0",
+          "row_evidence_definition": "SELECT returned rows; UPDATE matched rows; no committed writes",
+          "plans_are": "non-executing EXPLAIN collected before timing with matching session settings"
+        }
+      ],
+      "measurement_stability": {
+        "sample_count": 3,
+        "latency_relative_spread": 0.03439412512083861,
+        "read_ratio_spread": 0.0499136795668122,
+        "plan_shape_changed": false,
+        "plan_estimates_changed": true,
+        "calibration_reliable": false
+      },
+      "work_quality": {
+        "effective_work": true,
+        "reason": "measured row-producing work is present",
+        "read_actual_rows": 12800.0,
+        "write_actual_rows": 12800.0,
+        "nonzero_statement_count": 2,
+        "select_statement_count": 1,
+        "update_statement_count": 1,
+        "write_input_rows": 12800,
+        "empty_write_input": false
+      }
+    },
+    "score": {},
+    "target_latency_sec": null,
+    "target_read_time_ratio": null
+  },
+  {
+    "latency_sec": 0.64113142899987,
+    "tables": 2,
+    "columns": 5,
+    "statement_read_ratio": 0.6,
+    "transaction_id": "chbenchmark-calibration-1-256",
+    "business_intent": "Reconcile stock order counts with recorded order-line supply for the selected item cohort.",
+    "table_names": [
+      "order_line",
+      "stock"
+    ],
+    "column_names": [
+      "order_line.ol_i_id",
+      "order_line.ol_supply_w_id",
+      "stock.s_i_id",
+      "stock.s_order_cnt",
+      "stock.s_w_id"
+    ],
+    "statement_counts": {},
+    "sql_statements": [
+      {
+        "kind": "SELECT",
+        "sql": "SELECT s.s_w_id,s.s_i_id,s.s_order_cnt FROM chbenchmark.stock s WHERE s.s_i_id BETWEEN 1 AND 256"
+      },
+      {
+        "kind": "UPDATE",
+        "sql": "UPDATE chbenchmark.stock s SET s_order_cnt=(SELECT COUNT(*) FROM chbenchmark.order_line ol WHERE ol.ol_supply_w_id=s.s_w_id AND ol.ol_i_id=s.s_i_id) WHERE s.s_i_id BETWEEN 1 AND 256"
+      }
+    ],
+    "latency_samples_sec": [
+      0.48369196000021475,
+      0.64113142899987,
+      0.6441321830006927
+    ],
+    "read_time_sec": 0.24035689900028956,
+    "write_time_sec": 0.397309041999506,
+    "read_time_ratio": 0.3769323144708565,
+    "read_time_samples_sec": [
+      0.22651889300050243,
+      0.24035689900028956,
+      0.24239664800006722
+    ],
+    "write_time_samples_sec": [
+      0.25388965399997687,
+      0.397309041999506,
+      0.3990047939996657
+    ],
+    "measured_at_utc": "2026-11-09T11:21:04.537542+00:00",
+    "database_profile": "chbenchmark_postgres",
+    "dataset_row_counts": {
+      "warehouse": 100,
+      "item": 100000,
+      "stock": 10000000,
+      "district": 1000,
+      "customer": 3000000,
+      "history": 3000000,
+      "oorder": 3000000,
+      "new_order": 900000,
+      "order_line": 30001892,
+      "region": 5,
+      "nation": 62,
+      "supplier": 10000
+    },
+    "measurement_method": "client_wall real execution/full fetch + rollback",
+    "rollback": true,
+    "execution_profile": {
+      "provenance": {
+        "schema_sha256": "1e57c971d75f96f0e141ce5902397657a2c4f1f30eefe3b52c447c140b419137",
+        "backend": "postgres",
+        "measurement_protocol": "client_wall",
+        "dataset_id": "2b921112985349adcdf33a00cdced349f35e9f762538fb37b3070a70d05e51d6"
+      },
+      "median_read_time_ratio": 0.37791721709314174,
+      "calibration_only": true,
+      "rollback_verified": true,
+      "resource_measurement": {
+        "protocol": "linux_proc_rss_anon_rollback_v1",
+        "backend": "postgres",
+        "benchmark": "chbenchmark",
+        "transaction_id": "chbenchmark-calibration-1-256",
+        "dataset_id": "2b921112985349adcdf33a00cdced349f35e9f762538fb37b3070a70d05e51d6",
+        "dataset_row_counts": {
+          "warehouse": 100,
+          "item": 100000,
+          "stock": 10000000,
+          "district": 1000,
+          "customer": 3000000,
+          "history": 3000000,
+          "oorder": 3000000,
+          "new_order": 900000,
+          "order_line": 30001892,
+          "region": 5,
+          "nation": 62,
+          "supplier": 10000
+        },
+        "same_row_counts_as_original_history": true,
+        "cpu_scope": "postgresql_connection_backend",
+        "memory_scope": "postgresql_connection_backend",
+        "memory_field": "RssAnon",
+        "memory_mean": "sum of all active RssAnon samples divided by sample count",
+        "wall_window": "BEGIN through acknowledged ROLLBACK, including full result fetch",
+        "sampling_interval_requested_ms": 1.0,
+        "post_warm_idle_sample_sec": 0.25,
+        "warmup_rollbacks_per_instance": 1,
+        "min_measured_wall_sec_per_instance": 0.75,
+        "statement_timeout_sec": 180,
+        "fetch_batch_rows": 4096,
+        "requested_instances": [
+          1,
+          2,
+          3
+        ],
+        "status": "MEASURED",
+        "trials": [
+          {
+            "instance": 1,
+            "endpoint": "127.0.0.1:55450/chbenchmark",
+            "server_version": "PostgreSQL 16.9",
+            "connection_id": 1458,
+            "cpu_task_start_ticks": 2623006278,
+            "rss_process_start_ticks": 2623006278,
+            "cpu_source": "schedstat",
+            "rollback_executions": 1,
+            "statement_rows": [
+              25600,
+              25600
+            ],
+            "statement_rows_consistent": true,
+            "wall_ns": 1093977070,
+            "cpu_ns": 1071039005,
+            "rss_anon_sample_count": 894,
+            "rss_anon_sum_kib": 2449560,
+            "rss_anon_peak_kib": 2740,
+            "idle_rss_anon_sample_count": 206,
+            "idle_rss_anon_sum_kib": 564440,
+            "sampling_interval_median_ms": 1.217938,
+            "sampling_interval_max_ms": 1.449781,
+            "raw_samples_sha256": "94c69ddb336d0eb0dea26e126534778173a411a4dc70eb1ea70ff45a64a58cca"
+          },
+          {
+            "instance": 2,
+            "endpoint": "127.0.0.1:55451/chbenchmark",
+            "server_version": "PostgreSQL 16.9",
+            "connection_id": 1452,
+            "cpu_task_start_ticks": 2623006552,
+            "rss_process_start_ticks": 2623006552,
+            "cpu_source": "schedstat",
+            "rollback_executions": 1,
+            "statement_rows": [
+              25600,
+              25600
+            ],
+            "statement_rows_consistent": true,
+            "wall_ns": 793293721,
+            "cpu_ns": 761246537,
+            "rss_anon_sample_count": 650,
+            "rss_anon_sum_kib": 1781000,
+            "rss_anon_peak_kib": 2740,
+            "idle_rss_anon_sample_count": 184,
+            "idle_rss_anon_sum_kib": 504160,
+            "sampling_interval_median_ms": 1.214655,
+            "sampling_interval_max_ms": 1.44614,
+            "raw_samples_sha256": "81875dd090e14910234e23662b06b547cefb81a3c9bf60aff5517d42482022b0"
+          },
+          {
+            "instance": 3,
+            "endpoint": "127.0.0.1:55452/chbenchmark",
+            "server_version": "PostgreSQL 16.9",
+            "connection_id": 1449,
+            "cpu_task_start_ticks": 2623006795,
+            "rss_process_start_ticks": 2623006795,
+            "cpu_source": "schedstat",
+            "rollback_executions": 1,
+            "statement_rows": [
+              25600,
+              25600
+            ],
+            "statement_rows_consistent": true,
+            "wall_ns": 1034010413,
+            "cpu_ns": 1000392918,
+            "rss_anon_sample_count": 788,
+            "rss_anon_sum_kib": 2159120,
+            "rss_anon_peak_kib": 2740,
+            "idle_rss_anon_sample_count": 193,
+            "idle_rss_anon_sum_kib": 528820,
+            "sampling_interval_median_ms": 1.330819,
+            "sampling_interval_max_ms": 1.460921,
+            "raw_samples_sha256": "183c4a1468eb1bda9ed1a1bb5afb9fc4756b4e686ecc5e8f9b69a1d3ceabdc1e"
+          }
+        ],
+        "session_settings": {
+          "max_parallel_workers_per_gather": "0",
+          "jit": "off",
+          "cursor_tuple_fraction": "1.0",
+          "lock_timeout": "2000ms"
+        },
+        "executed_sql_sha256": "61b5a4fc4bf0ed2c3ccb2a54dde9e7e9eb687af4f79bd34ebe24346cf808c79d",
+        "rollback_executions": 3,
+        "cpu_time_total_ns": 2832678460,
+        "transaction_wall_total_ns": 2921281204,
+        "cpu_time_mean_ms": 944.2261533333334,
+        "transaction_wall_mean_sec": 0.9737604013333334,
+        "cpu_utilization_percent_one_core": 96.96699024117639,
+        "rss_anon_sample_count": 2332,
+        "rss_anon_sum_kib": 6389680,
+        "rss_anon_mean_mib": 2.67578125,
+        "rss_anon_peak_mib": 2.67578125,
+        "post_warm_idle_rss_anon_mean_mib": 2.67578125,
+        "rss_anon_mean_minus_idle_mib": 0.0,
+        "measured_at_utc": "2026-11-15T14:40:12.782805+00:00",
+        "replay_timing": {
+          "latency_mean_sec_excluding_rollback": 0.9733258123333334,
+          "read_time_ratio": 0.3963748537215167,
+          "read_time_total_ns": 1156298040,
+          "write_time_total_ns": 1760885099,
+          "definition": "same executions as resource samples; read ratio based on full-fetch statement wall time"
+        }
+      }
+    },
+    "refresh_metadata": {},
+    "semantic_evaluation": {},
+    "business_closure": {},
+    "repair_metadata": {},
+    "execution_evidence": {
+      "status": "SUCCESS",
+      "latency_sec": 0.64113142899987,
+      "statement_execution_sum_sec": 0.6376659409997956,
+      "statement_latencies_sec": [
+        0.24035689900028956,
+        0.397309041999506
+      ],
+      "statement_kinds": [
+        "SELECT",
+        "UPDATE"
+      ],
+      "statement_actual_rows": [
+        25600,
+        25600
+      ],
+      "statement_returned_rows": [
+        25600,
+        0
+      ],
+      "statement_write_input_rows": [
+        null,
+        25600
+      ],
+      "statement_work_metrics": [
+        {
+          "actual_rows_total": 0,
+          "shared_blocks_total": 0,
+          "temp_blocks_total": 0,
+          "work_index": 1.0
+        },
+        {
+          "actual_rows_total": 0,
+          "shared_blocks_total": 0,
+          "temp_blocks_total": 0,
+          "work_index": 1.0
+        }
+      ],
+      "read_execution_sec": 0.24035689900028956,
+      "write_execution_sec": 0.397309041999506,
+      "actual_read_time_ratio": 0.3769323144708565,
+      "work_metrics": {
+        "actual_rows_total": 51200,
+        "work_index": 51200.0,
+        "shared_blocks_total": 0,
+        "temp_blocks_total": 0,
+        "block_counters_available": false
+      },
+      "plans": [
+        {
+          "Plan": {
+            "Node Type": "Index Scan",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Scan Direction": "Forward",
+            "Index Name": "stock_pkey",
+            "Relation Name": "stock",
+            "Alias": "s",
+            "Startup Cost": 0.43,
+            "Total Cost": 260317.99,
+            "Plan Rows": 26767,
+            "Plan Width": 12,
+            "Index Cond": "((s_i_id >= 1) AND (s_i_id <= 256))"
+          }
+        },
+        {
+          "Plan": {
+            "Node Type": "ModifyTable",
+            "Operation": "Update",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "stock",
+            "Alias": "s",
+            "Startup Cost": 0.43,
+            "Total Cost": 488305.91,
+            "Plan Rows": 0,
+            "Plan Width": 0,
+            "Plans": [
+              {
+                "Node Type": "Index Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Scan Direction": "Forward",
+                "Index Name": "stock_pkey",
+                "Relation Name": "stock",
+                "Alias": "s",
+                "Startup Cost": 0.43,
+                "Total Cost": 488305.91,
+                "Plan Rows": 26767,
+                "Plan Width": 10,
+                "Index Cond": "((s_i_id >= 1) AND (s_i_id <= 256))",
+                "Plans": [
+                  {
+                    "Node Type": "Aggregate",
+                    "Strategy": "Plain",
+                    "Partial Mode": "Simple",
+                    "Parent Relationship": "SubPlan",
+                    "Subplan Name": "SubPlan 1",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Startup Cost": 8.51,
+                    "Total Cost": 8.52,
+                    "Plan Rows": 1,
+                    "Plan Width": 8,
+                    "Plans": [
+                      {
+                        "Node Type": "Index Only Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Scan Direction": "Forward",
+                        "Index Name": "idx_order_line_supply",
+                        "Relation Name": "order_line",
+                        "Alias": "ol",
+                        "Startup Cost": 0.44,
+                        "Total Cost": 8.5,
+                        "Plan Rows": 3,
+                        "Plan Width": 0,
+                        "Index Cond": "((ol_supply_w_id = s.s_w_id) AND (ol_i_id = s.s_i_id))"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "rollback": true,
+      "latency_definition": "client wall-clock from BEGIN through final statement; rollback excluded",
+      "read_write_time_definition": "sum of client execution+full-fetch time for SELECT / total SELECT+UPDATE time; both engines use the same protocol",
+      "audit": {
+        "statement_counts": {
+          "SELECT": 1,
+          "UPDATE": 1
+        },
+        "tables": [
+          "order_line",
+          "stock"
+        ],
+        "columns": [
+          "order_line.ol_i_id",
+          "order_line.ol_supply_w_id",
+          "stock.s_i_id",
+          "stock.s_order_cnt",
+          "stock.s_w_id"
+        ],
+        "read_columns": [
+          "order_line.ol_i_id",
+          "order_line.ol_supply_w_id",
+          "stock.s_i_id",
+          "stock.s_order_cnt",
+          "stock.s_w_id"
+        ],
+        "write_columns": [
+          "stock.s_order_cnt"
+        ],
+        "column_count": 5
+      },
+      "backend": "postgres",
+      "measurement_protocol": "client_wall",
+      "executed_sql": [
+        "SELECT s.s_w_id,s.s_i_id,s.s_order_cnt FROM chbenchmark.stock s WHERE s.s_i_id BETWEEN 1 AND 256",
+        "UPDATE chbenchmark.stock s SET s_order_cnt=(SELECT COUNT(*) FROM chbenchmark.order_line ol WHERE ol.ol_supply_w_id=s.s_w_id AND ol.ol_i_id=s.s_i_id) WHERE s.s_i_id BETWEEN 1 AND 256"
+      ],
+      "select_fetch_protocol": "streaming full result in batches of 4096; PostgreSQL cursor_tuple_fraction=1.0",
+      "row_evidence_definition": "SELECT returned rows; UPDATE matched rows; no committed writes",
+      "plans_are": "non-executing EXPLAIN collected before timing with matching session settings",
+      "requested_repetitions": 3,
+      "effective_repetitions": 3,
+      "warmup_repetitions": 1,
+      "warmup_latencies_sec": [
+        0.6362801610002862
+      ],
+      "median_latency_sec": 0.64113142899987,
+      "median_read_time_ratio": 0.37791721709314174,
+      "measurement_aggregation": "observed sample nearest median latency; paired read/write evidence",
+      "latency_relative_spread": 0.2502454500643589,
+      "repetitions": 3,
+      "successful_repetitions": 3,
+      "validation_complete": true,
+      "budget_limited": false,
+      "latency_samples_sec": [
+        0.48369196000021475,
+        0.64113142899987,
+        0.6441321830006927
+      ],
+      "read_execution_samples_sec": [
+        0.22651889300050243,
+        0.24035689900028956,
+        0.24239664800006722
+      ],
+      "write_execution_samples_sec": [
+        0.25388965399997687,
+        0.397309041999506,
+        0.3990047939996657
+      ],
+      "read_time_ratio_samples": [
+        0.4715130370073879,
+        0.3769323144708565,
+        0.37791721709314174
+      ],
+      "median_work_metrics": {
+        "actual_rows_total": 51200.0,
+        "shared_blocks_total": 0.0,
+        "temp_blocks_total": 0.0,
+        "work_index": 51200.0
+      },
+      "measurement_samples": [
+        {
+          "status": "SUCCESS",
+          "latency_sec": 0.48369196000021475,
+          "statement_execution_sum_sec": 0.4804085470004793,
+          "statement_latencies_sec": [
+            0.22651889300050243,
+            0.25388965399997687
+          ],
+          "statement_kinds": [
+            "SELECT",
+            "UPDATE"
+          ],
+          "statement_actual_rows": [
+            25600,
+            25600
+          ],
+          "statement_returned_rows": [
+            25600,
+            0
+          ],
+          "statement_write_input_rows": [
+            null,
+            25600
+          ],
+          "statement_work_metrics": [
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            },
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            }
+          ],
+          "read_execution_sec": 0.22651889300050243,
+          "write_execution_sec": 0.25388965399997687,
+          "actual_read_time_ratio": 0.4715130370073879,
+          "work_metrics": {
+            "actual_rows_total": 51200,
+            "work_index": 51200.0,
+            "shared_blocks_total": 0,
+            "temp_blocks_total": 0,
+            "block_counters_available": false
+          },
+          "plans": [
+            {
+              "Plan": {
+                "Node Type": "Index Scan",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Scan Direction": "Forward",
+                "Index Name": "stock_pkey",
+                "Relation Name": "stock",
+                "Alias": "s",
+                "Startup Cost": 0.43,
+                "Total Cost": 259946.86,
+                "Plan Rows": 26701,
+                "Plan Width": 12,
+                "Index Cond": "((s_i_id >= 1) AND (s_i_id <= 256))"
+              }
+            },
+            {
+              "Plan": {
+                "Node Type": "ModifyTable",
+                "Operation": "Update",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "stock",
+                "Alias": "s",
+                "Startup Cost": 0.43,
+                "Total Cost": 487372.63,
+                "Plan Rows": 0,
+                "Plan Width": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Index Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Scan Direction": "Forward",
+                    "Index Name": "stock_pkey",
+                    "Relation Name": "stock",
+                    "Alias": "s",
+                    "Startup Cost": 0.43,
+                    "Total Cost": 487372.63,
+                    "Plan Rows": 26701,
+                    "Plan Width": 10,
+                    "Index Cond": "((s_i_id >= 1) AND (s_i_id <= 256))",
+                    "Plans": [
+                      {
+                        "Node Type": "Aggregate",
+                        "Strategy": "Plain",
+                        "Partial Mode": "Simple",
+                        "Parent Relationship": "SubPlan",
+                        "Subplan Name": "SubPlan 1",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Startup Cost": 8.51,
+                        "Total Cost": 8.52,
+                        "Plan Rows": 1,
+                        "Plan Width": 8,
+                        "Plans": [
+                          {
+                            "Node Type": "Index Only Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": false,
+                            "Async Capable": false,
+                            "Scan Direction": "Forward",
+                            "Index Name": "idx_order_line_supply",
+                            "Relation Name": "order_line",
+                            "Alias": "ol",
+                            "Startup Cost": 0.44,
+                            "Total Cost": 8.5,
+                            "Plan Rows": 3,
+                            "Plan Width": 0,
+                            "Index Cond": "((ol_supply_w_id = s.s_w_id) AND (ol_i_id = s.s_i_id))"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "rollback": true,
+          "latency_definition": "client wall-clock from BEGIN through final statement; rollback excluded",
+          "read_write_time_definition": "sum of client execution+full-fetch time for SELECT / total SELECT+UPDATE time; both engines use the same protocol",
+          "audit": {
+            "statement_counts": {
+              "SELECT": 1,
+              "UPDATE": 1
+            },
+            "tables": [
+              "order_line",
+              "stock"
+            ],
+            "columns": [
+              "order_line.ol_i_id",
+              "order_line.ol_supply_w_id",
+              "stock.s_i_id",
+              "stock.s_order_cnt",
+              "stock.s_w_id"
+            ],
+            "read_columns": [
+              "order_line.ol_i_id",
+              "order_line.ol_supply_w_id",
+              "stock.s_i_id",
+              "stock.s_order_cnt",
+              "stock.s_w_id"
+            ],
+            "write_columns": [
+              "stock.s_order_cnt"
+            ],
+            "column_count": 5
+          },
+          "backend": "postgres",
+          "measurement_protocol": "client_wall",
+          "executed_sql": [
+            "SELECT s.s_w_id,s.s_i_id,s.s_order_cnt FROM chbenchmark.stock s WHERE s.s_i_id BETWEEN 1 AND 256",
+            "UPDATE chbenchmark.stock s SET s_order_cnt=(SELECT COUNT(*) FROM chbenchmark.order_line ol WHERE ol.ol_supply_w_id=s.s_w_id AND ol.ol_i_id=s.s_i_id) WHERE s.s_i_id BETWEEN 1 AND 256"
+          ],
+          "select_fetch_protocol": "streaming full result in batches of 4096; PostgreSQL cursor_tuple_fraction=1.0",
+          "row_evidence_definition": "SELECT returned rows; UPDATE matched rows; no committed writes",
+          "plans_are": "non-executing EXPLAIN collected before timing with matching session settings"
+        },
+        {
+          "status": "SUCCESS",
+          "latency_sec": 0.64113142899987,
+          "statement_execution_sum_sec": 0.6376659409997956,
+          "statement_latencies_sec": [
+            0.24035689900028956,
+            0.397309041999506
+          ],
+          "statement_kinds": [
+            "SELECT",
+            "UPDATE"
+          ],
+          "statement_actual_rows": [
+            25600,
+            25600
+          ],
+          "statement_returned_rows": [
+            25600,
+            0
+          ],
+          "statement_write_input_rows": [
+            null,
+            25600
+          ],
+          "statement_work_metrics": [
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            },
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            }
+          ],
+          "read_execution_sec": 0.24035689900028956,
+          "write_execution_sec": 0.397309041999506,
+          "actual_read_time_ratio": 0.3769323144708565,
+          "work_metrics": {
+            "actual_rows_total": 51200,
+            "work_index": 51200.0,
+            "shared_blocks_total": 0,
+            "temp_blocks_total": 0,
+            "block_counters_available": false
+          },
+          "plans": [
+            {
+              "Plan": {
+                "Node Type": "Index Scan",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Scan Direction": "Forward",
+                "Index Name": "stock_pkey",
+                "Relation Name": "stock",
+                "Alias": "s",
+                "Startup Cost": 0.43,
+                "Total Cost": 260317.99,
+                "Plan Rows": 26767,
+                "Plan Width": 12,
+                "Index Cond": "((s_i_id >= 1) AND (s_i_id <= 256))"
+              }
+            },
+            {
+              "Plan": {
+                "Node Type": "ModifyTable",
+                "Operation": "Update",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "stock",
+                "Alias": "s",
+                "Startup Cost": 0.43,
+                "Total Cost": 488305.91,
+                "Plan Rows": 0,
+                "Plan Width": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Index Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Scan Direction": "Forward",
+                    "Index Name": "stock_pkey",
+                    "Relation Name": "stock",
+                    "Alias": "s",
+                    "Startup Cost": 0.43,
+                    "Total Cost": 488305.91,
+                    "Plan Rows": 26767,
+                    "Plan Width": 10,
+                    "Index Cond": "((s_i_id >= 1) AND (s_i_id <= 256))",
+                    "Plans": [
+                      {
+                        "Node Type": "Aggregate",
+                        "Strategy": "Plain",
+                        "Partial Mode": "Simple",
+                        "Parent Relationship": "SubPlan",
+                        "Subplan Name": "SubPlan 1",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Startup Cost": 8.51,
+                        "Total Cost": 8.52,
+                        "Plan Rows": 1,
+                        "Plan Width": 8,
+                        "Plans": [
+                          {
+                            "Node Type": "Index Only Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": false,
+                            "Async Capable": false,
+                            "Scan Direction": "Forward",
+                            "Index Name": "idx_order_line_supply",
+                            "Relation Name": "order_line",
+                            "Alias": "ol",
+                            "Startup Cost": 0.44,
+                            "Total Cost": 8.5,
+                            "Plan Rows": 3,
+                            "Plan Width": 0,
+                            "Index Cond": "((ol_supply_w_id = s.s_w_id) AND (ol_i_id = s.s_i_id))"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "rollback": true,
+          "latency_definition": "client wall-clock from BEGIN through final statement; rollback excluded",
+          "read_write_time_definition": "sum of client execution+full-fetch time for SELECT / total SELECT+UPDATE time; both engines use the same protocol",
+          "audit": {
+            "statement_counts": {
+              "SELECT": 1,
+              "UPDATE": 1
+            },
+            "tables": [
+              "order_line",
+              "stock"
+            ],
+            "columns": [
+              "order_line.ol_i_id",
+              "order_line.ol_supply_w_id",
+              "stock.s_i_id",
+              "stock.s_order_cnt",
+              "stock.s_w_id"
+            ],
+            "read_columns": [
+              "order_line.ol_i_id",
+              "order_line.ol_supply_w_id",
+              "stock.s_i_id",
+              "stock.s_order_cnt",
+              "stock.s_w_id"
+            ],
+            "write_columns": [
+              "stock.s_order_cnt"
+            ],
+            "column_count": 5
+          },
+          "backend": "postgres",
+          "measurement_protocol": "client_wall",
+          "executed_sql": [
+            "SELECT s.s_w_id,s.s_i_id,s.s_order_cnt FROM chbenchmark.stock s WHERE s.s_i_id BETWEEN 1 AND 256",
+            "UPDATE chbenchmark.stock s SET s_order_cnt=(SELECT COUNT(*) FROM chbenchmark.order_line ol WHERE ol.ol_supply_w_id=s.s_w_id AND ol.ol_i_id=s.s_i_id) WHERE s.s_i_id BETWEEN 1 AND 256"
+          ],
+          "select_fetch_protocol": "streaming full result in batches of 4096; PostgreSQL cursor_tuple_fraction=1.0",
+          "row_evidence_definition": "SELECT returned rows; UPDATE matched rows; no committed writes",
+          "plans_are": "non-executing EXPLAIN collected before timing with matching session settings"
+        },
+        {
+          "status": "SUCCESS",
+          "latency_sec": 0.6441321830006927,
+          "statement_execution_sum_sec": 0.6414014419997329,
+          "statement_latencies_sec": [
+            0.24239664800006722,
+            0.3990047939996657
+          ],
+          "statement_kinds": [
+            "SELECT",
+            "UPDATE"
+          ],
+          "statement_actual_rows": [
+            25600,
+            25600
+          ],
+          "statement_returned_rows": [
+            25600,
+            0
+          ],
+          "statement_write_input_rows": [
+            null,
+            25600
+          ],
+          "statement_work_metrics": [
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            },
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            }
+          ],
+          "read_execution_sec": 0.24239664800006722,
+          "write_execution_sec": 0.3990047939996657,
+          "actual_read_time_ratio": 0.37791721709314174,
+          "work_metrics": {
+            "actual_rows_total": 51200,
+            "work_index": 51200.0,
+            "shared_blocks_total": 0,
+            "temp_blocks_total": 0,
+            "block_counters_available": false
+          },
+          "plans": [
+            {
+              "Plan": {
+                "Node Type": "Index Scan",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Scan Direction": "Forward",
+                "Index Name": "stock_pkey",
+                "Relation Name": "stock",
+                "Alias": "s",
+                "Startup Cost": 0.43,
+                "Total Cost": 260691.13,
+                "Plan Rows": 26834,
+                "Plan Width": 12,
+                "Index Cond": "((s_i_id >= 1) AND (s_i_id <= 256))"
+              }
+            },
+            {
+              "Plan": {
+                "Node Type": "ModifyTable",
+                "Operation": "Update",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "stock",
+                "Alias": "s",
+                "Startup Cost": 0.43,
+                "Total Cost": 489249.73,
+                "Plan Rows": 0,
+                "Plan Width": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Index Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Scan Direction": "Forward",
+                    "Index Name": "stock_pkey",
+                    "Relation Name": "stock",
+                    "Alias": "s",
+                    "Startup Cost": 0.43,
+                    "Total Cost": 489249.73,
+                    "Plan Rows": 26834,
+                    "Plan Width": 10,
+                    "Index Cond": "((s_i_id >= 1) AND (s_i_id <= 256))",
+                    "Plans": [
+                      {
+                        "Node Type": "Aggregate",
+                        "Strategy": "Plain",
+                        "Partial Mode": "Simple",
+                        "Parent Relationship": "SubPlan",
+                        "Subplan Name": "SubPlan 1",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Startup Cost": 8.51,
+                        "Total Cost": 8.52,
+                        "Plan Rows": 1,
+                        "Plan Width": 8,
+                        "Plans": [
+                          {
+                            "Node Type": "Index Only Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": false,
+                            "Async Capable": false,
+                            "Scan Direction": "Forward",
+                            "Index Name": "idx_order_line_supply",
+                            "Relation Name": "order_line",
+                            "Alias": "ol",
+                            "Startup Cost": 0.44,
+                            "Total Cost": 8.5,
+                            "Plan Rows": 3,
+                            "Plan Width": 0,
+                            "Index Cond": "((ol_supply_w_id = s.s_w_id) AND (ol_i_id = s.s_i_id))"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "rollback": true,
+          "latency_definition": "client wall-clock from BEGIN through final statement; rollback excluded",
+          "read_write_time_definition": "sum of client execution+full-fetch time for SELECT / total SELECT+UPDATE time; both engines use the same protocol",
+          "audit": {
+            "statement_counts": {
+              "SELECT": 1,
+              "UPDATE": 1
+            },
+            "tables": [
+              "order_line",
+              "stock"
+            ],
+            "columns": [
+              "order_line.ol_i_id",
+              "order_line.ol_supply_w_id",
+              "stock.s_i_id",
+              "stock.s_order_cnt",
+              "stock.s_w_id"
+            ],
+            "read_columns": [
+              "order_line.ol_i_id",
+              "order_line.ol_supply_w_id",
+              "stock.s_i_id",
+              "stock.s_order_cnt",
+              "stock.s_w_id"
+            ],
+            "write_columns": [
+              "stock.s_order_cnt"
+            ],
+            "column_count": 5
+          },
+          "backend": "postgres",
+          "measurement_protocol": "client_wall",
+          "executed_sql": [
+            "SELECT s.s_w_id,s.s_i_id,s.s_order_cnt FROM chbenchmark.stock s WHERE s.s_i_id BETWEEN 1 AND 256",
+            "UPDATE chbenchmark.stock s SET s_order_cnt=(SELECT COUNT(*) FROM chbenchmark.order_line ol WHERE ol.ol_supply_w_id=s.s_w_id AND ol.ol_i_id=s.s_i_id) WHERE s.s_i_id BETWEEN 1 AND 256"
+          ],
+          "select_fetch_protocol": "streaming full result in batches of 4096; PostgreSQL cursor_tuple_fraction=1.0",
+          "row_evidence_definition": "SELECT returned rows; UPDATE matched rows; no committed writes",
+          "plans_are": "non-executing EXPLAIN collected before timing with matching session settings"
+        }
+      ],
+      "measurement_stability": {
+        "sample_count": 3,
+        "latency_relative_spread": 0.2502454500643589,
+        "read_ratio_spread": 0.09458072253653138,
+        "plan_shape_changed": false,
+        "plan_estimates_changed": true,
+        "calibration_reliable": false
+      },
+      "work_quality": {
+        "effective_work": true,
+        "reason": "measured row-producing work is present",
+        "read_actual_rows": 25600.0,
+        "write_actual_rows": 25600.0,
+        "nonzero_statement_count": 2,
+        "select_statement_count": 1,
+        "update_statement_count": 1,
+        "write_input_rows": 25600,
+        "empty_write_input": false
+      }
+    },
+    "score": {},
+    "target_latency_sec": null,
+    "target_read_time_ratio": null
+  }
+]

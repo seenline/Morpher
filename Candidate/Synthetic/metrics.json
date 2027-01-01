@@ -1,0 +1,102 @@
+{
+  "T01": {
+    "latency_ms": 922.8305,
+    "cpu_util": 0.9843,
+    "memory_mib": 5.7236
+  },
+  "T02": {
+    "latency_ms": 5142.819,
+    "cpu_util": 0.983,
+    "memory_mib": 17.6665
+  },
+  "T03": {
+    "latency_ms": 4952.9511,
+    "cpu_util": 0.9654,
+    "memory_mib": 5.7974
+  },
+  "T04": {
+    "latency_ms": 4384.6767,
+    "cpu_util": 0.983,
+    "memory_mib": 13.0941
+  },
+  "T05": {
+    "latency_ms": 10447.0738,
+    "cpu_util": 0.9728,
+    "memory_mib": 6.4632
+  },
+  "T06": {
+    "latency_ms": 11065.257,
+    "cpu_util": 0.9965,
+    "memory_mib": 10.3161
+  },
+  "T07": {
+    "latency_ms": 11180.1997,
+    "cpu_util": 0.8749,
+    "memory_mib": 16.1383
+  },
+  "T08": {
+    "latency_ms": 11469.7518,
+    "cpu_util": 0.9062,
+    "memory_mib": 10.1697
+  },
+  "T09": {
+    "latency_ms": 46.8604,
+    "cpu_util": 0.7526,
+    "memory_mib": 3.9539
+  },
+  "T10": {
+    "latency_ms": 28.7647,
+    "cpu_util": 0.7485,
+    "memory_mib": 3.5234
+  },
+  "T11": {
+    "latency_ms": 983.9782,
+    "cpu_util": 0.8715,
+    "memory_mib": 24.0701
+  },
+  "T12": {
+    "latency_ms": 64.0947,
+    "cpu_util": 0.8848,
+    "memory_mib": 2.6289
+  },
+  "T13": {
+    "latency_ms": 47.7961,
+    "cpu_util": 0.9357,
+    "memory_mib": 2.6289
+  },
+  "T14": {
+    "latency_ms": 55.0282,
+    "cpu_util": 0.9355,
+    "memory_mib": 2.879
+  },
+  "T15": {
+    "latency_ms": 1756.1884,
+    "cpu_util": 0.9261,
+    "memory_mib": 8.0019
+  },
+  "T16": {
+    "latency_ms": 294.4101,
+    "cpu_util": 0.8405,
+    "memory_mib": 11.9123
+  },
+  "T17": {
+    "latency_ms": 434.3016,
+    "cpu_util": 0.8573,
+    "memory_mib": 12.1494
+  },
+  "T18": {
+    "latency_ms": 441.8569,
+    "cpu_util": 0.8857,
+    "memory_mib": 12.4011
+  },
+  "T19": {
+    "latency_ms": 394.884,
+    "cpu_util": 0.8327,
+    "memory_mib": 12.5672
+  },
+  "T20": {
+    "latency_ms": 733.7107,
+    "cpu_util": 0.6968,
+    "memory_mib": 16.6665
+  }
+}

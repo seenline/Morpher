@@ -1,0 +1,61 @@
+{
+  "latency": {
+    "focused_candidate_count": 2,
+    "focused_reasoned_candidates": 1,
+    "focused_search_probes": 8,
+    "focused_final_refinements": 2,
+    "focused_side_replans": 1,
+    "focused_structural_operations": true,
+    "focused_structural_plateau_gain": 0.05,
+    "focused_generation_thinking": "disabled",
+    "focused_review_thinking": "low",
+    "reserved_probes_per_candidate": 2,
+    "validation_max_samples": 3,
+    "measurement_warmups": 1,
+    "evidence_max_age_sec": 300,
+    "probe_warm_max_age_sec": 300,
+    "extreme_probe_target_multiple": 3,
+    "statement_timeout_sec": 180,
+    "lock_timeout_ms": 2000,
+    "max_transaction_statements": 12,
+    "optimization_stop_latency_tolerance": 0.1,
+    "read_time_ratio_tolerance": 0.05,
+    "optimization_stop_semantic_score": 0.6,
+    "generation_wall_budget_sec": 0,
+    "generation_soft_goal_sec": 300,
+    "llm_timeout_sec": 180,
+    "llm_thinking": "low",
+    "llm_max_tokens": 8192,
+    "llm_max_retries": 2,
+    "llm_retry_base_sec": 0.5,
+    "llm_retry_max_sec": 8.0
+  },
+  "resource": {
+    "initial_candidates": 2,
+    "max_replans": 8,
+    "trials_per_structure": 16,
+    "max_trials": 64,
+    "llm_requests": 64,
+    "db_executions": 1675,
+    "generation_attempts": 3,
+    "sample_interval_ms": 1.0,
+    "min_measured_sec": 0.4,
+    "min_replays": 2,
+    "max_replays": 24,
+    "statement_timeout_sec": 120.0,
+    "search_instance": 1,
+    "confirmation_instances": [
+      1,
+      1,
+      1
+    ],
+    "confirmation_replays": 3,
+    "semantic_threshold": 0.6,
+    "early_read_error_pp": 5.0,
+    "score_weights": {
+      "purpose_clarity": 0.5,
+      "purpose_diversity": 0.25,
+      "sql_diversity": 0.25
+    }
+  }
+}

@@ -1,0 +1,56 @@
+focused_review = """
+
+Judge the actual declared business contract, not a stronger imagined one. A key range may span partitions; \
+that alone is not an unbounded or incorrect operation. Read-only contextual analysis and maintenance batches \
+may have different populations when explicitly justified. They do not require an equality join between \
+separate statements. A declared complete primary key identifies the business entity; an aggregate SELECT or \
+set-based UPDATE need not explicitly read/project every key component when the predicate correctly describes \
+a batch. Do not invent missing-key SQL defects on that basis. Still reject false lifecycle claims, incorrect \
+joins, unsafe assignments and genuinely coupled scopes."""
+
+business_review = """
+Independently review this candidate. Return CompactReviewResponse containing case_judgement (meaningful, \
+score, business_intent, rejection_reason) and semantic_evaluation (semantic_strength_score, \
+semantic_strength, explanation, issues, correctness_violations). Do not accept the generator's assertions as \
+proof. First judge whether the pre-SQL case has a coherent, feasible business entity/state transition with \
+complete keys, source values, writes and invariants. Then separately verify that SQL actually implements \
+every logical operation and the full closure: correct join cardinality/composite keys, row populations, \
+aggregation grain, null behavior, assignment derivation, read/write roles, lifecycle and idempotency. Check \
+coupled scopes and whether claimed independent controls preserve the business population. Missing controls \
+limit tunability; they alone are not a business-correctness violation. Put concrete correctness defects in \
+correctness_violations; weak/decorative business utility in issues. A modest coherent and implementable case \
+may be meaningful even without high business value; do not mark meaningful=false solely for limited novelty, \
+optional controls or preferred (not required) idempotency. Score utility honestly; correctness defects remain \
+explicit rejections. Never infer latency/ratio attainment from SQL complexity or statement counts. No \
+measurement, estimate or history is needed; this semantic review can overlap rollback measurement. Output \
+concise diagnoses, not schema/history/SQL copies or a self-repair.
+CONTEXT="""
+
+early_audit = """
+
+EARLY SEMANTIC AUDIT: check these before measurement and again on final SQL. Trace each aggregate's input \
+and output grain through joins, CTEs and rollups. A one-to-many join can repeat a parent measure in SUM/AVG \
+even with complete join keys; COUNT(DISTINCT ...) elsewhere does not protect that measure, and SUM(DISTINCT \
+value) deduplicates values, not entities. Check the exact COUNT DISTINCT argument against the complete \
+composite identity within its group and predicates; fixed/grouped key components need not be repeated in the \
+argument. Summed per-group distinct counts are not a global distinct count unless the counted populations are \
+disjoint; label incidence totals honestly. Check MIN/MAX against earliest/latest or oldest/newest claims \
+using the actual expression (timestamps and ages have different ordering), including CASE/FILTER and window \
+partitions. Compare every lifecycle/invariant claim with SET expressions, source joins and guards: \
+replacement is not necessarily an increment or non-decreasing, unmatched source rows may stay unchanged, and \
+a diagnostic SELECT does not supply an assignment unless SQL consumes it. Judge the declared contract; report \
+concrete contradictions separately from weak utility. These are review questions, not automatic SQL rewrites \
+or grounds to reject valid SQL. A metadata-only repair may preserve valid SQL when it truthfully describes \
+the intended operation. """
+
+ast_caveat = """
+Syntax and declared schema facts only, not proof of join cardinality, value lineage, uniqueness, predicate \
+coverage or business correctness. Resolve source aliases/CTEs within their lexical query blocks; inspect the \
+full SQL for constructs not summarized here. Claims below are unverified."""
+
+claims_to_check = """
+Business intent, closure and invariants are already in the main review context."""
+
+scope_containment = """
+Interval containment is arithmetic only, NOT proof the full SQL predicates or business populations contain \
+one another. Judge other guards independently."""

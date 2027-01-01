@@ -1,0 +1,38 @@
+{
+  "chbenchmark-calibration-1-64": [
+    {
+      "statement_index": 0,
+      "between_index": 0,
+      "predicate": "s.s_i_id BETWEEN 1 AND 64"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 0,
+      "predicate": "s.s_i_id BETWEEN 1 AND 64"
+    }
+  ],
+  "chbenchmark-calibration-1-128": [
+    {
+      "statement_index": 0,
+      "between_index": 0,
+      "predicate": "s.s_i_id BETWEEN 1 AND 128"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 0,
+      "predicate": "s.s_i_id BETWEEN 1 AND 128"
+    }
+  ],
+  "chbenchmark-calibration-1-256": [
+    {
+      "statement_index": 0,
+      "between_index": 0,
+      "predicate": "s.s_i_id BETWEEN 1 AND 256"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 0,
+      "predicate": "s.s_i_id BETWEEN 1 AND 256"
+    }
+  ]
+}

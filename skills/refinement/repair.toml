@@ -1,0 +1,59 @@
+repair_task = """
+REPAIR THE REPORTED DEFECT BEFORE MEASUREMENT. {instruction}
+"""
+
+timeout = """
+; failed {failed_kind} at measured widths {widths}. If its width is already one, use a finer indexed entity \
+grain with leading keys fixed, or cheaper useful work. Do not repeat the same minimum-width plan. Keep the \
+already completed partner unchanged where possible."""
+
+default = """
+Correct the specific error below. Preserve valid business intent, but make the contract describe the actual \
+SQL truthfully. Do not return the same rejected proposal. """
+
+history_collision = """
+Your independently generated proposal collided with a historical signature. Generate a different business \
+operation and genuinely different physical table/column set, with useful source values or write targets. \
+Merely changing constants, aliases, range bounds or adding a decorative column is insufficient. Historical \
+sets and SQL remain unavailable. """
+
+unscalable_timeout = """
+Narrowing this workload already failed. Inspect the leading composite keys and source scans: move authorized \
+filters before the expensive join/aggregation or choose a finer indexed unit. Returning the same non-scalable \
+SQL will time out again. """
+
+scope_binding = """
+Declare all linked target/source BETWEEN predicates as bindings of the same side with identical initial \
+bounds when they represent one batch. Independent report ranges may differ; an UPDATE must not promise source \
+values outside its actually aggregated batch. """
+
+case_feasibility = '''
+
+Before proposing or accepting a case, check that its promised lifecycle is implementable
+with its exact read/write columns. Do not require the SAME row at the SAME statement
+to be both pending and completed. Distinct explicitly scoped read-only contextual
+populations, or before/after states in an ordered transition, are legal when justified.
+Check NULL states against scope_plan: sampled non-NULL
+date bounds do not imply that an undelivered population has those dates.
+Do not promise idempotent additive posting unless selected writable state provides a real
+deduplication mechanism. Deterministic reconciliation is valid only when the business
+contract permits replacing the target with a derived value. Do not invent invariants
+that the chosen columns cannot enforce. Explicit business input literals (e.g. a valid
+carrier or processing timestamp) are allowed when declared in the contract and justified;
+do not reject them solely because they are not another table column, or fabricate values
+such as a negative order ID used as a carrier. Monetary and quantity units must agree.
+Audit workload_controls as business claims, not promised runtime multipliers: a common
+batch range is ONE coupled axis even if listed for both sides. Prefer cases with a useful
+independent read diagnostic range and a legitimate write-side source-plan/batch control.
+Do not approve invented diagnostic outputs or inconsistent related UPDATE populations
+merely to make latency tuning possible. An equivalent rewrite must preserve assigned
+values, complete keys, lifecycle guards and the before/after order of statements.
+Separate the mandatory settlement read from optional read-only contextual diagnostics
+in the contract. Do not claim their populations must be equal if one is intentionally
+broader; linked UPDATEs must still settle one identical population. Idempotency=preferred
+does not silently become required: reject proven double-posting against a declared
+invariant, not an imagined promise of retry safety. When choosing a numeric range,
+leave observed-domain headroom in BOTH directions and explain what expensive source
+computation it controls. A date window already spanning the domain or a post-aggregate
+LIMIT cannot be the only proposed path to a much larger read budget.
+'''

@@ -1,0 +1,3740 @@
+[
+  {
+    "latency_sec": 0.0044050109972886276,
+    "tables": 2,
+    "columns": 5,
+    "statement_read_ratio": 0.6,
+    "transaction_id": "chbenchmark-calibration-1-64",
+    "business_intent": "Reconcile stock order counts with recorded order-line supply for the selected item cohort.",
+    "table_names": [
+      "order_line",
+      "stock"
+    ],
+    "column_names": [
+      "order_line.ol_i_id",
+      "order_line.ol_supply_w_id",
+      "stock.s_i_id",
+      "stock.s_order_cnt",
+      "stock.s_w_id"
+    ],
+    "statement_counts": {},
+    "sql_statements": [
+      {
+        "kind": "SELECT",
+        "sql": "SELECT s.s_w_id,s.s_i_id,s.s_order_cnt FROM chbenchmark.stock s WHERE s.s_i_id BETWEEN 1 AND 64"
+      },
+      {
+        "kind": "UPDATE",
+        "sql": "UPDATE chbenchmark.stock s SET s_order_cnt=(SELECT COUNT(*) FROM chbenchmark.order_line ol WHERE ol.ol_supply_w_id=s.s_w_id AND ol.ol_i_id=s.s_i_id) WHERE s.s_i_id BETWEEN 1 AND 64"
+      }
+    ],
+    "latency_samples_sec": [
+      0.009474422000494087,
+      0.0044050109972886276,
+      0.003941397000744473
+    ],
+    "read_time_sec": 0.00036267199902795255,
+    "write_time_sec": 0.003412736998143373,
+    "read_time_ratio": 0.09606164505611967,
+    "read_time_samples_sec": [
+      0.0003675110019685235,
+      0.00036267199902795255,
+      0.00030240500200306997
+    ],
+    "write_time_samples_sec": [
+      0.00829423400136875,
+      0.003412736998143373,
+      0.0030706830002600327
+    ],
+    "measured_at_utc": "2026-11-09T03:18:47.354252+00:00",
+    "database_profile": "chbenchmark_mysql",
+    "dataset_row_counts": {
+      "warehouse": 1,
+      "item": 100000,
+      "stock": 100000,
+      "district": 10,
+      "customer": 30000,
+      "history": 30000,
+      "oorder": 30000,
+      "new_order": 9000,
+      "order_line": 300040,
+      "region": 5,
+      "nation": 62,
+      "supplier": 10000
+    },
+    "measurement_method": "client_wall real execution/full fetch + rollback",
+    "rollback": true,
+    "execution_profile": {
+      "provenance": {
+        "schema_sha256": "1e57c971d75f96f0e141ce5902397657a2c4f1f30eefe3b52c447c140b419137",
+        "backend": "mysql",
+        "measurement_protocol": "client_wall",
+        "dataset_id": "05a17cbb3018e59c3ff176c6208410a3963d80888c887e452f41bf4db9b9468f"
+      },
+      "median_read_time_ratio": 0.0896522716870054,
+      "calibration_only": true,
+      "rollback_verified": true,
+      "resource_measurement": {
+        "protocol": "linux_proc_rss_anon_rollback_v1",
+        "backend": "mysql",
+        "benchmark": "chbenchmark",
+        "transaction_id": "chbenchmark-calibration-1-64",
+        "dataset_id": "2b921112985349adcdf33a00cdced349f35e9f762538fb37b3070a70d05e51d6",
+        "dataset_row_counts": {
+          "warehouse": 100,
+          "item": 100000,
+          "stock": 10000000,
+          "district": 1000,
+          "customer": 3000000,
+          "history": 3000000,
+          "oorder": 3000000,
+          "new_order": 900000,
+          "order_line": 30001892,
+          "region": 5,
+          "nation": 62,
+          "supplier": 10000
+        },
+        "same_row_counts_as_original_history": false,
+        "cpu_scope": "mysql_connection_thread",
+        "memory_scope": "entire_mysqld_process",
+        "memory_field": "RssAnon",
+        "memory_mean": "sum of all active RssAnon samples divided by sample count",
+        "wall_window": "BEGIN through acknowledged ROLLBACK, including full result fetch",
+        "sampling_interval_requested_ms": 1.0,
+        "post_warm_idle_sample_sec": 0.25,
+        "warmup_rollbacks_per_instance": 1,
+        "min_measured_wall_sec_per_instance": 0.75,
+        "statement_timeout_sec": 180,
+        "fetch_batch_rows": 4096,
+        "requested_instances": [
+          1,
+          2,
+          3
+        ],
+        "status": "MEASURED",
+        "trials": [
+          {
+            "instance": 1,
+            "endpoint": "127.0.0.1:53308/chbenchmark",
+            "server_version": "8.4.8",
+            "connection_id": 40,
+            "cpu_task_start_ticks": 2621585006,
+            "rss_process_start_ticks": 2621584104,
+            "cpu_source": "schedstat",
+            "rollback_executions": 4,
+            "statement_rows": [
+              6400,
+              6400
+            ],
+            "statement_rows_consistent": true,
+            "wall_ns": 759825515,
+            "cpu_ns": 518545111,
+            "rss_anon_sample_count": 625,
+            "rss_anon_sum_kib": 1826192500,
+            "rss_anon_peak_kib": 2921908,
+            "idle_rss_anon_sample_count": 209,
+            "idle_rss_anon_sum_kib": 610678772,
+            "sampling_interval_median_ms": 1.213821,
+            "sampling_interval_max_ms": 1.299532,
+            "raw_samples_sha256": "64a7ca377286f4a1cb7f930fabe6afa195ca7cfd436c9a258b883cfa61ebc023"
+          },
+          {
+            "instance": 2,
+            "endpoint": "127.0.0.1:53309/chbenchmark",
+            "server_version": "8.4.8",
+            "connection_id": 34,
+            "cpu_task_start_ticks": 2621585982,
+            "rss_process_start_ticks": 2621585079,
+            "cpu_source": "schedstat",
+            "rollback_executions": 4,
+            "statement_rows": [
+              6400,
+              6400
+            ],
+            "statement_rows_consistent": true,
+            "wall_ns": 764238115,
+            "cpu_ns": 522668259,
+            "rss_anon_sample_count": 627,
+            "rss_anon_sum_kib": 1833473400,
+            "rss_anon_peak_kib": 2924200,
+            "idle_rss_anon_sample_count": 208,
+            "idle_rss_anon_sum_kib": 608233600,
+            "sampling_interval_median_ms": 1.216675,
+            "sampling_interval_max_ms": 1.290559,
+            "raw_samples_sha256": "94fe34b216853158917db757f72896590cf3dc3c08b84ad8cb63e90aeafb2065"
+          },
+          {
+            "instance": 3,
+            "endpoint": "127.0.0.1:53310/chbenchmark",
+            "server_version": "8.4.8",
+            "connection_id": 34,
+            "cpu_task_start_ticks": 2621706390,
+            "rss_process_start_ticks": 2621586052,
+            "cpu_source": "schedstat",
+            "rollback_executions": 4,
+            "statement_rows": [
+              6400,
+              6400
+            ],
+            "statement_rows_consistent": true,
+            "wall_ns": 797214540,
+            "cpu_ns": 542092673,
+            "rss_anon_sample_count": 652,
+            "rss_anon_sum_kib": 1896498480,
+            "rss_anon_peak_kib": 2908740,
+            "idle_rss_anon_sample_count": 206,
+            "idle_rss_anon_sum_kib": 599200440,
+            "sampling_interval_median_ms": 1.217587,
+            "sampling_interval_max_ms": 1.423953,
+            "raw_samples_sha256": "47652b01ae9c65a750cc83075609dd9480eade09a0e0e03aca04039d3d6a9aa6"
+          }
+        ],
+        "executed_sql_sha256": "e5339fa3282afe9dde28ca8104769d195bd415092f1a1ba0c1fec4b5ac029889",
+        "rollback_executions": 12,
+        "cpu_time_total_ns": 1583306043,
+        "transaction_wall_total_ns": 2321278170,
+        "cpu_time_mean_ms": 131.94217025,
+        "transaction_wall_mean_sec": 0.1934398475,
+        "cpu_utilization_percent_one_core": 68.20837172651306,
+        "rss_anon_sample_count": 1904,
+        "rss_anon_sum_kib": 5556164380,
+        "rss_anon_mean_mib": 2849.759336840205,
+        "rss_anon_peak_mib": 2855.6640625,
+        "post_warm_idle_rss_anon_mean_mib": 2849.759336840205,
+        "rss_anon_mean_minus_idle_mib": 0.0,
+        "measured_at_utc": "2026-11-15T15:34:19.766767+00:00",
+        "replay_timing": {
+          "latency_mean_sec_excluding_rollback": 0.15320186775,
+          "read_time_ratio": 0.4875988281303811,
+          "read_time_total_ns": 893039248,
+          "write_time_total_ns": 938464842,
+          "definition": "same executions as resource samples; read ratio based on full-fetch statement wall time"
+        }
+      }
+    },
+    "refresh_metadata": {},
+    "semantic_evaluation": {},
+    "business_closure": {},
+    "repair_metadata": {},
+    "execution_evidence": {
+      "status": "SUCCESS",
+      "latency_sec": 0.0044050109972886276,
+      "statement_execution_sum_sec": 0.0037754089971713256,
+      "statement_latencies_sec": [
+        0.00036267199902795255,
+        0.003412736998143373
+      ],
+      "statement_kinds": [
+        "SELECT",
+        "UPDATE"
+      ],
+      "statement_actual_rows": [
+        64,
+        64
+      ],
+      "statement_returned_rows": [
+        64,
+        0
+      ],
+      "statement_write_input_rows": [
+        null,
+        64
+      ],
+      "statement_work_metrics": [
+        {
+          "actual_rows_total": 0,
+          "shared_blocks_total": 0,
+          "temp_blocks_total": 0,
+          "work_index": 1.0
+        },
+        {
+          "actual_rows_total": 0,
+          "shared_blocks_total": 0,
+          "temp_blocks_total": 0,
+          "work_index": 1.0
+        }
+      ],
+      "read_execution_sec": 0.00036267199902795255,
+      "write_execution_sec": 0.003412736998143373,
+      "actual_read_time_ratio": 0.09606164505611967,
+      "work_metrics": {
+        "actual_rows_total": 128,
+        "work_index": 128.0,
+        "shared_blocks_total": 0,
+        "temp_blocks_total": 0,
+        "block_counters_available": false
+      },
+      "plans": [
+        {
+          "Plan": {
+            "Node Type": "mysql:query_block",
+            "Total Cost": 29.06,
+            "Plans": [
+              {
+                "Node Type": "mysql:range",
+                "Relation Name": "s",
+                "Index Name": "s_i_id",
+                "Plan Rows": 64,
+                "Total Cost": 29.060000000000002
+              }
+            ]
+          },
+          "backend": "mysql",
+          "raw_plan": {
+            "query_block": {
+              "select_id": 1,
+              "cost_info": {
+                "query_cost": "29.06"
+              },
+              "table": {
+                "table_name": "s",
+                "access_type": "range",
+                "possible_keys": [
+                  "s_i_id"
+                ],
+                "key": "s_i_id",
+                "used_key_parts": [
+                  "s_i_id"
+                ],
+                "key_length": "4",
+                "rows_examined_per_scan": 64,
+                "rows_produced_per_join": 64,
+                "filtered": "100.00",
+                "index_condition": "(`chbenchmark`.`s`.`s_i_id` between 1 and 64)",
+                "cost_info": {
+                  "read_cost": "22.66",
+                  "eval_cost": "6.40",
+                  "prefix_cost": "29.06",
+                  "data_read_per_join": "74K"
+                },
+                "used_columns": [
+                  "s_w_id",
+                  "s_i_id",
+                  "s_order_cnt"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "Plan": {
+            "Node Type": "mysql:query_block",
+            "Plans": [
+              {
+                "Node Type": "mysql:range",
+                "Relation Name": "s",
+                "Index Name": "s_i_id",
+                "Filter": "(`chbenchmark`.`s`.`s_i_id` between 1 and 64)"
+              },
+              {
+                "Node Type": "mysql:update_value_subqueries",
+                "Plans": [
+                  {
+                    "Node Type": "mysql:query_block",
+                    "Total Cost": 0.58,
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:ref",
+                        "Relation Name": "ol",
+                        "Index Name": "ol_supply_w_id",
+                        "Plan Rows": 3,
+                        "Total Cost": 0.5800000000000001
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "backend": "mysql",
+          "raw_plan": {
+            "query_block": {
+              "select_id": 1,
+              "table": {
+                "update": true,
+                "table_name": "s",
+                "access_type": "range",
+                "possible_keys": [
+                  "s_i_id"
+                ],
+                "key": "s_i_id",
+                "used_key_parts": [
+                  "s_i_id"
+                ],
+                "key_length": "4",
+                "ref": [
+                  "const"
+                ],
+                "rows_examined_per_scan": 64,
+                "filtered": "100.00",
+                "attached_condition": "(`chbenchmark`.`s`.`s_i_id` between 1 and 64)"
+              },
+              "update_value_subqueries": [
+                {
+                  "dependent": true,
+                  "cacheable": false,
+                  "query_block": {
+                    "select_id": 2,
+                    "cost_info": {
+                      "query_cost": "0.58"
+                    },
+                    "table": {
+                      "table_name": "ol",
+                      "access_type": "ref",
+                      "possible_keys": [
+                        "ol_supply_w_id"
+                      ],
+                      "key": "ol_supply_w_id",
+                      "used_key_parts": [
+                        "ol_supply_w_id",
+                        "ol_i_id"
+                      ],
+                      "key_length": "8",
+                      "ref": [
+                        "chbenchmark.s.s_w_id",
+                        "chbenchmark.s.s_i_id"
+                      ],
+                      "rows_examined_per_scan": 3,
+                      "rows_produced_per_join": 3,
+                      "filtered": "100.00",
+                      "using_index": true,
+                      "cost_info": {
+                        "read_cost": "0.25",
+                        "eval_cost": "0.33",
+                        "prefix_cost": "0.58",
+                        "data_read_per_join": "445"
+                      },
+                      "used_columns": [
+                        "ol_i_id",
+                        "ol_supply_w_id"
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "rollback": true,
+      "latency_definition": "client wall-clock from BEGIN through final statement; rollback excluded",
+      "read_write_time_definition": "sum of client execution+full-fetch time for SELECT / total SELECT+UPDATE time; both engines use the same protocol",
+      "audit": {
+        "statement_counts": {
+          "SELECT": 1,
+          "UPDATE": 1
+        },
+        "tables": [
+          "order_line",
+          "stock"
+        ],
+        "columns": [
+          "order_line.ol_i_id",
+          "order_line.ol_supply_w_id",
+          "stock.s_i_id",
+          "stock.s_order_cnt",
+          "stock.s_w_id"
+        ],
+        "read_columns": [
+          "order_line.ol_i_id",
+          "order_line.ol_supply_w_id",
+          "stock.s_i_id",
+          "stock.s_order_cnt",
+          "stock.s_w_id"
+        ],
+        "write_columns": [
+          "stock.s_order_cnt"
+        ],
+        "column_count": 5
+      },
+      "backend": "mysql",
+      "measurement_protocol": "client_wall",
+      "executed_sql": [
+        "SELECT s.s_w_id, s.s_i_id, s.s_order_cnt FROM chbenchmark.stock AS s WHERE s.s_i_id BETWEEN 1 AND 64",
+        "UPDATE chbenchmark.stock AS s SET s_order_cnt = (SELECT COUNT(*) FROM chbenchmark.order_line AS ol WHERE ol.ol_supply_w_id = s.s_w_id AND ol.ol_i_id = s.s_i_id) WHERE s.s_i_id BETWEEN 1 AND 64"
+      ],
+      "select_fetch_protocol": "streaming full result in batches of 4096; PostgreSQL cursor_tuple_fraction=1.0",
+      "row_evidence_definition": "SELECT returned rows; UPDATE matched rows; no committed writes",
+      "plans_are": "non-executing EXPLAIN collected before timing with matching session settings",
+      "requested_repetitions": 3,
+      "effective_repetitions": 3,
+      "warmup_repetitions": 1,
+      "warmup_latencies_sec": [
+        0.03417546200216748
+      ],
+      "median_latency_sec": 0.0044050109972886276,
+      "median_read_time_ratio": 0.0896522716870054,
+      "measurement_aggregation": "observed sample nearest median latency; paired read/write evidence",
+      "latency_relative_spread": 1.2560751841834905,
+      "repetitions": 3,
+      "successful_repetitions": 3,
+      "validation_complete": true,
+      "budget_limited": false,
+      "latency_samples_sec": [
+        0.009474422000494087,
+        0.0044050109972886276,
+        0.003941397000744473
+      ],
+      "read_execution_samples_sec": [
+        0.0003675110019685235,
+        0.00036267199902795255,
+        0.00030240500200306997
+      ],
+      "write_execution_samples_sec": [
+        0.00829423400136875,
+        0.003412736998143373,
+        0.0030706830002600327
+      ],
+      "read_time_ratio_samples": [
+        0.042429210491295416,
+        0.09606164505611967,
+        0.0896522716870054
+      ],
+      "median_work_metrics": {
+        "actual_rows_total": 128.0,
+        "shared_blocks_total": 0.0,
+        "temp_blocks_total": 0.0,
+        "work_index": 128.0
+      },
+      "measurement_samples": [
+        {
+          "status": "SUCCESS",
+          "latency_sec": 0.009474422000494087,
+          "statement_execution_sum_sec": 0.008661745003337273,
+          "statement_latencies_sec": [
+            0.0003675110019685235,
+            0.00829423400136875
+          ],
+          "statement_kinds": [
+            "SELECT",
+            "UPDATE"
+          ],
+          "statement_actual_rows": [
+            64,
+            64
+          ],
+          "statement_returned_rows": [
+            64,
+            0
+          ],
+          "statement_write_input_rows": [
+            null,
+            64
+          ],
+          "statement_work_metrics": [
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            },
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            }
+          ],
+          "read_execution_sec": 0.0003675110019685235,
+          "write_execution_sec": 0.00829423400136875,
+          "actual_read_time_ratio": 0.042429210491295416,
+          "work_metrics": {
+            "actual_rows_total": 128,
+            "work_index": 128.0,
+            "shared_blocks_total": 0,
+            "temp_blocks_total": 0,
+            "block_counters_available": false
+          },
+          "plans": [
+            {
+              "Plan": {
+                "Node Type": "mysql:query_block",
+                "Total Cost": 29.06,
+                "Plans": [
+                  {
+                    "Node Type": "mysql:range",
+                    "Relation Name": "s",
+                    "Index Name": "s_i_id",
+                    "Plan Rows": 64,
+                    "Total Cost": 29.060000000000002
+                  }
+                ]
+              },
+              "backend": "mysql",
+              "raw_plan": {
+                "query_block": {
+                  "select_id": 1,
+                  "cost_info": {
+                    "query_cost": "29.06"
+                  },
+                  "table": {
+                    "table_name": "s",
+                    "access_type": "range",
+                    "possible_keys": [
+                      "s_i_id"
+                    ],
+                    "key": "s_i_id",
+                    "used_key_parts": [
+                      "s_i_id"
+                    ],
+                    "key_length": "4",
+                    "rows_examined_per_scan": 64,
+                    "rows_produced_per_join": 64,
+                    "filtered": "100.00",
+                    "index_condition": "(`chbenchmark`.`s`.`s_i_id` between 1 and 64)",
+                    "cost_info": {
+                      "read_cost": "22.66",
+                      "eval_cost": "6.40",
+                      "prefix_cost": "29.06",
+                      "data_read_per_join": "74K"
+                    },
+                    "used_columns": [
+                      "s_w_id",
+                      "s_i_id",
+                      "s_order_cnt"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "Plan": {
+                "Node Type": "mysql:query_block",
+                "Plans": [
+                  {
+                    "Node Type": "mysql:range",
+                    "Relation Name": "s",
+                    "Index Name": "s_i_id",
+                    "Filter": "(`chbenchmark`.`s`.`s_i_id` between 1 and 64)"
+                  },
+                  {
+                    "Node Type": "mysql:update_value_subqueries",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:query_block",
+                        "Total Cost": 0.58,
+                        "Plans": [
+                          {
+                            "Node Type": "mysql:ref",
+                            "Relation Name": "ol",
+                            "Index Name": "ol_supply_w_id",
+                            "Plan Rows": 3,
+                            "Total Cost": 0.5800000000000001
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "backend": "mysql",
+              "raw_plan": {
+                "query_block": {
+                  "select_id": 1,
+                  "table": {
+                    "update": true,
+                    "table_name": "s",
+                    "access_type": "range",
+                    "possible_keys": [
+                      "s_i_id"
+                    ],
+                    "key": "s_i_id",
+                    "used_key_parts": [
+                      "s_i_id"
+                    ],
+                    "key_length": "4",
+                    "ref": [
+                      "const"
+                    ],
+                    "rows_examined_per_scan": 64,
+                    "filtered": "100.00",
+                    "attached_condition": "(`chbenchmark`.`s`.`s_i_id` between 1 and 64)"
+                  },
+                  "update_value_subqueries": [
+                    {
+                      "dependent": true,
+                      "cacheable": false,
+                      "query_block": {
+                        "select_id": 2,
+                        "cost_info": {
+                          "query_cost": "0.58"
+                        },
+                        "table": {
+                          "table_name": "ol",
+                          "access_type": "ref",
+                          "possible_keys": [
+                            "ol_supply_w_id"
+                          ],
+                          "key": "ol_supply_w_id",
+                          "used_key_parts": [
+                            "ol_supply_w_id",
+                            "ol_i_id"
+                          ],
+                          "key_length": "8",
+                          "ref": [
+                            "chbenchmark.s.s_w_id",
+                            "chbenchmark.s.s_i_id"
+                          ],
+                          "rows_examined_per_scan": 3,
+                          "rows_produced_per_join": 3,
+                          "filtered": "100.00",
+                          "using_index": true,
+                          "cost_info": {
+                            "read_cost": "0.25",
+                            "eval_cost": "0.33",
+                            "prefix_cost": "0.58",
+                            "data_read_per_join": "445"
+                          },
+                          "used_columns": [
+                            "ol_i_id",
+                            "ol_supply_w_id"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "rollback": true,
+          "latency_definition": "client wall-clock from BEGIN through final statement; rollback excluded",
+          "read_write_time_definition": "sum of client execution+full-fetch time for SELECT / total SELECT+UPDATE time; both engines use the same protocol",
+          "audit": {
+            "statement_counts": {
+              "SELECT": 1,
+              "UPDATE": 1
+            },
+            "tables": [
+              "order_line",
+              "stock"
+            ],
+            "columns": [
+              "order_line.ol_i_id",
+              "order_line.ol_supply_w_id",
+              "stock.s_i_id",
+              "stock.s_order_cnt",
+              "stock.s_w_id"
+            ],
+            "read_columns": [
+              "order_line.ol_i_id",
+              "order_line.ol_supply_w_id",
+              "stock.s_i_id",
+              "stock.s_order_cnt",
+              "stock.s_w_id"
+            ],
+            "write_columns": [
+              "stock.s_order_cnt"
+            ],
+            "column_count": 5
+          },
+          "backend": "mysql",
+          "measurement_protocol": "client_wall",
+          "executed_sql": [
+            "SELECT s.s_w_id, s.s_i_id, s.s_order_cnt FROM chbenchmark.stock AS s WHERE s.s_i_id BETWEEN 1 AND 64",
+            "UPDATE chbenchmark.stock AS s SET s_order_cnt = (SELECT COUNT(*) FROM chbenchmark.order_line AS ol WHERE ol.ol_supply_w_id = s.s_w_id AND ol.ol_i_id = s.s_i_id) WHERE s.s_i_id BETWEEN 1 AND 64"
+          ],
+          "select_fetch_protocol": "streaming full result in batches of 4096; PostgreSQL cursor_tuple_fraction=1.0",
+          "row_evidence_definition": "SELECT returned rows; UPDATE matched rows; no committed writes",
+          "plans_are": "non-executing EXPLAIN collected before timing with matching session settings"
+        },
+        {
+          "status": "SUCCESS",
+          "latency_sec": 0.0044050109972886276,
+          "statement_execution_sum_sec": 0.0037754089971713256,
+          "statement_latencies_sec": [
+            0.00036267199902795255,
+            0.003412736998143373
+          ],
+          "statement_kinds": [
+            "SELECT",
+            "UPDATE"
+          ],
+          "statement_actual_rows": [
+            64,
+            64
+          ],
+          "statement_returned_rows": [
+            64,
+            0
+          ],
+          "statement_write_input_rows": [
+            null,
+            64
+          ],
+          "statement_work_metrics": [
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            },
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            }
+          ],
+          "read_execution_sec": 0.00036267199902795255,
+          "write_execution_sec": 0.003412736998143373,
+          "actual_read_time_ratio": 0.09606164505611967,
+          "work_metrics": {
+            "actual_rows_total": 128,
+            "work_index": 128.0,
+            "shared_blocks_total": 0,
+            "temp_blocks_total": 0,
+            "block_counters_available": false
+          },
+          "plans": [
+            {
+              "Plan": {
+                "Node Type": "mysql:query_block",
+                "Total Cost": 29.06,
+                "Plans": [
+                  {
+                    "Node Type": "mysql:range",
+                    "Relation Name": "s",
+                    "Index Name": "s_i_id",
+                    "Plan Rows": 64,
+                    "Total Cost": 29.060000000000002
+                  }
+                ]
+              },
+              "backend": "mysql",
+              "raw_plan": {
+                "query_block": {
+                  "select_id": 1,
+                  "cost_info": {
+                    "query_cost": "29.06"
+                  },
+                  "table": {
+                    "table_name": "s",
+                    "access_type": "range",
+                    "possible_keys": [
+                      "s_i_id"
+                    ],
+                    "key": "s_i_id",
+                    "used_key_parts": [
+                      "s_i_id"
+                    ],
+                    "key_length": "4",
+                    "rows_examined_per_scan": 64,
+                    "rows_produced_per_join": 64,
+                    "filtered": "100.00",
+                    "index_condition": "(`chbenchmark`.`s`.`s_i_id` between 1 and 64)",
+                    "cost_info": {
+                      "read_cost": "22.66",
+                      "eval_cost": "6.40",
+                      "prefix_cost": "29.06",
+                      "data_read_per_join": "74K"
+                    },
+                    "used_columns": [
+                      "s_w_id",
+                      "s_i_id",
+                      "s_order_cnt"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "Plan": {
+                "Node Type": "mysql:query_block",
+                "Plans": [
+                  {
+                    "Node Type": "mysql:range",
+                    "Relation Name": "s",
+                    "Index Name": "s_i_id",
+                    "Filter": "(`chbenchmark`.`s`.`s_i_id` between 1 and 64)"
+                  },
+                  {
+                    "Node Type": "mysql:update_value_subqueries",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:query_block",
+                        "Total Cost": 0.58,
+                        "Plans": [
+                          {
+                            "Node Type": "mysql:ref",
+                            "Relation Name": "ol",
+                            "Index Name": "ol_supply_w_id",
+                            "Plan Rows": 3,
+                            "Total Cost": 0.5800000000000001
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "backend": "mysql",
+              "raw_plan": {
+                "query_block": {
+                  "select_id": 1,
+                  "table": {
+                    "update": true,
+                    "table_name": "s",
+                    "access_type": "range",
+                    "possible_keys": [
+                      "s_i_id"
+                    ],
+                    "key": "s_i_id",
+                    "used_key_parts": [
+                      "s_i_id"
+                    ],
+                    "key_length": "4",
+                    "ref": [
+                      "const"
+                    ],
+                    "rows_examined_per_scan": 64,
+                    "filtered": "100.00",
+                    "attached_condition": "(`chbenchmark`.`s`.`s_i_id` between 1 and 64)"
+                  },
+                  "update_value_subqueries": [
+                    {
+                      "dependent": true,
+                      "cacheable": false,
+                      "query_block": {
+                        "select_id": 2,
+                        "cost_info": {
+                          "query_cost": "0.58"
+                        },
+                        "table": {
+                          "table_name": "ol",
+                          "access_type": "ref",
+                          "possible_keys": [
+                            "ol_supply_w_id"
+                          ],
+                          "key": "ol_supply_w_id",
+                          "used_key_parts": [
+                            "ol_supply_w_id",
+                            "ol_i_id"
+                          ],
+                          "key_length": "8",
+                          "ref": [
+                            "chbenchmark.s.s_w_id",
+                            "chbenchmark.s.s_i_id"
+                          ],
+                          "rows_examined_per_scan": 3,
+                          "rows_produced_per_join": 3,
+                          "filtered": "100.00",
+                          "using_index": true,
+                          "cost_info": {
+                            "read_cost": "0.25",
+                            "eval_cost": "0.33",
+                            "prefix_cost": "0.58",
+                            "data_read_per_join": "445"
+                          },
+                          "used_columns": [
+                            "ol_i_id",
+                            "ol_supply_w_id"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "rollback": true,
+          "latency_definition": "client wall-clock from BEGIN through final statement; rollback excluded",
+          "read_write_time_definition": "sum of client execution+full-fetch time for SELECT / total SELECT+UPDATE time; both engines use the same protocol",
+          "audit": {
+            "statement_counts": {
+              "SELECT": 1,
+              "UPDATE": 1
+            },
+            "tables": [
+              "order_line",
+              "stock"
+            ],
+            "columns": [
+              "order_line.ol_i_id",
+              "order_line.ol_supply_w_id",
+              "stock.s_i_id",
+              "stock.s_order_cnt",
+              "stock.s_w_id"
+            ],
+            "read_columns": [
+              "order_line.ol_i_id",
+              "order_line.ol_supply_w_id",
+              "stock.s_i_id",
+              "stock.s_order_cnt",
+              "stock.s_w_id"
+            ],
+            "write_columns": [
+              "stock.s_order_cnt"
+            ],
+            "column_count": 5
+          },
+          "backend": "mysql",
+          "measurement_protocol": "client_wall",
+          "executed_sql": [
+            "SELECT s.s_w_id, s.s_i_id, s.s_order_cnt FROM chbenchmark.stock AS s WHERE s.s_i_id BETWEEN 1 AND 64",
+            "UPDATE chbenchmark.stock AS s SET s_order_cnt = (SELECT COUNT(*) FROM chbenchmark.order_line AS ol WHERE ol.ol_supply_w_id = s.s_w_id AND ol.ol_i_id = s.s_i_id) WHERE s.s_i_id BETWEEN 1 AND 64"
+          ],
+          "select_fetch_protocol": "streaming full result in batches of 4096; PostgreSQL cursor_tuple_fraction=1.0",
+          "row_evidence_definition": "SELECT returned rows; UPDATE matched rows; no committed writes",
+          "plans_are": "non-executing EXPLAIN collected before timing with matching session settings"
+        },
+        {
+          "status": "SUCCESS",
+          "latency_sec": 0.003941397000744473,
+          "statement_execution_sum_sec": 0.0033730880022631027,
+          "statement_latencies_sec": [
+            0.00030240500200306997,
+            0.0030706830002600327
+          ],
+          "statement_kinds": [
+            "SELECT",
+            "UPDATE"
+          ],
+          "statement_actual_rows": [
+            64,
+            64
+          ],
+          "statement_returned_rows": [
+            64,
+            0
+          ],
+          "statement_write_input_rows": [
+            null,
+            64
+          ],
+          "statement_work_metrics": [
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            },
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            }
+          ],
+          "read_execution_sec": 0.00030240500200306997,
+          "write_execution_sec": 0.0030706830002600327,
+          "actual_read_time_ratio": 0.0896522716870054,
+          "work_metrics": {
+            "actual_rows_total": 128,
+            "work_index": 128.0,
+            "shared_blocks_total": 0,
+            "temp_blocks_total": 0,
+            "block_counters_available": false
+          },
+          "plans": [
+            {
+              "Plan": {
+                "Node Type": "mysql:query_block",
+                "Total Cost": 29.06,
+                "Plans": [
+                  {
+                    "Node Type": "mysql:range",
+                    "Relation Name": "s",
+                    "Index Name": "s_i_id",
+                    "Plan Rows": 64,
+                    "Total Cost": 29.060000000000002
+                  }
+                ]
+              },
+              "backend": "mysql",
+              "raw_plan": {
+                "query_block": {
+                  "select_id": 1,
+                  "cost_info": {
+                    "query_cost": "29.06"
+                  },
+                  "table": {
+                    "table_name": "s",
+                    "access_type": "range",
+                    "possible_keys": [
+                      "s_i_id"
+                    ],
+                    "key": "s_i_id",
+                    "used_key_parts": [
+                      "s_i_id"
+                    ],
+                    "key_length": "4",
+                    "rows_examined_per_scan": 64,
+                    "rows_produced_per_join": 64,
+                    "filtered": "100.00",
+                    "index_condition": "(`chbenchmark`.`s`.`s_i_id` between 1 and 64)",
+                    "cost_info": {
+                      "read_cost": "22.66",
+                      "eval_cost": "6.40",
+                      "prefix_cost": "29.06",
+                      "data_read_per_join": "74K"
+                    },
+                    "used_columns": [
+                      "s_w_id",
+                      "s_i_id",
+                      "s_order_cnt"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "Plan": {
+                "Node Type": "mysql:query_block",
+                "Plans": [
+                  {
+                    "Node Type": "mysql:range",
+                    "Relation Name": "s",
+                    "Index Name": "s_i_id",
+                    "Filter": "(`chbenchmark`.`s`.`s_i_id` between 1 and 64)"
+                  },
+                  {
+                    "Node Type": "mysql:update_value_subqueries",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:query_block",
+                        "Total Cost": 0.58,
+                        "Plans": [
+                          {
+                            "Node Type": "mysql:ref",
+                            "Relation Name": "ol",
+                            "Index Name": "ol_supply_w_id",
+                            "Plan Rows": 3,
+                            "Total Cost": 0.5800000000000001
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "backend": "mysql",
+              "raw_plan": {
+                "query_block": {
+                  "select_id": 1,
+                  "table": {
+                    "update": true,
+                    "table_name": "s",
+                    "access_type": "range",
+                    "possible_keys": [
+                      "s_i_id"
+                    ],
+                    "key": "s_i_id",
+                    "used_key_parts": [
+                      "s_i_id"
+                    ],
+                    "key_length": "4",
+                    "ref": [
+                      "const"
+                    ],
+                    "rows_examined_per_scan": 64,
+                    "filtered": "100.00",
+                    "attached_condition": "(`chbenchmark`.`s`.`s_i_id` between 1 and 64)"
+                  },
+                  "update_value_subqueries": [
+                    {
+                      "dependent": true,
+                      "cacheable": false,
+                      "query_block": {
+                        "select_id": 2,
+                        "cost_info": {
+                          "query_cost": "0.58"
+                        },
+                        "table": {
+                          "table_name": "ol",
+                          "access_type": "ref",
+                          "possible_keys": [
+                            "ol_supply_w_id"
+                          ],
+                          "key": "ol_supply_w_id",
+                          "used_key_parts": [
+                            "ol_supply_w_id",
+                            "ol_i_id"
+                          ],
+                          "key_length": "8",
+                          "ref": [
+                            "chbenchmark.s.s_w_id",
+                            "chbenchmark.s.s_i_id"
+                          ],
+                          "rows_examined_per_scan": 3,
+                          "rows_produced_per_join": 3,
+                          "filtered": "100.00",
+                          "using_index": true,
+                          "cost_info": {
+                            "read_cost": "0.25",
+                            "eval_cost": "0.33",
+                            "prefix_cost": "0.58",
+                            "data_read_per_join": "445"
+                          },
+                          "used_columns": [
+                            "ol_i_id",
+                            "ol_supply_w_id"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "rollback": true,
+          "latency_definition": "client wall-clock from BEGIN through final statement; rollback excluded",
+          "read_write_time_definition": "sum of client execution+full-fetch time for SELECT / total SELECT+UPDATE time; both engines use the same protocol",
+          "audit": {
+            "statement_counts": {
+              "SELECT": 1,
+              "UPDATE": 1
+            },
+            "tables": [
+              "order_line",
+              "stock"
+            ],
+            "columns": [
+              "order_line.ol_i_id",
+              "order_line.ol_supply_w_id",
+              "stock.s_i_id",
+              "stock.s_order_cnt",
+              "stock.s_w_id"
+            ],
+            "read_columns": [
+              "order_line.ol_i_id",
+              "order_line.ol_supply_w_id",
+              "stock.s_i_id",
+              "stock.s_order_cnt",
+              "stock.s_w_id"
+            ],
+            "write_columns": [
+              "stock.s_order_cnt"
+            ],
+            "column_count": 5
+          },
+          "backend": "mysql",
+          "measurement_protocol": "client_wall",
+          "executed_sql": [
+            "SELECT s.s_w_id, s.s_i_id, s.s_order_cnt FROM chbenchmark.stock AS s WHERE s.s_i_id BETWEEN 1 AND 64",
+            "UPDATE chbenchmark.stock AS s SET s_order_cnt = (SELECT COUNT(*) FROM chbenchmark.order_line AS ol WHERE ol.ol_supply_w_id = s.s_w_id AND ol.ol_i_id = s.s_i_id) WHERE s.s_i_id BETWEEN 1 AND 64"
+          ],
+          "select_fetch_protocol": "streaming full result in batches of 4096; PostgreSQL cursor_tuple_fraction=1.0",
+          "row_evidence_definition": "SELECT returned rows; UPDATE matched rows; no committed writes",
+          "plans_are": "non-executing EXPLAIN collected before timing with matching session settings"
+        }
+      ],
+      "measurement_stability": {
+        "sample_count": 3,
+        "latency_relative_spread": 1.2560751841834905,
+        "read_ratio_spread": 0.05363243456482425,
+        "plan_shape_changed": false,
+        "plan_estimates_changed": false,
+        "calibration_reliable": false
+      },
+      "work_quality": {
+        "effective_work": true,
+        "reason": "measured row-producing work is present",
+        "read_actual_rows": 64.0,
+        "write_actual_rows": 64.0,
+        "nonzero_statement_count": 2,
+        "select_statement_count": 1,
+        "update_statement_count": 1,
+        "write_input_rows": 64,
+        "empty_write_input": false
+      }
+    },
+    "score": {},
+    "target_latency_sec": null,
+    "target_read_time_ratio": null
+  },
+  {
+    "latency_sec": 0.007763319001242053,
+    "tables": 2,
+    "columns": 5,
+    "statement_read_ratio": 0.6,
+    "transaction_id": "chbenchmark-calibration-1-128",
+    "business_intent": "Reconcile stock order counts with recorded order-line supply for the selected item cohort.",
+    "table_names": [
+      "order_line",
+      "stock"
+    ],
+    "column_names": [
+      "order_line.ol_i_id",
+      "order_line.ol_supply_w_id",
+      "stock.s_i_id",
+      "stock.s_order_cnt",
+      "stock.s_w_id"
+    ],
+    "statement_counts": {},
+    "sql_statements": [
+      {
+        "kind": "SELECT",
+        "sql": "SELECT s.s_w_id,s.s_i_id,s.s_order_cnt FROM chbenchmark.stock s WHERE s.s_i_id BETWEEN 1 AND 128"
+      },
+      {
+        "kind": "UPDATE",
+        "sql": "UPDATE chbenchmark.stock s SET s_order_cnt=(SELECT COUNT(*) FROM chbenchmark.order_line ol WHERE ol.ol_supply_w_id=s.s_w_id AND ol.ol_i_id=s.s_i_id) WHERE s.s_i_id BETWEEN 1 AND 128"
+      }
+    ],
+    "latency_samples_sec": [
+      0.0067999800012330525,
+      0.007763319001242053,
+      0.01693085200167843
+    ],
+    "read_time_sec": 0.0005173639983695466,
+    "write_time_sec": 0.006051976997696329,
+    "read_time_ratio": 0.07875432234060858,
+    "read_time_samples_sec": [
+      0.0006326870025077369,
+      0.0005173639983695466,
+      0.0005292940004437696
+    ],
+    "write_time_samples_sec": [
+      0.004977881999366218,
+      0.006051976997696329,
+      0.015574927998386556
+    ],
+    "measured_at_utc": "2026-11-09T03:18:47.483533+00:00",
+    "database_profile": "chbenchmark_mysql",
+    "dataset_row_counts": {
+      "warehouse": 1,
+      "item": 100000,
+      "stock": 100000,
+      "district": 10,
+      "customer": 30000,
+      "history": 30000,
+      "oorder": 30000,
+      "new_order": 9000,
+      "order_line": 300040,
+      "region": 5,
+      "nation": 62,
+      "supplier": 10000
+    },
+    "measurement_method": "client_wall real execution/full fetch + rollback",
+    "rollback": true,
+    "execution_profile": {
+      "provenance": {
+        "schema_sha256": "1e57c971d75f96f0e141ce5902397657a2c4f1f30eefe3b52c447c140b419137",
+        "backend": "mysql",
+        "measurement_protocol": "client_wall",
+        "dataset_id": "05a17cbb3018e59c3ff176c6208410a3963d80888c887e452f41bf4db9b9468f"
+      },
+      "median_read_time_ratio": 0.07875432234060858,
+      "calibration_only": true,
+      "rollback_verified": true,
+      "resource_measurement": {
+        "protocol": "linux_proc_rss_anon_rollback_v1",
+        "backend": "mysql",
+        "benchmark": "chbenchmark",
+        "transaction_id": "chbenchmark-calibration-1-128",
+        "dataset_id": "2b921112985349adcdf33a00cdced349f35e9f762538fb37b3070a70d05e51d6",
+        "dataset_row_counts": {
+          "warehouse": 100,
+          "item": 100000,
+          "stock": 10000000,
+          "district": 1000,
+          "customer": 3000000,
+          "history": 3000000,
+          "oorder": 3000000,
+          "new_order": 900000,
+          "order_line": 30001892,
+          "region": 5,
+          "nation": 62,
+          "supplier": 10000
+        },
+        "same_row_counts_as_original_history": false,
+        "cpu_scope": "mysql_connection_thread",
+        "memory_scope": "entire_mysqld_process",
+        "memory_field": "RssAnon",
+        "memory_mean": "sum of all active RssAnon samples divided by sample count",
+        "wall_window": "BEGIN through acknowledged ROLLBACK, including full result fetch",
+        "sampling_interval_requested_ms": 1.0,
+        "post_warm_idle_sample_sec": 0.25,
+        "warmup_rollbacks_per_instance": 1,
+        "min_measured_wall_sec_per_instance": 0.75,
+        "statement_timeout_sec": 180,
+        "fetch_batch_rows": 4096,
+        "requested_instances": [
+          1,
+          2,
+          3
+        ],
+        "status": "MEASURED",
+        "trials": [
+          {
+            "instance": 1,
+            "endpoint": "127.0.0.1:53308/chbenchmark",
+            "server_version": "8.4.8",
+            "connection_id": 43,
+            "cpu_task_start_ticks": 2622038381,
+            "rss_process_start_ticks": 2621584104,
+            "cpu_source": "schedstat",
+            "rollback_executions": 3,
+            "statement_rows": [
+              12800,
+              12800
+            ],
+            "statement_rows_consistent": true,
+            "wall_ns": 971338101,
+            "cpu_ns": 726481883,
+            "rss_anon_sample_count": 796,
+            "rss_anon_sum_kib": 2325838768,
+            "rss_anon_peak_kib": 2921908,
+            "idle_rss_anon_sample_count": 205,
+            "idle_rss_anon_sum_kib": 598991140,
+            "sampling_interval_median_ms": 1.21836,
+            "sampling_interval_max_ms": 1.378439,
+            "raw_samples_sha256": "045f593158cb9f47a7792b4e81dfe8a555bad645f3ec5c776d19348913255676"
+          },
+          {
+            "instance": 2,
+            "endpoint": "127.0.0.1:53309/chbenchmark",
+            "server_version": "8.4.8",
+            "connection_id": 37,
+            "cpu_task_start_ticks": 2621706385,
+            "rss_process_start_ticks": 2621585079,
+            "cpu_source": "schedstat",
+            "rollback_executions": 3,
+            "statement_rows": [
+              12800,
+              12800
+            ],
+            "statement_rows_consistent": true,
+            "wall_ns": 987520783,
+            "cpu_ns": 743813852,
+            "rss_anon_sample_count": 813,
+            "rss_anon_sum_kib": 2377374600,
+            "rss_anon_peak_kib": 2924200,
+            "idle_rss_anon_sample_count": 206,
+            "idle_rss_anon_sum_kib": 602385200,
+            "sampling_interval_median_ms": 1.2141199999999999,
+            "sampling_interval_max_ms": 1.317685,
+            "raw_samples_sha256": "34e1dc8d86de0b2b81780927be0637c455b20ba1fe9f7f5b7d2c5046634baa9f"
+          },
+          {
+            "instance": 3,
+            "endpoint": "127.0.0.1:53310/chbenchmark",
+            "server_version": "8.4.8",
+            "connection_id": 37,
+            "cpu_task_start_ticks": 2621586954,
+            "rss_process_start_ticks": 2621586052,
+            "cpu_source": "schedstat",
+            "rollback_executions": 3,
+            "statement_rows": [
+              12800,
+              12800
+            ],
+            "statement_rows_consistent": true,
+            "wall_ns": 978322111,
+            "cpu_ns": 741748621,
+            "rss_anon_sample_count": 801,
+            "rss_anon_sum_kib": 2329900740,
+            "rss_anon_peak_kib": 2908740,
+            "idle_rss_anon_sample_count": 207,
+            "idle_rss_anon_sum_kib": 602109180,
+            "sampling_interval_median_ms": 1.2208285,
+            "sampling_interval_max_ms": 1.431162,
+            "raw_samples_sha256": "b8a1e1ed55fa1e0f8fed1aa7463bf57ee5502d455b598a49b33b555c120e8947"
+          }
+        ],
+        "executed_sql_sha256": "7db22b67678929bd1d250062d8f8f4dcdd7f3bda4c5c5b8c7ba869ab4d975a67",
+        "rollback_executions": 9,
+        "cpu_time_total_ns": 2212044356,
+        "transaction_wall_total_ns": 2937180995,
+        "cpu_time_mean_ms": 245.7827062222222,
+        "transaction_wall_mean_sec": 0.32635344388888887,
+        "cpu_utilization_percent_one_core": 75.31181632203091,
+        "rss_anon_sample_count": 2410,
+        "rss_anon_sum_kib": 7033114108,
+        "rss_anon_mean_mib": 2849.9068448521784,
+        "rss_anon_peak_mib": 2855.6640625,
+        "post_warm_idle_rss_anon_mean_mib": 2849.9068448521784,
+        "rss_anon_mean_minus_idle_mib": 0.0,
+        "measured_at_utc": "2026-11-15T15:34:25.271589+00:00",
+        "replay_timing": {
+          "latency_mean_sec_excluding_rollback": 0.248957073,
+          "read_time_ratio": 0.4428780367806302,
+          "read_time_total_ns": 990112409,
+          "write_time_total_ns": 1245519812,
+          "definition": "same executions as resource samples; read ratio based on full-fetch statement wall time"
+        }
+      }
+    },
+    "refresh_metadata": {},
+    "semantic_evaluation": {},
+    "business_closure": {},
+    "repair_metadata": {},
+    "execution_evidence": {
+      "status": "SUCCESS",
+      "latency_sec": 0.007763319001242053,
+      "statement_execution_sum_sec": 0.0065693409960658755,
+      "statement_latencies_sec": [
+        0.0005173639983695466,
+        0.006051976997696329
+      ],
+      "statement_kinds": [
+        "SELECT",
+        "UPDATE"
+      ],
+      "statement_actual_rows": [
+        128,
+        128
+      ],
+      "statement_returned_rows": [
+        128,
+        0
+      ],
+      "statement_write_input_rows": [
+        null,
+        128
+      ],
+      "statement_work_metrics": [
+        {
+          "actual_rows_total": 0,
+          "shared_blocks_total": 0,
+          "temp_blocks_total": 0,
+          "work_index": 1.0
+        },
+        {
+          "actual_rows_total": 0,
+          "shared_blocks_total": 0,
+          "temp_blocks_total": 0,
+          "work_index": 1.0
+        }
+      ],
+      "read_execution_sec": 0.0005173639983695466,
+      "write_execution_sec": 0.006051976997696329,
+      "actual_read_time_ratio": 0.07875432234060858,
+      "work_metrics": {
+        "actual_rows_total": 256,
+        "work_index": 256.0,
+        "shared_blocks_total": 0,
+        "temp_blocks_total": 0,
+        "block_counters_available": false
+      },
+      "plans": [
+        {
+          "Plan": {
+            "Node Type": "mysql:query_block",
+            "Total Cost": 57.86,
+            "Plans": [
+              {
+                "Node Type": "mysql:range",
+                "Relation Name": "s",
+                "Index Name": "s_i_id",
+                "Plan Rows": 128,
+                "Total Cost": 57.86
+              }
+            ]
+          },
+          "backend": "mysql",
+          "raw_plan": {
+            "query_block": {
+              "select_id": 1,
+              "cost_info": {
+                "query_cost": "57.86"
+              },
+              "table": {
+                "table_name": "s",
+                "access_type": "range",
+                "possible_keys": [
+                  "s_i_id"
+                ],
+                "key": "s_i_id",
+                "used_key_parts": [
+                  "s_i_id"
+                ],
+                "key_length": "4",
+                "rows_examined_per_scan": 128,
+                "rows_produced_per_join": 128,
+                "filtered": "100.00",
+                "index_condition": "(`chbenchmark`.`s`.`s_i_id` between 1 and 128)",
+                "cost_info": {
+                  "read_cost": "45.06",
+                  "eval_cost": "12.80",
+                  "prefix_cost": "57.86",
+                  "data_read_per_join": "149K"
+                },
+                "used_columns": [
+                  "s_w_id",
+                  "s_i_id",
+                  "s_order_cnt"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "Plan": {
+            "Node Type": "mysql:query_block",
+            "Plans": [
+              {
+                "Node Type": "mysql:range",
+                "Relation Name": "s",
+                "Index Name": "s_i_id",
+                "Filter": "(`chbenchmark`.`s`.`s_i_id` between 1 and 128)"
+              },
+              {
+                "Node Type": "mysql:update_value_subqueries",
+                "Plans": [
+                  {
+                    "Node Type": "mysql:query_block",
+                    "Total Cost": 0.58,
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:ref",
+                        "Relation Name": "ol",
+                        "Index Name": "ol_supply_w_id",
+                        "Plan Rows": 3,
+                        "Total Cost": 0.5800000000000001
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "backend": "mysql",
+          "raw_plan": {
+            "query_block": {
+              "select_id": 1,
+              "table": {
+                "update": true,
+                "table_name": "s",
+                "access_type": "range",
+                "possible_keys": [
+                  "s_i_id"
+                ],
+                "key": "s_i_id",
+                "used_key_parts": [
+                  "s_i_id"
+                ],
+                "key_length": "4",
+                "ref": [
+                  "const"
+                ],
+                "rows_examined_per_scan": 128,
+                "filtered": "100.00",
+                "attached_condition": "(`chbenchmark`.`s`.`s_i_id` between 1 and 128)"
+              },
+              "update_value_subqueries": [
+                {
+                  "dependent": true,
+                  "cacheable": false,
+                  "query_block": {
+                    "select_id": 2,
+                    "cost_info": {
+                      "query_cost": "0.58"
+                    },
+                    "table": {
+                      "table_name": "ol",
+                      "access_type": "ref",
+                      "possible_keys": [
+                        "ol_supply_w_id"
+                      ],
+                      "key": "ol_supply_w_id",
+                      "used_key_parts": [
+                        "ol_supply_w_id",
+                        "ol_i_id"
+                      ],
+                      "key_length": "8",
+                      "ref": [
+                        "chbenchmark.s.s_w_id",
+                        "chbenchmark.s.s_i_id"
+                      ],
+                      "rows_examined_per_scan": 3,
+                      "rows_produced_per_join": 3,
+                      "filtered": "100.00",
+                      "using_index": true,
+                      "cost_info": {
+                        "read_cost": "0.25",
+                        "eval_cost": "0.33",
+                        "prefix_cost": "0.58",
+                        "data_read_per_join": "445"
+                      },
+                      "used_columns": [
+                        "ol_i_id",
+                        "ol_supply_w_id"
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "rollback": true,
+      "latency_definition": "client wall-clock from BEGIN through final statement; rollback excluded",
+      "read_write_time_definition": "sum of client execution+full-fetch time for SELECT / total SELECT+UPDATE time; both engines use the same protocol",
+      "audit": {
+        "statement_counts": {
+          "SELECT": 1,
+          "UPDATE": 1
+        },
+        "tables": [
+          "order_line",
+          "stock"
+        ],
+        "columns": [
+          "order_line.ol_i_id",
+          "order_line.ol_supply_w_id",
+          "stock.s_i_id",
+          "stock.s_order_cnt",
+          "stock.s_w_id"
+        ],
+        "read_columns": [
+          "order_line.ol_i_id",
+          "order_line.ol_supply_w_id",
+          "stock.s_i_id",
+          "stock.s_order_cnt",
+          "stock.s_w_id"
+        ],
+        "write_columns": [
+          "stock.s_order_cnt"
+        ],
+        "column_count": 5
+      },
+      "backend": "mysql",
+      "measurement_protocol": "client_wall",
+      "executed_sql": [
+        "SELECT s.s_w_id, s.s_i_id, s.s_order_cnt FROM chbenchmark.stock AS s WHERE s.s_i_id BETWEEN 1 AND 128",
+        "UPDATE chbenchmark.stock AS s SET s_order_cnt = (SELECT COUNT(*) FROM chbenchmark.order_line AS ol WHERE ol.ol_supply_w_id = s.s_w_id AND ol.ol_i_id = s.s_i_id) WHERE s.s_i_id BETWEEN 1 AND 128"
+      ],
+      "select_fetch_protocol": "streaming full result in batches of 4096; PostgreSQL cursor_tuple_fraction=1.0",
+      "row_evidence_definition": "SELECT returned rows; UPDATE matched rows; no committed writes",
+      "plans_are": "non-executing EXPLAIN collected before timing with matching session settings",
+      "requested_repetitions": 3,
+      "effective_repetitions": 3,
+      "warmup_repetitions": 1,
+      "warmup_latencies_sec": [
+        0.00811535300090327
+      ],
+      "median_latency_sec": 0.007763319001242053,
+      "median_read_time_ratio": 0.07875432234060858,
+      "measurement_aggregation": "observed sample nearest median latency; paired read/write evidence",
+      "latency_relative_spread": 1.304966599829859,
+      "repetitions": 3,
+      "successful_repetitions": 3,
+      "validation_complete": true,
+      "budget_limited": false,
+      "latency_samples_sec": [
+        0.0067999800012330525,
+        0.007763319001242053,
+        0.01693085200167843
+      ],
+      "read_execution_samples_sec": [
+        0.0006326870025077369,
+        0.0005173639983695466,
+        0.0005292940004437696
+      ],
+      "write_execution_samples_sec": [
+        0.004977881999366218,
+        0.006051976997696329,
+        0.015574927998386556
+      ],
+      "read_time_ratio_samples": [
+        0.11276699427391706,
+        0.07875432234060858,
+        0.032866784901637164
+      ],
+      "median_work_metrics": {
+        "actual_rows_total": 256.0,
+        "shared_blocks_total": 0.0,
+        "temp_blocks_total": 0.0,
+        "work_index": 256.0
+      },
+      "measurement_samples": [
+        {
+          "status": "SUCCESS",
+          "latency_sec": 0.0067999800012330525,
+          "statement_execution_sum_sec": 0.005610569001873955,
+          "statement_latencies_sec": [
+            0.0006326870025077369,
+            0.004977881999366218
+          ],
+          "statement_kinds": [
+            "SELECT",
+            "UPDATE"
+          ],
+          "statement_actual_rows": [
+            128,
+            128
+          ],
+          "statement_returned_rows": [
+            128,
+            0
+          ],
+          "statement_write_input_rows": [
+            null,
+            128
+          ],
+          "statement_work_metrics": [
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            },
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            }
+          ],
+          "read_execution_sec": 0.0006326870025077369,
+          "write_execution_sec": 0.004977881999366218,
+          "actual_read_time_ratio": 0.11276699427391706,
+          "work_metrics": {
+            "actual_rows_total": 256,
+            "work_index": 256.0,
+            "shared_blocks_total": 0,
+            "temp_blocks_total": 0,
+            "block_counters_available": false
+          },
+          "plans": [
+            {
+              "Plan": {
+                "Node Type": "mysql:query_block",
+                "Total Cost": 57.86,
+                "Plans": [
+                  {
+                    "Node Type": "mysql:range",
+                    "Relation Name": "s",
+                    "Index Name": "s_i_id",
+                    "Plan Rows": 128,
+                    "Total Cost": 57.86
+                  }
+                ]
+              },
+              "backend": "mysql",
+              "raw_plan": {
+                "query_block": {
+                  "select_id": 1,
+                  "cost_info": {
+                    "query_cost": "57.86"
+                  },
+                  "table": {
+                    "table_name": "s",
+                    "access_type": "range",
+                    "possible_keys": [
+                      "s_i_id"
+                    ],
+                    "key": "s_i_id",
+                    "used_key_parts": [
+                      "s_i_id"
+                    ],
+                    "key_length": "4",
+                    "rows_examined_per_scan": 128,
+                    "rows_produced_per_join": 128,
+                    "filtered": "100.00",
+                    "index_condition": "(`chbenchmark`.`s`.`s_i_id` between 1 and 128)",
+                    "cost_info": {
+                      "read_cost": "45.06",
+                      "eval_cost": "12.80",
+                      "prefix_cost": "57.86",
+                      "data_read_per_join": "149K"
+                    },
+                    "used_columns": [
+                      "s_w_id",
+                      "s_i_id",
+                      "s_order_cnt"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "Plan": {
+                "Node Type": "mysql:query_block",
+                "Plans": [
+                  {
+                    "Node Type": "mysql:range",
+                    "Relation Name": "s",
+                    "Index Name": "s_i_id",
+                    "Filter": "(`chbenchmark`.`s`.`s_i_id` between 1 and 128)"
+                  },
+                  {
+                    "Node Type": "mysql:update_value_subqueries",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:query_block",
+                        "Total Cost": 0.58,
+                        "Plans": [
+                          {
+                            "Node Type": "mysql:ref",
+                            "Relation Name": "ol",
+                            "Index Name": "ol_supply_w_id",
+                            "Plan Rows": 3,
+                            "Total Cost": 0.5800000000000001
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "backend": "mysql",
+              "raw_plan": {
+                "query_block": {
+                  "select_id": 1,
+                  "table": {
+                    "update": true,
+                    "table_name": "s",
+                    "access_type": "range",
+                    "possible_keys": [
+                      "s_i_id"
+                    ],
+                    "key": "s_i_id",
+                    "used_key_parts": [
+                      "s_i_id"
+                    ],
+                    "key_length": "4",
+                    "ref": [
+                      "const"
+                    ],
+                    "rows_examined_per_scan": 128,
+                    "filtered": "100.00",
+                    "attached_condition": "(`chbenchmark`.`s`.`s_i_id` between 1 and 128)"
+                  },
+                  "update_value_subqueries": [
+                    {
+                      "dependent": true,
+                      "cacheable": false,
+                      "query_block": {
+                        "select_id": 2,
+                        "cost_info": {
+                          "query_cost": "0.58"
+                        },
+                        "table": {
+                          "table_name": "ol",
+                          "access_type": "ref",
+                          "possible_keys": [
+                            "ol_supply_w_id"
+                          ],
+                          "key": "ol_supply_w_id",
+                          "used_key_parts": [
+                            "ol_supply_w_id",
+                            "ol_i_id"
+                          ],
+                          "key_length": "8",
+                          "ref": [
+                            "chbenchmark.s.s_w_id",
+                            "chbenchmark.s.s_i_id"
+                          ],
+                          "rows_examined_per_scan": 3,
+                          "rows_produced_per_join": 3,
+                          "filtered": "100.00",
+                          "using_index": true,
+                          "cost_info": {
+                            "read_cost": "0.25",
+                            "eval_cost": "0.33",
+                            "prefix_cost": "0.58",
+                            "data_read_per_join": "445"
+                          },
+                          "used_columns": [
+                            "ol_i_id",
+                            "ol_supply_w_id"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "rollback": true,
+          "latency_definition": "client wall-clock from BEGIN through final statement; rollback excluded",
+          "read_write_time_definition": "sum of client execution+full-fetch time for SELECT / total SELECT+UPDATE time; both engines use the same protocol",
+          "audit": {
+            "statement_counts": {
+              "SELECT": 1,
+              "UPDATE": 1
+            },
+            "tables": [
+              "order_line",
+              "stock"
+            ],
+            "columns": [
+              "order_line.ol_i_id",
+              "order_line.ol_supply_w_id",
+              "stock.s_i_id",
+              "stock.s_order_cnt",
+              "stock.s_w_id"
+            ],
+            "read_columns": [
+              "order_line.ol_i_id",
+              "order_line.ol_supply_w_id",
+              "stock.s_i_id",
+              "stock.s_order_cnt",
+              "stock.s_w_id"
+            ],
+            "write_columns": [
+              "stock.s_order_cnt"
+            ],
+            "column_count": 5
+          },
+          "backend": "mysql",
+          "measurement_protocol": "client_wall",
+          "executed_sql": [
+            "SELECT s.s_w_id, s.s_i_id, s.s_order_cnt FROM chbenchmark.stock AS s WHERE s.s_i_id BETWEEN 1 AND 128",
+            "UPDATE chbenchmark.stock AS s SET s_order_cnt = (SELECT COUNT(*) FROM chbenchmark.order_line AS ol WHERE ol.ol_supply_w_id = s.s_w_id AND ol.ol_i_id = s.s_i_id) WHERE s.s_i_id BETWEEN 1 AND 128"
+          ],
+          "select_fetch_protocol": "streaming full result in batches of 4096; PostgreSQL cursor_tuple_fraction=1.0",
+          "row_evidence_definition": "SELECT returned rows; UPDATE matched rows; no committed writes",
+          "plans_are": "non-executing EXPLAIN collected before timing with matching session settings"
+        },
+        {
+          "status": "SUCCESS",
+          "latency_sec": 0.007763319001242053,
+          "statement_execution_sum_sec": 0.0065693409960658755,
+          "statement_latencies_sec": [
+            0.0005173639983695466,
+            0.006051976997696329
+          ],
+          "statement_kinds": [
+            "SELECT",
+            "UPDATE"
+          ],
+          "statement_actual_rows": [
+            128,
+            128
+          ],
+          "statement_returned_rows": [
+            128,
+            0
+          ],
+          "statement_write_input_rows": [
+            null,
+            128
+          ],
+          "statement_work_metrics": [
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            },
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            }
+          ],
+          "read_execution_sec": 0.0005173639983695466,
+          "write_execution_sec": 0.006051976997696329,
+          "actual_read_time_ratio": 0.07875432234060858,
+          "work_metrics": {
+            "actual_rows_total": 256,
+            "work_index": 256.0,
+            "shared_blocks_total": 0,
+            "temp_blocks_total": 0,
+            "block_counters_available": false
+          },
+          "plans": [
+            {
+              "Plan": {
+                "Node Type": "mysql:query_block",
+                "Total Cost": 57.86,
+                "Plans": [
+                  {
+                    "Node Type": "mysql:range",
+                    "Relation Name": "s",
+                    "Index Name": "s_i_id",
+                    "Plan Rows": 128,
+                    "Total Cost": 57.86
+                  }
+                ]
+              },
+              "backend": "mysql",
+              "raw_plan": {
+                "query_block": {
+                  "select_id": 1,
+                  "cost_info": {
+                    "query_cost": "57.86"
+                  },
+                  "table": {
+                    "table_name": "s",
+                    "access_type": "range",
+                    "possible_keys": [
+                      "s_i_id"
+                    ],
+                    "key": "s_i_id",
+                    "used_key_parts": [
+                      "s_i_id"
+                    ],
+                    "key_length": "4",
+                    "rows_examined_per_scan": 128,
+                    "rows_produced_per_join": 128,
+                    "filtered": "100.00",
+                    "index_condition": "(`chbenchmark`.`s`.`s_i_id` between 1 and 128)",
+                    "cost_info": {
+                      "read_cost": "45.06",
+                      "eval_cost": "12.80",
+                      "prefix_cost": "57.86",
+                      "data_read_per_join": "149K"
+                    },
+                    "used_columns": [
+                      "s_w_id",
+                      "s_i_id",
+                      "s_order_cnt"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "Plan": {
+                "Node Type": "mysql:query_block",
+                "Plans": [
+                  {
+                    "Node Type": "mysql:range",
+                    "Relation Name": "s",
+                    "Index Name": "s_i_id",
+                    "Filter": "(`chbenchmark`.`s`.`s_i_id` between 1 and 128)"
+                  },
+                  {
+                    "Node Type": "mysql:update_value_subqueries",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:query_block",
+                        "Total Cost": 0.58,
+                        "Plans": [
+                          {
+                            "Node Type": "mysql:ref",
+                            "Relation Name": "ol",
+                            "Index Name": "ol_supply_w_id",
+                            "Plan Rows": 3,
+                            "Total Cost": 0.5800000000000001
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "backend": "mysql",
+              "raw_plan": {
+                "query_block": {
+                  "select_id": 1,
+                  "table": {
+                    "update": true,
+                    "table_name": "s",
+                    "access_type": "range",
+                    "possible_keys": [
+                      "s_i_id"
+                    ],
+                    "key": "s_i_id",
+                    "used_key_parts": [
+                      "s_i_id"
+                    ],
+                    "key_length": "4",
+                    "ref": [
+                      "const"
+                    ],
+                    "rows_examined_per_scan": 128,
+                    "filtered": "100.00",
+                    "attached_condition": "(`chbenchmark`.`s`.`s_i_id` between 1 and 128)"
+                  },
+                  "update_value_subqueries": [
+                    {
+                      "dependent": true,
+                      "cacheable": false,
+                      "query_block": {
+                        "select_id": 2,
+                        "cost_info": {
+                          "query_cost": "0.58"
+                        },
+                        "table": {
+                          "table_name": "ol",
+                          "access_type": "ref",
+                          "possible_keys": [
+                            "ol_supply_w_id"
+                          ],
+                          "key": "ol_supply_w_id",
+                          "used_key_parts": [
+                            "ol_supply_w_id",
+                            "ol_i_id"
+                          ],
+                          "key_length": "8",
+                          "ref": [
+                            "chbenchmark.s.s_w_id",
+                            "chbenchmark.s.s_i_id"
+                          ],
+                          "rows_examined_per_scan": 3,
+                          "rows_produced_per_join": 3,
+                          "filtered": "100.00",
+                          "using_index": true,
+                          "cost_info": {
+                            "read_cost": "0.25",
+                            "eval_cost": "0.33",
+                            "prefix_cost": "0.58",
+                            "data_read_per_join": "445"
+                          },
+                          "used_columns": [
+                            "ol_i_id",
+                            "ol_supply_w_id"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "rollback": true,
+          "latency_definition": "client wall-clock from BEGIN through final statement; rollback excluded",
+          "read_write_time_definition": "sum of client execution+full-fetch time for SELECT / total SELECT+UPDATE time; both engines use the same protocol",
+          "audit": {
+            "statement_counts": {
+              "SELECT": 1,
+              "UPDATE": 1
+            },
+            "tables": [
+              "order_line",
+              "stock"
+            ],
+            "columns": [
+              "order_line.ol_i_id",
+              "order_line.ol_supply_w_id",
+              "stock.s_i_id",
+              "stock.s_order_cnt",
+              "stock.s_w_id"
+            ],
+            "read_columns": [
+              "order_line.ol_i_id",
+              "order_line.ol_supply_w_id",
+              "stock.s_i_id",
+              "stock.s_order_cnt",
+              "stock.s_w_id"
+            ],
+            "write_columns": [
+              "stock.s_order_cnt"
+            ],
+            "column_count": 5
+          },
+          "backend": "mysql",
+          "measurement_protocol": "client_wall",
+          "executed_sql": [
+            "SELECT s.s_w_id, s.s_i_id, s.s_order_cnt FROM chbenchmark.stock AS s WHERE s.s_i_id BETWEEN 1 AND 128",
+            "UPDATE chbenchmark.stock AS s SET s_order_cnt = (SELECT COUNT(*) FROM chbenchmark.order_line AS ol WHERE ol.ol_supply_w_id = s.s_w_id AND ol.ol_i_id = s.s_i_id) WHERE s.s_i_id BETWEEN 1 AND 128"
+          ],
+          "select_fetch_protocol": "streaming full result in batches of 4096; PostgreSQL cursor_tuple_fraction=1.0",
+          "row_evidence_definition": "SELECT returned rows; UPDATE matched rows; no committed writes",
+          "plans_are": "non-executing EXPLAIN collected before timing with matching session settings"
+        },
+        {
+          "status": "SUCCESS",
+          "latency_sec": 0.01693085200167843,
+          "statement_execution_sum_sec": 0.016104221998830326,
+          "statement_latencies_sec": [
+            0.0005292940004437696,
+            0.015574927998386556
+          ],
+          "statement_kinds": [
+            "SELECT",
+            "UPDATE"
+          ],
+          "statement_actual_rows": [
+            128,
+            128
+          ],
+          "statement_returned_rows": [
+            128,
+            0
+          ],
+          "statement_write_input_rows": [
+            null,
+            128
+          ],
+          "statement_work_metrics": [
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            },
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            }
+          ],
+          "read_execution_sec": 0.0005292940004437696,
+          "write_execution_sec": 0.015574927998386556,
+          "actual_read_time_ratio": 0.032866784901637164,
+          "work_metrics": {
+            "actual_rows_total": 256,
+            "work_index": 256.0,
+            "shared_blocks_total": 0,
+            "temp_blocks_total": 0,
+            "block_counters_available": false
+          },
+          "plans": [
+            {
+              "Plan": {
+                "Node Type": "mysql:query_block",
+                "Total Cost": 57.86,
+                "Plans": [
+                  {
+                    "Node Type": "mysql:range",
+                    "Relation Name": "s",
+                    "Index Name": "s_i_id",
+                    "Plan Rows": 128,
+                    "Total Cost": 57.86
+                  }
+                ]
+              },
+              "backend": "mysql",
+              "raw_plan": {
+                "query_block": {
+                  "select_id": 1,
+                  "cost_info": {
+                    "query_cost": "57.86"
+                  },
+                  "table": {
+                    "table_name": "s",
+                    "access_type": "range",
+                    "possible_keys": [
+                      "s_i_id"
+                    ],
+                    "key": "s_i_id",
+                    "used_key_parts": [
+                      "s_i_id"
+                    ],
+                    "key_length": "4",
+                    "rows_examined_per_scan": 128,
+                    "rows_produced_per_join": 128,
+                    "filtered": "100.00",
+                    "index_condition": "(`chbenchmark`.`s`.`s_i_id` between 1 and 128)",
+                    "cost_info": {
+                      "read_cost": "45.06",
+                      "eval_cost": "12.80",
+                      "prefix_cost": "57.86",
+                      "data_read_per_join": "149K"
+                    },
+                    "used_columns": [
+                      "s_w_id",
+                      "s_i_id",
+                      "s_order_cnt"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "Plan": {
+                "Node Type": "mysql:query_block",
+                "Plans": [
+                  {
+                    "Node Type": "mysql:range",
+                    "Relation Name": "s",
+                    "Index Name": "s_i_id",
+                    "Filter": "(`chbenchmark`.`s`.`s_i_id` between 1 and 128)"
+                  },
+                  {
+                    "Node Type": "mysql:update_value_subqueries",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:query_block",
+                        "Total Cost": 0.58,
+                        "Plans": [
+                          {
+                            "Node Type": "mysql:ref",
+                            "Relation Name": "ol",
+                            "Index Name": "ol_supply_w_id",
+                            "Plan Rows": 3,
+                            "Total Cost": 0.5800000000000001
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "backend": "mysql",
+              "raw_plan": {
+                "query_block": {
+                  "select_id": 1,
+                  "table": {
+                    "update": true,
+                    "table_name": "s",
+                    "access_type": "range",
+                    "possible_keys": [
+                      "s_i_id"
+                    ],
+                    "key": "s_i_id",
+                    "used_key_parts": [
+                      "s_i_id"
+                    ],
+                    "key_length": "4",
+                    "ref": [
+                      "const"
+                    ],
+                    "rows_examined_per_scan": 128,
+                    "filtered": "100.00",
+                    "attached_condition": "(`chbenchmark`.`s`.`s_i_id` between 1 and 128)"
+                  },
+                  "update_value_subqueries": [
+                    {
+                      "dependent": true,
+                      "cacheable": false,
+                      "query_block": {
+                        "select_id": 2,
+                        "cost_info": {
+                          "query_cost": "0.58"
+                        },
+                        "table": {
+                          "table_name": "ol",
+                          "access_type": "ref",
+                          "possible_keys": [
+                            "ol_supply_w_id"
+                          ],
+                          "key": "ol_supply_w_id",
+                          "used_key_parts": [
+                            "ol_supply_w_id",
+                            "ol_i_id"
+                          ],
+                          "key_length": "8",
+                          "ref": [
+                            "chbenchmark.s.s_w_id",
+                            "chbenchmark.s.s_i_id"
+                          ],
+                          "rows_examined_per_scan": 3,
+                          "rows_produced_per_join": 3,
+                          "filtered": "100.00",
+                          "using_index": true,
+                          "cost_info": {
+                            "read_cost": "0.25",
+                            "eval_cost": "0.33",
+                            "prefix_cost": "0.58",
+                            "data_read_per_join": "445"
+                          },
+                          "used_columns": [
+                            "ol_i_id",
+                            "ol_supply_w_id"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "rollback": true,
+          "latency_definition": "client wall-clock from BEGIN through final statement; rollback excluded",
+          "read_write_time_definition": "sum of client execution+full-fetch time for SELECT / total SELECT+UPDATE time; both engines use the same protocol",
+          "audit": {
+            "statement_counts": {
+              "SELECT": 1,
+              "UPDATE": 1
+            },
+            "tables": [
+              "order_line",
+              "stock"
+            ],
+            "columns": [
+              "order_line.ol_i_id",
+              "order_line.ol_supply_w_id",
+              "stock.s_i_id",
+              "stock.s_order_cnt",
+              "stock.s_w_id"
+            ],
+            "read_columns": [
+              "order_line.ol_i_id",
+              "order_line.ol_supply_w_id",
+              "stock.s_i_id",
+              "stock.s_order_cnt",
+              "stock.s_w_id"
+            ],
+            "write_columns": [
+              "stock.s_order_cnt"
+            ],
+            "column_count": 5
+          },
+          "backend": "mysql",
+          "measurement_protocol": "client_wall",
+          "executed_sql": [
+            "SELECT s.s_w_id, s.s_i_id, s.s_order_cnt FROM chbenchmark.stock AS s WHERE s.s_i_id BETWEEN 1 AND 128",
+            "UPDATE chbenchmark.stock AS s SET s_order_cnt = (SELECT COUNT(*) FROM chbenchmark.order_line AS ol WHERE ol.ol_supply_w_id = s.s_w_id AND ol.ol_i_id = s.s_i_id) WHERE s.s_i_id BETWEEN 1 AND 128"
+          ],
+          "select_fetch_protocol": "streaming full result in batches of 4096; PostgreSQL cursor_tuple_fraction=1.0",
+          "row_evidence_definition": "SELECT returned rows; UPDATE matched rows; no committed writes",
+          "plans_are": "non-executing EXPLAIN collected before timing with matching session settings"
+        }
+      ],
+      "measurement_stability": {
+        "sample_count": 3,
+        "latency_relative_spread": 1.304966599829859,
+        "read_ratio_spread": 0.0799002093722799,
+        "plan_shape_changed": false,
+        "plan_estimates_changed": false,
+        "calibration_reliable": false
+      },
+      "work_quality": {
+        "effective_work": true,
+        "reason": "measured row-producing work is present",
+        "read_actual_rows": 128.0,
+        "write_actual_rows": 128.0,
+        "nonzero_statement_count": 2,
+        "select_statement_count": 1,
+        "update_statement_count": 1,
+        "write_input_rows": 128,
+        "empty_write_input": false
+      }
+    },
+    "score": {},
+    "target_latency_sec": null,
+    "target_read_time_ratio": null
+  },
+  {
+    "latency_sec": 0.013854543001798447,
+    "tables": 2,
+    "columns": 5,
+    "statement_read_ratio": 0.6,
+    "transaction_id": "chbenchmark-calibration-1-256",
+    "business_intent": "Reconcile stock order counts with recorded order-line supply for the selected item cohort.",
+    "table_names": [
+      "order_line",
+      "stock"
+    ],
+    "column_names": [
+      "order_line.ol_i_id",
+      "order_line.ol_supply_w_id",
+      "stock.s_i_id",
+      "stock.s_order_cnt",
+      "stock.s_w_id"
+    ],
+    "statement_counts": {},
+    "sql_statements": [
+      {
+        "kind": "SELECT",
+        "sql": "SELECT s.s_w_id,s.s_i_id,s.s_order_cnt FROM chbenchmark.stock s WHERE s.s_i_id BETWEEN 1 AND 256"
+      },
+      {
+        "kind": "UPDATE",
+        "sql": "UPDATE chbenchmark.stock s SET s_order_cnt=(SELECT COUNT(*) FROM chbenchmark.order_line ol WHERE ol.ol_supply_w_id=s.s_w_id AND ol.ol_i_id=s.s_i_id) WHERE s.s_i_id BETWEEN 1 AND 256"
+      }
+    ],
+    "latency_samples_sec": [
+      0.007053083998471266,
+      0.013854543001798447,
+      0.0141209590001381
+    ],
+    "read_time_sec": 0.0006933490003575571,
+    "write_time_sec": 0.012519805997726507,
+    "read_time_ratio": 0.05247414417359776,
+    "read_time_samples_sec": [
+      0.0007748669995635282,
+      0.0006933490003575571,
+      0.0007098330024746247
+    ],
+    "write_time_samples_sec": [
+      0.005502990999957547,
+      0.012519805997726507,
+      0.01263541599837481
+    ],
+    "measured_at_utc": "2026-11-09T03:18:47.624673+00:00",
+    "database_profile": "chbenchmark_mysql",
+    "dataset_row_counts": {
+      "warehouse": 1,
+      "item": 100000,
+      "stock": 100000,
+      "district": 10,
+      "customer": 30000,
+      "history": 30000,
+      "oorder": 30000,
+      "new_order": 9000,
+      "order_line": 300040,
+      "region": 5,
+      "nation": 62,
+      "supplier": 10000
+    },
+    "measurement_method": "client_wall real execution/full fetch + rollback",
+    "rollback": true,
+    "execution_profile": {
+      "provenance": {
+        "schema_sha256": "1e57c971d75f96f0e141ce5902397657a2c4f1f30eefe3b52c447c140b419137",
+        "backend": "mysql",
+        "measurement_protocol": "client_wall",
+        "dataset_id": "05a17cbb3018e59c3ff176c6208410a3963d80888c887e452f41bf4db9b9468f"
+      },
+      "median_read_time_ratio": 0.053189940661987144,
+      "calibration_only": true,
+      "rollback_verified": true,
+      "resource_measurement": {
+        "protocol": "linux_proc_rss_anon_rollback_v1",
+        "backend": "mysql",
+        "benchmark": "chbenchmark",
+        "transaction_id": "chbenchmark-calibration-1-256",
+        "dataset_id": "2b921112985349adcdf33a00cdced349f35e9f762538fb37b3070a70d05e51d6",
+        "dataset_row_counts": {
+          "warehouse": 100,
+          "item": 100000,
+          "stock": 10000000,
+          "district": 1000,
+          "customer": 3000000,
+          "history": 3000000,
+          "oorder": 3000000,
+          "new_order": 900000,
+          "order_line": 30001892,
+          "region": 5,
+          "nation": 62,
+          "supplier": 10000
+        },
+        "same_row_counts_as_original_history": false,
+        "cpu_scope": "mysql_connection_thread",
+        "memory_scope": "entire_mysqld_process",
+        "memory_field": "RssAnon",
+        "memory_mean": "sum of all active RssAnon samples divided by sample count",
+        "wall_window": "BEGIN through acknowledged ROLLBACK, including full result fetch",
+        "sampling_interval_requested_ms": 1.0,
+        "post_warm_idle_sample_sec": 0.25,
+        "warmup_rollbacks_per_instance": 1,
+        "min_measured_wall_sec_per_instance": 0.75,
+        "statement_timeout_sec": 180,
+        "fetch_batch_rows": 4096,
+        "requested_instances": [
+          1,
+          2,
+          3
+        ],
+        "status": "MEASURED",
+        "trials": [
+          {
+            "instance": 1,
+            "endpoint": "127.0.0.1:53308/chbenchmark",
+            "server_version": "8.4.8",
+            "connection_id": 46,
+            "cpu_task_start_ticks": 2621706380,
+            "rss_process_start_ticks": 2621584104,
+            "cpu_source": "schedstat",
+            "rollback_executions": 2,
+            "statement_rows": [
+              25600,
+              25600
+            ],
+            "statement_rows_consistent": true,
+            "wall_ns": 1197990936,
+            "cpu_ns": 953125743,
+            "rss_anon_sample_count": 984,
+            "rss_anon_sum_kib": 2875157472,
+            "rss_anon_peak_kib": 2921908,
+            "idle_rss_anon_sample_count": 207,
+            "idle_rss_anon_sum_kib": 604834956,
+            "sampling_interval_median_ms": 1.2163305000000002,
+            "sampling_interval_max_ms": 1.422756,
+            "raw_samples_sha256": "c1529f3bf1f7b92ec0f702ee66310da44580cdd44f634d9c1ba271ff0ede37ba"
+          },
+          {
+            "instance": 2,
+            "endpoint": "127.0.0.1:53309/chbenchmark",
+            "server_version": "8.4.8",
+            "connection_id": 40,
+            "cpu_task_start_ticks": 2622041241,
+            "rss_process_start_ticks": 2621585079,
+            "cpu_source": "schedstat",
+            "rollback_executions": 2,
+            "statement_rows": [
+              25600,
+              25600
+            ],
+            "statement_rows_consistent": true,
+            "wall_ns": 1237378218,
+            "cpu_ns": 999973927,
+            "rss_anon_sample_count": 1017,
+            "rss_anon_sum_kib": 2973911400,
+            "rss_anon_peak_kib": 2924200,
+            "idle_rss_anon_sample_count": 209,
+            "idle_rss_anon_sum_kib": 611157800,
+            "sampling_interval_median_ms": 1.215067,
+            "sampling_interval_max_ms": 1.432279,
+            "raw_samples_sha256": "a9cf36811019d50284b01661cc197da9a9c7d177187bd9d631c76acebaf57f84"
+          },
+          {
+            "instance": 3,
+            "endpoint": "127.0.0.1:53310/chbenchmark",
+            "server_version": "8.4.8",
+            "connection_id": 40,
+            "cpu_task_start_ticks": 2622046226,
+            "rss_process_start_ticks": 2621586052,
+            "cpu_source": "schedstat",
+            "rollback_executions": 2,
+            "statement_rows": [
+              25600,
+              25600
+            ],
+            "statement_rows_consistent": true,
+            "wall_ns": 1211182261,
+            "cpu_ns": 965719965,
+            "rss_anon_sample_count": 998,
+            "rss_anon_sum_kib": 2902922520,
+            "rss_anon_peak_kib": 2908740,
+            "idle_rss_anon_sample_count": 208,
+            "idle_rss_anon_sum_kib": 605017920,
+            "sampling_interval_median_ms": 1.212911,
+            "sampling_interval_max_ms": 1.27987,
+            "raw_samples_sha256": "9a3ef4b6e3938b4aa5235b35582df337d434407b2976bf6021b54e5fc716fe9a"
+          }
+        ],
+        "executed_sql_sha256": "7475589d3fcac728d06ddb4adcfc9cc5ba49fc1e1ff88897340a32ef16cc6bb0",
+        "rollback_executions": 6,
+        "cpu_time_total_ns": 2918819635,
+        "transaction_wall_total_ns": 3646551415,
+        "cpu_time_mean_ms": 486.4699391666667,
+        "transaction_wall_mean_sec": 0.6077585691666666,
+        "cpu_utilization_percent_one_core": 80.04328755638839,
+        "rss_anon_sample_count": 2999,
+        "rss_anon_sum_kib": 8751991392,
+        "rss_anon_mean_mib": 2849.9054997499165,
+        "rss_anon_peak_mib": 2855.6640625,
+        "post_warm_idle_rss_anon_mean_mib": 2849.9054997499165,
+        "rss_anon_mean_minus_idle_mib": 0.0,
+        "measured_at_utc": "2026-11-15T15:34:32.400905+00:00",
+        "replay_timing": {
+          "latency_mean_sec_excluding_rollback": 0.4535501706666667,
+          "read_time_ratio": 0.40086643049136367,
+          "read_time_total_ns": 1089451749,
+          "write_time_total_ns": 1628290786,
+          "definition": "same executions as resource samples; read ratio based on full-fetch statement wall time"
+        }
+      }
+    },
+    "refresh_metadata": {},
+    "semantic_evaluation": {},
+    "business_closure": {},
+    "repair_metadata": {},
+    "execution_evidence": {
+      "status": "SUCCESS",
+      "latency_sec": 0.013854543001798447,
+      "statement_execution_sum_sec": 0.013213154998084065,
+      "statement_latencies_sec": [
+        0.0006933490003575571,
+        0.012519805997726507
+      ],
+      "statement_kinds": [
+        "SELECT",
+        "UPDATE"
+      ],
+      "statement_actual_rows": [
+        256,
+        256
+      ],
+      "statement_returned_rows": [
+        256,
+        0
+      ],
+      "statement_write_input_rows": [
+        null,
+        256
+      ],
+      "statement_work_metrics": [
+        {
+          "actual_rows_total": 0,
+          "shared_blocks_total": 0,
+          "temp_blocks_total": 0,
+          "work_index": 1.0
+        },
+        {
+          "actual_rows_total": 0,
+          "shared_blocks_total": 0,
+          "temp_blocks_total": 0,
+          "work_index": 1.0
+        }
+      ],
+      "read_execution_sec": 0.0006933490003575571,
+      "write_execution_sec": 0.012519805997726507,
+      "actual_read_time_ratio": 0.05247414417359776,
+      "work_metrics": {
+        "actual_rows_total": 512,
+        "work_index": 512.0,
+        "shared_blocks_total": 0,
+        "temp_blocks_total": 0,
+        "block_counters_available": false
+      },
+      "plans": [
+        {
+          "Plan": {
+            "Node Type": "mysql:query_block",
+            "Total Cost": 115.46,
+            "Plans": [
+              {
+                "Node Type": "mysql:range",
+                "Relation Name": "s",
+                "Index Name": "s_i_id",
+                "Plan Rows": 256,
+                "Total Cost": 115.46000000000001
+              }
+            ]
+          },
+          "backend": "mysql",
+          "raw_plan": {
+            "query_block": {
+              "select_id": 1,
+              "cost_info": {
+                "query_cost": "115.46"
+              },
+              "table": {
+                "table_name": "s",
+                "access_type": "range",
+                "possible_keys": [
+                  "s_i_id"
+                ],
+                "key": "s_i_id",
+                "used_key_parts": [
+                  "s_i_id"
+                ],
+                "key_length": "4",
+                "rows_examined_per_scan": 256,
+                "rows_produced_per_join": 256,
+                "filtered": "100.00",
+                "index_condition": "(`chbenchmark`.`s`.`s_i_id` between 1 and 256)",
+                "cost_info": {
+                  "read_cost": "89.86",
+                  "eval_cost": "25.60",
+                  "prefix_cost": "115.46",
+                  "data_read_per_join": "298K"
+                },
+                "used_columns": [
+                  "s_w_id",
+                  "s_i_id",
+                  "s_order_cnt"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "Plan": {
+            "Node Type": "mysql:query_block",
+            "Plans": [
+              {
+                "Node Type": "mysql:range",
+                "Relation Name": "s",
+                "Index Name": "s_i_id",
+                "Filter": "(`chbenchmark`.`s`.`s_i_id` between 1 and 256)"
+              },
+              {
+                "Node Type": "mysql:update_value_subqueries",
+                "Plans": [
+                  {
+                    "Node Type": "mysql:query_block",
+                    "Total Cost": 0.58,
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:ref",
+                        "Relation Name": "ol",
+                        "Index Name": "ol_supply_w_id",
+                        "Plan Rows": 3,
+                        "Total Cost": 0.5800000000000001
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "backend": "mysql",
+          "raw_plan": {
+            "query_block": {
+              "select_id": 1,
+              "table": {
+                "update": true,
+                "table_name": "s",
+                "access_type": "range",
+                "possible_keys": [
+                  "s_i_id"
+                ],
+                "key": "s_i_id",
+                "used_key_parts": [
+                  "s_i_id"
+                ],
+                "key_length": "4",
+                "ref": [
+                  "const"
+                ],
+                "rows_examined_per_scan": 256,
+                "filtered": "100.00",
+                "attached_condition": "(`chbenchmark`.`s`.`s_i_id` between 1 and 256)"
+              },
+              "update_value_subqueries": [
+                {
+                  "dependent": true,
+                  "cacheable": false,
+                  "query_block": {
+                    "select_id": 2,
+                    "cost_info": {
+                      "query_cost": "0.58"
+                    },
+                    "table": {
+                      "table_name": "ol",
+                      "access_type": "ref",
+                      "possible_keys": [
+                        "ol_supply_w_id"
+                      ],
+                      "key": "ol_supply_w_id",
+                      "used_key_parts": [
+                        "ol_supply_w_id",
+                        "ol_i_id"
+                      ],
+                      "key_length": "8",
+                      "ref": [
+                        "chbenchmark.s.s_w_id",
+                        "chbenchmark.s.s_i_id"
+                      ],
+                      "rows_examined_per_scan": 3,
+                      "rows_produced_per_join": 3,
+                      "filtered": "100.00",
+                      "using_index": true,
+                      "cost_info": {
+                        "read_cost": "0.25",
+                        "eval_cost": "0.33",
+                        "prefix_cost": "0.58",
+                        "data_read_per_join": "445"
+                      },
+                      "used_columns": [
+                        "ol_i_id",
+                        "ol_supply_w_id"
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "rollback": true,
+      "latency_definition": "client wall-clock from BEGIN through final statement; rollback excluded",
+      "read_write_time_definition": "sum of client execution+full-fetch time for SELECT / total SELECT+UPDATE time; both engines use the same protocol",
+      "audit": {
+        "statement_counts": {
+          "SELECT": 1,
+          "UPDATE": 1
+        },
+        "tables": [
+          "order_line",
+          "stock"
+        ],
+        "columns": [
+          "order_line.ol_i_id",
+          "order_line.ol_supply_w_id",
+          "stock.s_i_id",
+          "stock.s_order_cnt",
+          "stock.s_w_id"
+        ],
+        "read_columns": [
+          "order_line.ol_i_id",
+          "order_line.ol_supply_w_id",
+          "stock.s_i_id",
+          "stock.s_order_cnt",
+          "stock.s_w_id"
+        ],
+        "write_columns": [
+          "stock.s_order_cnt"
+        ],
+        "column_count": 5
+      },
+      "backend": "mysql",
+      "measurement_protocol": "client_wall",
+      "executed_sql": [
+        "SELECT s.s_w_id, s.s_i_id, s.s_order_cnt FROM chbenchmark.stock AS s WHERE s.s_i_id BETWEEN 1 AND 256",
+        "UPDATE chbenchmark.stock AS s SET s_order_cnt = (SELECT COUNT(*) FROM chbenchmark.order_line AS ol WHERE ol.ol_supply_w_id = s.s_w_id AND ol.ol_i_id = s.s_i_id) WHERE s.s_i_id BETWEEN 1 AND 256"
+      ],
+      "select_fetch_protocol": "streaming full result in batches of 4096; PostgreSQL cursor_tuple_fraction=1.0",
+      "row_evidence_definition": "SELECT returned rows; UPDATE matched rows; no committed writes",
+      "plans_are": "non-executing EXPLAIN collected before timing with matching session settings",
+      "requested_repetitions": 3,
+      "effective_repetitions": 3,
+      "warmup_repetitions": 1,
+      "warmup_latencies_sec": [
+        0.012339722998149227
+      ],
+      "median_latency_sec": 0.013854543001798447,
+      "median_read_time_ratio": 0.053189940661987144,
+      "measurement_aggregation": "observed sample nearest median latency; paired read/write evidence",
+      "latency_relative_spread": 0.5101485484399854,
+      "repetitions": 3,
+      "successful_repetitions": 3,
+      "validation_complete": true,
+      "budget_limited": false,
+      "latency_samples_sec": [
+        0.007053083998471266,
+        0.013854543001798447,
+        0.0141209590001381
+      ],
+      "read_execution_samples_sec": [
+        0.0007748669995635282,
+        0.0006933490003575571,
+        0.0007098330024746247
+      ],
+      "write_execution_samples_sec": [
+        0.005502990999957547,
+        0.012519805997726507,
+        0.01263541599837481
+      ],
+      "read_time_ratio_samples": [
+        0.12342856426867911,
+        0.05247414417359776,
+        0.053189940661987144
+      ],
+      "median_work_metrics": {
+        "actual_rows_total": 512.0,
+        "shared_blocks_total": 0.0,
+        "temp_blocks_total": 0.0,
+        "work_index": 512.0
+      },
+      "measurement_samples": [
+        {
+          "status": "SUCCESS",
+          "latency_sec": 0.007053083998471266,
+          "statement_execution_sum_sec": 0.006277857999521075,
+          "statement_latencies_sec": [
+            0.0007748669995635282,
+            0.005502990999957547
+          ],
+          "statement_kinds": [
+            "SELECT",
+            "UPDATE"
+          ],
+          "statement_actual_rows": [
+            256,
+            256
+          ],
+          "statement_returned_rows": [
+            256,
+            0
+          ],
+          "statement_write_input_rows": [
+            null,
+            256
+          ],
+          "statement_work_metrics": [
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            },
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            }
+          ],
+          "read_execution_sec": 0.0007748669995635282,
+          "write_execution_sec": 0.005502990999957547,
+          "actual_read_time_ratio": 0.12342856426867911,
+          "work_metrics": {
+            "actual_rows_total": 512,
+            "work_index": 512.0,
+            "shared_blocks_total": 0,
+            "temp_blocks_total": 0,
+            "block_counters_available": false
+          },
+          "plans": [
+            {
+              "Plan": {
+                "Node Type": "mysql:query_block",
+                "Total Cost": 115.46,
+                "Plans": [
+                  {
+                    "Node Type": "mysql:range",
+                    "Relation Name": "s",
+                    "Index Name": "s_i_id",
+                    "Plan Rows": 256,
+                    "Total Cost": 115.46000000000001
+                  }
+                ]
+              },
+              "backend": "mysql",
+              "raw_plan": {
+                "query_block": {
+                  "select_id": 1,
+                  "cost_info": {
+                    "query_cost": "115.46"
+                  },
+                  "table": {
+                    "table_name": "s",
+                    "access_type": "range",
+                    "possible_keys": [
+                      "s_i_id"
+                    ],
+                    "key": "s_i_id",
+                    "used_key_parts": [
+                      "s_i_id"
+                    ],
+                    "key_length": "4",
+                    "rows_examined_per_scan": 256,
+                    "rows_produced_per_join": 256,
+                    "filtered": "100.00",
+                    "index_condition": "(`chbenchmark`.`s`.`s_i_id` between 1 and 256)",
+                    "cost_info": {
+                      "read_cost": "89.86",
+                      "eval_cost": "25.60",
+                      "prefix_cost": "115.46",
+                      "data_read_per_join": "298K"
+                    },
+                    "used_columns": [
+                      "s_w_id",
+                      "s_i_id",
+                      "s_order_cnt"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "Plan": {
+                "Node Type": "mysql:query_block",
+                "Plans": [
+                  {
+                    "Node Type": "mysql:range",
+                    "Relation Name": "s",
+                    "Index Name": "s_i_id",
+                    "Filter": "(`chbenchmark`.`s`.`s_i_id` between 1 and 256)"
+                  },
+                  {
+                    "Node Type": "mysql:update_value_subqueries",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:query_block",
+                        "Total Cost": 0.58,
+                        "Plans": [
+                          {
+                            "Node Type": "mysql:ref",
+                            "Relation Name": "ol",
+                            "Index Name": "ol_supply_w_id",
+                            "Plan Rows": 3,
+                            "Total Cost": 0.5800000000000001
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "backend": "mysql",
+              "raw_plan": {
+                "query_block": {
+                  "select_id": 1,
+                  "table": {
+                    "update": true,
+                    "table_name": "s",
+                    "access_type": "range",
+                    "possible_keys": [
+                      "s_i_id"
+                    ],
+                    "key": "s_i_id",
+                    "used_key_parts": [
+                      "s_i_id"
+                    ],
+                    "key_length": "4",
+                    "ref": [
+                      "const"
+                    ],
+                    "rows_examined_per_scan": 256,
+                    "filtered": "100.00",
+                    "attached_condition": "(`chbenchmark`.`s`.`s_i_id` between 1 and 256)"
+                  },
+                  "update_value_subqueries": [
+                    {
+                      "dependent": true,
+                      "cacheable": false,
+                      "query_block": {
+                        "select_id": 2,
+                        "cost_info": {
+                          "query_cost": "0.58"
+                        },
+                        "table": {
+                          "table_name": "ol",
+                          "access_type": "ref",
+                          "possible_keys": [
+                            "ol_supply_w_id"
+                          ],
+                          "key": "ol_supply_w_id",
+                          "used_key_parts": [
+                            "ol_supply_w_id",
+                            "ol_i_id"
+                          ],
+                          "key_length": "8",
+                          "ref": [
+                            "chbenchmark.s.s_w_id",
+                            "chbenchmark.s.s_i_id"
+                          ],
+                          "rows_examined_per_scan": 3,
+                          "rows_produced_per_join": 3,
+                          "filtered": "100.00",
+                          "using_index": true,
+                          "cost_info": {
+                            "read_cost": "0.25",
+                            "eval_cost": "0.33",
+                            "prefix_cost": "0.58",
+                            "data_read_per_join": "445"
+                          },
+                          "used_columns": [
+                            "ol_i_id",
+                            "ol_supply_w_id"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "rollback": true,
+          "latency_definition": "client wall-clock from BEGIN through final statement; rollback excluded",
+          "read_write_time_definition": "sum of client execution+full-fetch time for SELECT / total SELECT+UPDATE time; both engines use the same protocol",
+          "audit": {
+            "statement_counts": {
+              "SELECT": 1,
+              "UPDATE": 1
+            },
+            "tables": [
+              "order_line",
+              "stock"
+            ],
+            "columns": [
+              "order_line.ol_i_id",
+              "order_line.ol_supply_w_id",
+              "stock.s_i_id",
+              "stock.s_order_cnt",
+              "stock.s_w_id"
+            ],
+            "read_columns": [
+              "order_line.ol_i_id",
+              "order_line.ol_supply_w_id",
+              "stock.s_i_id",
+              "stock.s_order_cnt",
+              "stock.s_w_id"
+            ],
+            "write_columns": [
+              "stock.s_order_cnt"
+            ],
+            "column_count": 5
+          },
+          "backend": "mysql",
+          "measurement_protocol": "client_wall",
+          "executed_sql": [
+            "SELECT s.s_w_id, s.s_i_id, s.s_order_cnt FROM chbenchmark.stock AS s WHERE s.s_i_id BETWEEN 1 AND 256",
+            "UPDATE chbenchmark.stock AS s SET s_order_cnt = (SELECT COUNT(*) FROM chbenchmark.order_line AS ol WHERE ol.ol_supply_w_id = s.s_w_id AND ol.ol_i_id = s.s_i_id) WHERE s.s_i_id BETWEEN 1 AND 256"
+          ],
+          "select_fetch_protocol": "streaming full result in batches of 4096; PostgreSQL cursor_tuple_fraction=1.0",
+          "row_evidence_definition": "SELECT returned rows; UPDATE matched rows; no committed writes",
+          "plans_are": "non-executing EXPLAIN collected before timing with matching session settings"
+        },
+        {
+          "status": "SUCCESS",
+          "latency_sec": 0.013854543001798447,
+          "statement_execution_sum_sec": 0.013213154998084065,
+          "statement_latencies_sec": [
+            0.0006933490003575571,
+            0.012519805997726507
+          ],
+          "statement_kinds": [
+            "SELECT",
+            "UPDATE"
+          ],
+          "statement_actual_rows": [
+            256,
+            256
+          ],
+          "statement_returned_rows": [
+            256,
+            0
+          ],
+          "statement_write_input_rows": [
+            null,
+            256
+          ],
+          "statement_work_metrics": [
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            },
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            }
+          ],
+          "read_execution_sec": 0.0006933490003575571,
+          "write_execution_sec": 0.012519805997726507,
+          "actual_read_time_ratio": 0.05247414417359776,
+          "work_metrics": {
+            "actual_rows_total": 512,
+            "work_index": 512.0,
+            "shared_blocks_total": 0,
+            "temp_blocks_total": 0,
+            "block_counters_available": false
+          },
+          "plans": [
+            {
+              "Plan": {
+                "Node Type": "mysql:query_block",
+                "Total Cost": 115.46,
+                "Plans": [
+                  {
+                    "Node Type": "mysql:range",
+                    "Relation Name": "s",
+                    "Index Name": "s_i_id",
+                    "Plan Rows": 256,
+                    "Total Cost": 115.46000000000001
+                  }
+                ]
+              },
+              "backend": "mysql",
+              "raw_plan": {
+                "query_block": {
+                  "select_id": 1,
+                  "cost_info": {
+                    "query_cost": "115.46"
+                  },
+                  "table": {
+                    "table_name": "s",
+                    "access_type": "range",
+                    "possible_keys": [
+                      "s_i_id"
+                    ],
+                    "key": "s_i_id",
+                    "used_key_parts": [
+                      "s_i_id"
+                    ],
+                    "key_length": "4",
+                    "rows_examined_per_scan": 256,
+                    "rows_produced_per_join": 256,
+                    "filtered": "100.00",
+                    "index_condition": "(`chbenchmark`.`s`.`s_i_id` between 1 and 256)",
+                    "cost_info": {
+                      "read_cost": "89.86",
+                      "eval_cost": "25.60",
+                      "prefix_cost": "115.46",
+                      "data_read_per_join": "298K"
+                    },
+                    "used_columns": [
+                      "s_w_id",
+                      "s_i_id",
+                      "s_order_cnt"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "Plan": {
+                "Node Type": "mysql:query_block",
+                "Plans": [
+                  {
+                    "Node Type": "mysql:range",
+                    "Relation Name": "s",
+                    "Index Name": "s_i_id",
+                    "Filter": "(`chbenchmark`.`s`.`s_i_id` between 1 and 256)"
+                  },
+                  {
+                    "Node Type": "mysql:update_value_subqueries",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:query_block",
+                        "Total Cost": 0.58,
+                        "Plans": [
+                          {
+                            "Node Type": "mysql:ref",
+                            "Relation Name": "ol",
+                            "Index Name": "ol_supply_w_id",
+                            "Plan Rows": 3,
+                            "Total Cost": 0.5800000000000001
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "backend": "mysql",
+              "raw_plan": {
+                "query_block": {
+                  "select_id": 1,
+                  "table": {
+                    "update": true,
+                    "table_name": "s",
+                    "access_type": "range",
+                    "possible_keys": [
+                      "s_i_id"
+                    ],
+                    "key": "s_i_id",
+                    "used_key_parts": [
+                      "s_i_id"
+                    ],
+                    "key_length": "4",
+                    "ref": [
+                      "const"
+                    ],
+                    "rows_examined_per_scan": 256,
+                    "filtered": "100.00",
+                    "attached_condition": "(`chbenchmark`.`s`.`s_i_id` between 1 and 256)"
+                  },
+                  "update_value_subqueries": [
+                    {
+                      "dependent": true,
+                      "cacheable": false,
+                      "query_block": {
+                        "select_id": 2,
+                        "cost_info": {
+                          "query_cost": "0.58"
+                        },
+                        "table": {
+                          "table_name": "ol",
+                          "access_type": "ref",
+                          "possible_keys": [
+                            "ol_supply_w_id"
+                          ],
+                          "key": "ol_supply_w_id",
+                          "used_key_parts": [
+                            "ol_supply_w_id",
+                            "ol_i_id"
+                          ],
+                          "key_length": "8",
+                          "ref": [
+                            "chbenchmark.s.s_w_id",
+                            "chbenchmark.s.s_i_id"
+                          ],
+                          "rows_examined_per_scan": 3,
+                          "rows_produced_per_join": 3,
+                          "filtered": "100.00",
+                          "using_index": true,
+                          "cost_info": {
+                            "read_cost": "0.25",
+                            "eval_cost": "0.33",
+                            "prefix_cost": "0.58",
+                            "data_read_per_join": "445"
+                          },
+                          "used_columns": [
+                            "ol_i_id",
+                            "ol_supply_w_id"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "rollback": true,
+          "latency_definition": "client wall-clock from BEGIN through final statement; rollback excluded",
+          "read_write_time_definition": "sum of client execution+full-fetch time for SELECT / total SELECT+UPDATE time; both engines use the same protocol",
+          "audit": {
+            "statement_counts": {
+              "SELECT": 1,
+              "UPDATE": 1
+            },
+            "tables": [
+              "order_line",
+              "stock"
+            ],
+            "columns": [
+              "order_line.ol_i_id",
+              "order_line.ol_supply_w_id",
+              "stock.s_i_id",
+              "stock.s_order_cnt",
+              "stock.s_w_id"
+            ],
+            "read_columns": [
+              "order_line.ol_i_id",
+              "order_line.ol_supply_w_id",
+              "stock.s_i_id",
+              "stock.s_order_cnt",
+              "stock.s_w_id"
+            ],
+            "write_columns": [
+              "stock.s_order_cnt"
+            ],
+            "column_count": 5
+          },
+          "backend": "mysql",
+          "measurement_protocol": "client_wall",
+          "executed_sql": [
+            "SELECT s.s_w_id, s.s_i_id, s.s_order_cnt FROM chbenchmark.stock AS s WHERE s.s_i_id BETWEEN 1 AND 256",
+            "UPDATE chbenchmark.stock AS s SET s_order_cnt = (SELECT COUNT(*) FROM chbenchmark.order_line AS ol WHERE ol.ol_supply_w_id = s.s_w_id AND ol.ol_i_id = s.s_i_id) WHERE s.s_i_id BETWEEN 1 AND 256"
+          ],
+          "select_fetch_protocol": "streaming full result in batches of 4096; PostgreSQL cursor_tuple_fraction=1.0",
+          "row_evidence_definition": "SELECT returned rows; UPDATE matched rows; no committed writes",
+          "plans_are": "non-executing EXPLAIN collected before timing with matching session settings"
+        },
+        {
+          "status": "SUCCESS",
+          "latency_sec": 0.0141209590001381,
+          "statement_execution_sum_sec": 0.013345249000849435,
+          "statement_latencies_sec": [
+            0.0007098330024746247,
+            0.01263541599837481
+          ],
+          "statement_kinds": [
+            "SELECT",
+            "UPDATE"
+          ],
+          "statement_actual_rows": [
+            256,
+            256
+          ],
+          "statement_returned_rows": [
+            256,
+            0
+          ],
+          "statement_write_input_rows": [
+            null,
+            256
+          ],
+          "statement_work_metrics": [
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            },
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            }
+          ],
+          "read_execution_sec": 0.0007098330024746247,
+          "write_execution_sec": 0.01263541599837481,
+          "actual_read_time_ratio": 0.053189940661987144,
+          "work_metrics": {
+            "actual_rows_total": 512,
+            "work_index": 512.0,
+            "shared_blocks_total": 0,
+            "temp_blocks_total": 0,
+            "block_counters_available": false
+          },
+          "plans": [
+            {
+              "Plan": {
+                "Node Type": "mysql:query_block",
+                "Total Cost": 115.46,
+                "Plans": [
+                  {
+                    "Node Type": "mysql:range",
+                    "Relation Name": "s",
+                    "Index Name": "s_i_id",
+                    "Plan Rows": 256,
+                    "Total Cost": 115.46000000000001
+                  }
+                ]
+              },
+              "backend": "mysql",
+              "raw_plan": {
+                "query_block": {
+                  "select_id": 1,
+                  "cost_info": {
+                    "query_cost": "115.46"
+                  },
+                  "table": {
+                    "table_name": "s",
+                    "access_type": "range",
+                    "possible_keys": [
+                      "s_i_id"
+                    ],
+                    "key": "s_i_id",
+                    "used_key_parts": [
+                      "s_i_id"
+                    ],
+                    "key_length": "4",
+                    "rows_examined_per_scan": 256,
+                    "rows_produced_per_join": 256,
+                    "filtered": "100.00",
+                    "index_condition": "(`chbenchmark`.`s`.`s_i_id` between 1 and 256)",
+                    "cost_info": {
+                      "read_cost": "89.86",
+                      "eval_cost": "25.60",
+                      "prefix_cost": "115.46",
+                      "data_read_per_join": "298K"
+                    },
+                    "used_columns": [
+                      "s_w_id",
+                      "s_i_id",
+                      "s_order_cnt"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "Plan": {
+                "Node Type": "mysql:query_block",
+                "Plans": [
+                  {
+                    "Node Type": "mysql:range",
+                    "Relation Name": "s",
+                    "Index Name": "s_i_id",
+                    "Filter": "(`chbenchmark`.`s`.`s_i_id` between 1 and 256)"
+                  },
+                  {
+                    "Node Type": "mysql:update_value_subqueries",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:query_block",
+                        "Total Cost": 0.58,
+                        "Plans": [
+                          {
+                            "Node Type": "mysql:ref",
+                            "Relation Name": "ol",
+                            "Index Name": "ol_supply_w_id",
+                            "Plan Rows": 3,
+                            "Total Cost": 0.5800000000000001
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "backend": "mysql",
+              "raw_plan": {
+                "query_block": {
+                  "select_id": 1,
+                  "table": {
+                    "update": true,
+                    "table_name": "s",
+                    "access_type": "range",
+                    "possible_keys": [
+                      "s_i_id"
+                    ],
+                    "key": "s_i_id",
+                    "used_key_parts": [
+                      "s_i_id"
+                    ],
+                    "key_length": "4",
+                    "ref": [
+                      "const"
+                    ],
+                    "rows_examined_per_scan": 256,
+                    "filtered": "100.00",
+                    "attached_condition": "(`chbenchmark`.`s`.`s_i_id` between 1 and 256)"
+                  },
+                  "update_value_subqueries": [
+                    {
+                      "dependent": true,
+                      "cacheable": false,
+                      "query_block": {
+                        "select_id": 2,
+                        "cost_info": {
+                          "query_cost": "0.58"
+                        },
+                        "table": {
+                          "table_name": "ol",
+                          "access_type": "ref",
+                          "possible_keys": [
+                            "ol_supply_w_id"
+                          ],
+                          "key": "ol_supply_w_id",
+                          "used_key_parts": [
+                            "ol_supply_w_id",
+                            "ol_i_id"
+                          ],
+                          "key_length": "8",
+                          "ref": [
+                            "chbenchmark.s.s_w_id",
+                            "chbenchmark.s.s_i_id"
+                          ],
+                          "rows_examined_per_scan": 3,
+                          "rows_produced_per_join": 3,
+                          "filtered": "100.00",
+                          "using_index": true,
+                          "cost_info": {
+                            "read_cost": "0.25",
+                            "eval_cost": "0.33",
+                            "prefix_cost": "0.58",
+                            "data_read_per_join": "445"
+                          },
+                          "used_columns": [
+                            "ol_i_id",
+                            "ol_supply_w_id"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "rollback": true,
+          "latency_definition": "client wall-clock from BEGIN through final statement; rollback excluded",
+          "read_write_time_definition": "sum of client execution+full-fetch time for SELECT / total SELECT+UPDATE time; both engines use the same protocol",
+          "audit": {
+            "statement_counts": {
+              "SELECT": 1,
+              "UPDATE": 1
+            },
+            "tables": [
+              "order_line",
+              "stock"
+            ],
+            "columns": [
+              "order_line.ol_i_id",
+              "order_line.ol_supply_w_id",
+              "stock.s_i_id",
+              "stock.s_order_cnt",
+              "stock.s_w_id"
+            ],
+            "read_columns": [
+              "order_line.ol_i_id",
+              "order_line.ol_supply_w_id",
+              "stock.s_i_id",
+              "stock.s_order_cnt",
+              "stock.s_w_id"
+            ],
+            "write_columns": [
+              "stock.s_order_cnt"
+            ],
+            "column_count": 5
+          },
+          "backend": "mysql",
+          "measurement_protocol": "client_wall",
+          "executed_sql": [
+            "SELECT s.s_w_id, s.s_i_id, s.s_order_cnt FROM chbenchmark.stock AS s WHERE s.s_i_id BETWEEN 1 AND 256",
+            "UPDATE chbenchmark.stock AS s SET s_order_cnt = (SELECT COUNT(*) FROM chbenchmark.order_line AS ol WHERE ol.ol_supply_w_id = s.s_w_id AND ol.ol_i_id = s.s_i_id) WHERE s.s_i_id BETWEEN 1 AND 256"
+          ],
+          "select_fetch_protocol": "streaming full result in batches of 4096; PostgreSQL cursor_tuple_fraction=1.0",
+          "row_evidence_definition": "SELECT returned rows; UPDATE matched rows; no committed writes",
+          "plans_are": "non-executing EXPLAIN collected before timing with matching session settings"
+        }
+      ],
+      "measurement_stability": {
+        "sample_count": 3,
+        "latency_relative_spread": 0.5101485484399854,
+        "read_ratio_spread": 0.07095442009508135,
+        "plan_shape_changed": false,
+        "plan_estimates_changed": false,
+        "calibration_reliable": false
+      },
+      "work_quality": {
+        "effective_work": true,
+        "reason": "measured row-producing work is present",
+        "read_actual_rows": 256.0,
+        "write_actual_rows": 256.0,
+        "nonzero_statement_count": 2,
+        "select_statement_count": 1,
+        "update_statement_count": 1,
+        "write_input_rows": 256,
+        "empty_write_input": false
+      }
+    },
+    "score": {},
+    "target_latency_sec": null,
+    "target_read_time_ratio": null
+  }
+]

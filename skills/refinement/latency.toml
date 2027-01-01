@@ -1,0 +1,38 @@
+performance_task = """
+PERFORMANCE REDESIGN TASK, not a formatting repair. The previous SQL is an EXHAUSTED baseline, NOT the \
+desired answer. {instruction}
+You MUST change the actual relational computation on the exhausted side, not just aliases, bounds, wording or \
+LIMIT. Returning the same SQL will be rejected before measurement. Consider a detailed useful business report \
+with per-entity joins, aggregation, ordered window calculations or ranking instead of a cheap count per \
+partition. Choose a design whose full-range work plausibly exceeds required_side_execution_sec, leaving range \
+tuning headroom. Avoid per-row correlated scans over the same entire partition. Preserve_statements are \
+immutable SQL; copy them exactly. Explain the revised business purpose truthfully, and never claim the \
+diagnostic report drives an UPDATE that does not consume it.
+"""
+
+full_range = """
+full range too cheap: needs greater useful work per entity"""
+
+minimum_range = """
+minimum range too costly: needs finer indexed entity grain"""
+
+replan = """
+Generate genuinely useful scalable work, not padding, LIMIT changes or another exhausted scan. For \
+insufficient capacity use meaningful finer-grain aggregation, complete-key joins, rankings or maintenance. \
+For excessive minimum cost use a finer indexed entity range with leading keys fixed. For zero-hit work \
+inspect sampled null/distinct/domain evidence; replace contradictory business guards with an honestly \
+described maintenance intent. Do not widen an empty logical predicate repeatedly."""
+
+both_sides = """
+ Address EVERY listed exhausted side in this proposal. Compare the measured needed_work_factor with the \
+proposed change; small cosmetic changes cannot bridge a large deficit. Design meaningful work with tuning \
+headroom, not an initial range already at full capacity."""
+
+fresh_candidate = """
+Create a simpler fresh executable contract. Avoid the failed shape; numeric history only. Keep independently \
+scalable report/maintenance and actual matched-target coverage."""
+
+preserve_other_side = """
+ Rewrite ONLY {kind}; preserve all other statements EXACTLY, including tuned ranges."""
+
+unchanged_structure = "performance replan did not change exhausted workload; change computation, not ranges or labels"

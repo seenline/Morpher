@@ -1,0 +1,27 @@
+latency_mysql = """
+
+Execution backend: MySQL 8.4. Return canonical PostgreSQL-style SQL for the shared AST validator; the \
+execution adapter translates it to MySQL. Use the portable SQL subset: no PostgreSQL-only functions, DISTINCT \
+ON, aggregate FILTER, MATERIALIZED CTEs or RETURNING. Use complete-key joins and portable derived tables. The \
+statement timings are client execution plus full result fetch, not optimizer cost or PostgreSQL EXPLAIN \
+ANALYZE times."""
+
+latency_output = """
+
+
+STRICT OUTPUT CONTRACT: Return one JSON object satisfying this exact schema. Include every required field; do \
+not rename fields or return a partial verdict.
+"""
+
+latency_retry = """
+The previous JSON did not satisfy the required output schema. Correct it and return the complete JSON object \
+only. Validation detail: """
+
+required_schema = """
+
+Required schema: """
+
+resource_output = """
+
+Return exactly one JSON object matching this schema:
+"""

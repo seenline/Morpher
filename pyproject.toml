@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "morpher"
+version = "1.1.0"
+description = "Metric-aware transaction generation and concurrent workload composition"
+requires-python = ">=3.12"
+dependencies = [
+    "sqlglot==29.0.1", "pydantic==2.10.4", "httpx==0.28.1",
+    "psycopg[binary]==3.3.4",
+    "PyMySQL[rsa]==1.2.3", "numpy==1.26.4", "scipy==1.15.3",
+]
+
+[project.scripts]
+morpher = "Generation.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/Generation", "src/Composition"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"resources" = "Generation/resources"
+"config" = "Generation/config"
+"config.json" = "Generation/config.json"
+"skills" = "Generation/skills"

@@ -1,0 +1,28 @@
+validity_repair = """
+Repair exactly the reported defect; keep a complete controllable candidate."""
+
+replacement = """
+Design a genuinely different useful controllable business transaction. The previous business family could not \
+reach the resource target. Changing business is explicit here. Use the previous SQL and measured failure to \
+avoid repeating the same implementation, aliases or range-only variations."""
+
+redesign = """
+Redesign meaningful computation within the exact frozen business contract. Change relational \
+computation/plan, not names or numeric bounds alone. Keep mandatory dependencies and invariants. Improve \
+measured resource response; latency is not a goal. Return the same frozen business closure verbatim, adding \
+only necessary source dependencies."""
+
+invalid_initial = """
+Initial candidate designs were invalid. Choose a different coherent business computation; keep exact keys, \
+real column meanings and two independent controllable scopes. Do not repeat the failed SQL shape."""
+
+weak_utility = """
+Numeric ranges cannot repair weak business utility. Improve the substantive report within the frozen business \
+purpose before spending more numerical probes."""
+
+probe_limit = """
+Local response at current probe limits; redesign may recover capacity. Not global unreachability."""
+
+invalid_axis = "; one authority must bind ONE physical interval with identical bounds/units in all its bindings. Use one adjustable key per side, plus matching joined source keys. Do not list unrelated warehouse/item/district fixed ranges in the same axis."
+
+duplicate_structure = "Duplicate historical/earlier structure; change business computation, not range/alias"

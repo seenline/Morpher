@@ -1,0 +1,3 @@
+SELECT st.s_w_id, st.s_i_id, st.s_quantity, st.s_order_cnt, COUNT(*) AS line_cnt, SUM(ol.ol_amount) AS gross_amount FROM chbenchmark.order_line AS ol JOIN chbenchmark.stock AS st ON st.s_w_id = ol.ol_supply_w_id AND st.s_i_id = ol.ol_i_id WHERE ol.ol_supply_w_id BETWEEN 1 AND 5 AND st.s_w_id BETWEEN 1 AND 5 GROUP BY st.s_w_id, st.s_i_id, st.s_quantity, st.s_order_cnt;
+
+UPDATE chbenchmark.stock AS st SET s_order_cnt = st.s_order_cnt + src.line_cnt, s_ytd = st.s_ytd + src.qty_total FROM (SELECT ol_supply_w_id, ol_i_id, COUNT(*) AS line_cnt, SUM(ol_quantity) AS qty_total FROM chbenchmark.order_line WHERE ol_supply_w_id BETWEEN 1 AND 3 GROUP BY ol_supply_w_id, ol_i_id) AS src WHERE st.s_w_id = src.ol_supply_w_id AND st.s_i_id = src.ol_i_id AND st.s_w_id BETWEEN 1 AND 3;

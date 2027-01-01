@@ -1,0 +1,5 @@
+{
+  "metric": "cpu",
+  "target": 75.0,
+  "read_time_ratio": 0.6
+}

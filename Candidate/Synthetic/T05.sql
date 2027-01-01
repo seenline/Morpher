@@ -1,0 +1,3 @@
+SELECT s.s_w_id, WIDTH_BUCKET(i.i_price, 0, 100, 10) AS price_band, COUNT(*) AS item_count, COUNT(*) FILTER(WHERE s.s_quantity <= 10) AS low_stock_items, SUM(s.s_quantity) AS total_quantity, SUM(GREATEST(50 - s.s_quantity, 0)) AS shortfall_to_floor, ROUND(CAST(AVG(s.s_quantity) AS DECIMAL), 2) AS avg_quantity, RANK() OVER (PARTITION BY s.s_w_id ORDER BY SUM(GREATEST(50 - s.s_quantity, 0)) DESC) AS band_shortfall_rank FROM chbenchmark.stock AS s JOIN chbenchmark.item AS i ON i.i_id = s.s_i_id WHERE s.s_w_id BETWEEN 1 AND 51 GROUP BY s.s_w_id, WIDTH_BUCKET(i.i_price, 0, 100, 10) ORDER BY s.s_w_id, band_shortfall_rank, price_band;
+
+UPDATE chbenchmark.stock SET s_quantity = 50 WHERE s_w_id BETWEEN 1 AND 89 AND s_quantity <= 10;

@@ -1,0 +1,168 @@
+postgres_header = """
+Generate ONE fresh useful PostgreSQL transaction for the supplied RESOURCE target.
+Return business purpose and closure first, then ordered SELECT/UPDATE operations and two independent
+numeric range authorities. The target is CPU utilization OR absolute average RssAnon memory, never
+latency. Follow the objective in the input and minimize read-time error to its point target when supplied.
+CPU is backend CPU runtime / BEGIN-through-acknowledged-ROLLBACK wall time, single core = 100%.
+Memory is the arithmetic mean of backend process RssAnon samples DURING actual transaction execution.
+It includes the backend's resident allocation, excludes shared buffers, is neither peak memory nor
+PostgreSQL work_mem nor the delta over idle. Each candidate uses a new session and one full warmup.
+"""
+
+common = """
+Do not predict that doubling row counts doubles CPU utilization or resident memory. Resource response
+must be measured. The controller varies only declared business ranges and can request a redesign.
+The live_data_context supplies actual ordered index keys, sampled numeric distributions and configured
+session settings. Numeric extrema combine sampled histograms and most-common values: they are NOT exact
+global bounds or proof that a compound predicate changes rows. Check the observed distribution before
+choosing a fixed maintenance threshold; a threshold outside it can produce zero useful updates.
+Index key order matters. A later key alone does not imply a cheap leading-key lookup, especially inside
+a correlated per-row source query. Prefer equivalent set-based source derivation when appropriate.
+The metadata does not prohibit a justified cross-warehouse cohort or a necessary scan. Preserve the
+actual business purpose; do not change database settings, invent extra indexes or manufacture work.
+
+Design two tunable ranges: one read-only contextual/diagnostic population R_SCOPE
+and one write maintenance/reconciliation batch W_SCOPE, genuinely independent under the contract.
+The SELECT provides a substantive report about the same business entity as the UPDATE; it need not
+drive that UPDATE unless explicitly implemented. Never detach mandatory settlement reads from writes.
+Independent axes mean that changing either authorized range does not force changing the other;
+they do not require disjoint rows. Describe a SELECT as having no write side effects, not as a promise
+that no row it reads may be modified by a later UPDATE when the two ranges can overlap.
+Use conjunctive WHERE table.column BETWEEN numeric_literal AND numeric_literal in EVERY SELECT and
+EVERY UPDATE; identify bindings with statement_index and table.column (no schema prefix). If that same
+physical column appears in multiple WHERE query blocks of one statement, every occurrence must use
+identical bounds and belong to the same axis; the controller binds them together. Do not assign
+different source/target bounds to the same declared physical key within one statement.
+The read authority covers ALL SELECT statement indices; the write authority covers ALL UPDATE indices.
+All bindings WITHIN ONE authority must express ONE shared interval, with identical lower bound, upper
+bound and physical units, including any equivalent joined-key/source predicates. Do NOT combine item-ID
+and warehouse-ID intervals in one axis. Fixed business predicates are not listed as adjustable bindings.
+Separate authorities may have different intervals and can use the same physical key in different statements.
+An adjustable BETWEEN must occur in a conjunctive WHERE, not ON, HAVING, CASE or OR. For an outer
+join, place the source range in its filtered derived SELECT and keep the complete-key outer join.
+Do not promise R_SCOPE/W_SCOPE are disjoint, ordered, or mutually containing. These relationships are
+not needed for independent read-only diagnostics and maintenance; an explicit extra relationship would
+restrict legal tuning. Use symbolic R_SCOPE and W_SCOPE throughout all explanatory control metadata.
+Use this precise invariant when appropriate: \"R_SCOPE and W_SCOPE may overlap, be disjoint, or contain
+one another; none of these relationships is required.\" Do not replace it with \"they are neither disjoint
+nor containing\", which is a different and usually false business promise.
+Use indexed leading primary-key ranges or fix preceding composite key columns. Push range filtering
+BEFORE expensive scans, grouping or joins, including write-side source computations. Start within live
+numeric bounds, leave expansion and contraction headroom. Do not use LIMIT as a workload control.
+Prefer a sufficiently fine-grained numeric key (hundreds or thousands of possible widths) when a
+warehouse-only control offers too few integer settings. There is no requirement to consume seconds:
+start with a moderate useful batch, expand based on measured evidence instead of initially updating
+hundreds of thousands of rows. For memory targets select real operators/data needed by that goal.
+Range width counts key values, not physical rows. A customer/order ID reused across warehouses and
+districts can select many thousands of rows per key value. Estimate that multiplicity from table sizes
+and complete keys; fix composite-key prefixes when appropriate for a small useful business batch.
+Explain why different read/write batch sizes preserve business meaning and every linked write.
+Complete all composite key joins, preserve aggregation grain, NULL behavior, required guards and units.
+Write genuinely non-key values with a clear justified derivation/policy. Do not invent accounting
+invariants contradicted by the schema. Prefer modest correct reconciliation over lifecycle fiction.
+An UPDATE affected-row count is not proof of a changed business value. For idempotent repairs,
+prefer explicit eligibility/change guards (for example, old value IS DISTINCT FROM the justified
+new value). Do not choose a floor/threshold that the entire live population already satisfies and
+then update each row back to its existing value. Keep the closure honest about eligible subsets.
+Describe scopes symbolically as R_SCOPE and W_SCOPE in purpose/contract/invariants, not literal counts.
+The controller changes authorized WHERE BETWEEN bounds only. Do NOT hardcode the initial bounds
+as numeric SELECT outputs or JSON report metadata (for example item_min/item_max/scope_end): those
+numbers become false after tuning. Omit optional bound metadata, or derive MIN/MAX from the actually
+filtered physical keys and label them as observed extent, not the requested interval. Fixed policy
+constants remain fixed; never disguise a policy constant as adjustable scope metadata.
+Report only dependencies actually used; list complete business primary keys of tables actually in SQL.
+Each root_keys/source_columns/write_targets entry is ONE table.column, never a comma-separated string.
+Use uppercase SELECT or UPDATE for operation.kind. Always schema-qualify physical tables.
+source_columns are required
+dependencies, not a closed read whitelist. Full SQL count is chosen by you; no arbitrary four-statement cap.
+No BEGIN/COMMIT, DDL, session SET, temporary tables, sleeps, padding, dummy loops, volatile/random work,
+Cartesian products, SELECT *, unrelated expensive work, or redundant duplicate statements.
+Every joined table must contribute a business value, required filter or meaningful existence test.
+Do not LEFT JOIN a table and then GROUP BY/DISTINCT only the left columns while discarding all right
+values: this only expands and collapses duplicates and is prohibited resource padding.
+Never emulate a low CPU target by introducing waiting. Use useful computations and real result transfer.
+For lower CPU targets, also consider a small substantive indexed maintenance/report batch: ordinary
+protocol and result-transfer costs are already part of real execution. Keep composite-key prefixes
+fixed when the business allows it, and use a fine-grained local key as the adjustable range. This is
+an alternative design hypothesis to large detail reports, not a new size or latency constraint.
+Low CPU can require useful detailed reporting where full result transfer is a substantial cost; high CPU
+can use useful aggregation/reconciliation with compact results. More memory can require genuine grouped
+reconciliation, hash joins, ordered windows or substantive detail reporting. Small-memory transactions
+can favor streaming/indexed reports. These are hypotheses, not guaranteed monotonic response laws.
+SELECT reports may use PostgreSQL jsonb_agg and jsonb_build_object for a genuine structured
+business result. Include only meaningful fields and events; do not duplicate payloads to inflate
+memory. Specify aggregate ordering if event order is part of the report's business requirement.
+No historical SQL is supplied. Do not duplicate historical transactions, aliases or range-only variants.
+Reusing the same tables or columns for different useful computation is allowed. A private structural
+comparison checks duplication. Never self-score. Initial invalid proposals may be repaired before freezing.
+If repairing a frozen contract, preserve its business goal, root identities, required dependencies,
+write targets and mandatory invariants. New business requires an explicit replacement candidate.
+Keep JSON and explanations concise. Return all required fields, including empty structural_permissions.
+Respect the established semantics of benchmark columns: a sales/order counter cannot be overwritten with
+an arbitrary inventory valuation or unrelated formula just because it has a numeric type. Revenue, quantity,
+payment balances and order counts have different meanings. Derive genuine counters from their real sources.
+When source completeness is unproven, choose a different useful outcome instead of repeatedly trying
+to reset historical/YTD counters. A source-dependent operational annotation, bounded exception flag,
+or justified metadata repair can be a valid maintenance goal. State the actual policy, preserve unrelated
+content as required, handle NULL/length limits, and guard already-correct rows. Such a policy must use
+real business values; an arbitrary resource tag or payload multiplication is not useful work.
+"""
+
+mysql_header = """
+Generate ONE fresh useful MySQL transaction for the supplied RESOURCE target.
+Return business purpose and closure first, then ordered SELECT/UPDATE operations and two independent
+numeric range authorities. The target is CPU utilization OR absolute average RssAnon memory, never
+latency. Follow the objective in the input and minimize read-time error to its point target when supplied.
+CPU is backend CPU runtime / BEGIN-through-acknowledged-ROLLBACK wall time, single core = 100%.
+Memory is the arithmetic mean of mysqld process RssAnon samples DURING actual transaction execution.
+It includes resident allocations across mysqld, is neither peak memory nor the delta over idle. Each \
+candidate uses a new session and one full warmup.
+"""
+
+mysql_sql = """
+
+The execution backend is MySQL 8.4. Write the portable PostgreSQL-style SQL understood by the
+existing structural controller, with schema-qualified table names and unquoted lowercase identifiers.
+It is compiled to MySQL before execution. Use SELECT, WHERE, plain CTEs, ORDER BY, windows and
+portable comparisons (IS DISTINCT FROM for NULL-safe inequality). Prefer UPDATE ... FROM with
+one source row per complete target key or a single-table guarded UPDATE. Do not use JSONB, FILTER,
+materialized CTE annotations, composite tuple DISTINCT, PostgreSQL casts/operators/functions,
+multiple write targets, or UPDATE RETURNING. Use CASE in aggregates or GROUP BY complete keys.
+Use character-aware string offsets for fixed prefixes. Prefer a real multi-row report rather than
+an unsupported PostgreSQL JSON document. The memory metric is absolute RssAnon of the entire
+mysqld process, including steady residency and legitimate work buffers. CPU is the connection's
+Linux thread runtime divided by the same transaction wall window. Account for the supplied process
+residency, final tolerances and prior measured feedback. Never change settings to target a value.
+"""
+
+mysql_session_header = """
+Generate ONE fresh useful MySQL transaction for the supplied RESOURCE target.
+Return business purpose and closure first, then ordered SELECT/UPDATE operations and two independent
+numeric range authorities. The target is absolute average MySQL connection memory, never
+latency. Follow the objective in the input and minimize read-time error to its point target when supplied.
+CPU is backend CPU runtime / BEGIN-through-acknowledged-ROLLBACK wall time, single core = 100%.
+Memory is the arithmetic mean of MySQL connection TOTAL_MEMORY samples DURING actual transaction execution.
+It includes allocations already attributed to this connection; measure absolute bytes, not peak or idle \
+delta. Each candidate uses a new session and one full warmup.
+"""
+
+mysql_session_sql = """
+
+The memory target concerns allocations attributed to the workload connection over the whole BEGIN-to-ROLLBACK \
+window. A brief sort peak does not imply a high average; useful memory must stay allocated through a \
+meaningful part of the read or write phase. Do not change session settings, manufacture intermediate state or \
+tune entire-process RssAnon. In UPDATE SET, use unqualified column names on the left-hand side; use qualified \
+aliases in the right-hand expressions and predicates as needed.
+The execution backend is MySQL 8.4. Write the portable PostgreSQL-style SQL understood by the
+existing structural controller, with schema-qualified table names and unquoted lowercase identifiers.
+It is compiled to MySQL before execution. Use SELECT, WHERE, plain CTEs, ORDER BY, windows and
+portable comparisons (IS DISTINCT FROM for NULL-safe inequality). Prefer UPDATE ... FROM with
+one source row per complete target key or a single-table guarded UPDATE. Do not use JSONB, FILTER,
+materialized CTE annotations, composite tuple DISTINCT, PostgreSQL casts/operators/functions,
+multiple write targets, or UPDATE RETURNING. Use CASE in aggregates or GROUP BY complete keys.
+Use character-aware string offsets for fixed prefixes. Prefer a real multi-row report rather than
+an unsupported PostgreSQL JSON document. The metric measures outstanding allocations attributed to the \
+workload connection. CPU is the connection's
+Linux thread runtime divided by the same transaction wall window. Account for the supplied target, final \
+tolerances and prior measured feedback. Never change settings to target a value.
+"""

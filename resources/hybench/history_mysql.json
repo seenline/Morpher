@@ -1,0 +1,5156 @@
+[
+  {
+    "latency_sec": 0.0026667749989428557,
+    "tables": 2,
+    "columns": 5,
+    "statement_read_ratio": 0.6,
+    "transaction_id": "hybench-calibration-1-64",
+    "business_intent": "Synchronize customer-owned savings-account blocked flags with the owning customer risk state.",
+    "table_names": [
+      "customer",
+      "savingaccount"
+    ],
+    "column_names": [
+      "customer.custid",
+      "customer.isblocked",
+      "savingaccount.accountid",
+      "savingaccount.isblocked",
+      "savingaccount.userid"
+    ],
+    "statement_counts": {},
+    "sql_statements": [
+      {
+        "kind": "SELECT",
+        "sql": "SELECT s.accountid,s.userid,s.isblocked,c.isblocked FROM hybench.savingaccount s JOIN hybench.customer c ON c.custid=s.userid WHERE s.accountid BETWEEN 1 AND 64"
+      },
+      {
+        "kind": "UPDATE",
+        "sql": "UPDATE hybench.savingaccount s SET isblocked=(SELECT c.isblocked FROM hybench.customer c WHERE c.custid=s.userid) WHERE s.accountid BETWEEN 1 AND 64 AND EXISTS (SELECT 1 FROM hybench.customer c WHERE c.custid=s.userid)"
+      }
+    ],
+    "latency_samples_sec": [
+      0.003235008000046946,
+      0.002446221998980036,
+      0.0026667749989428557
+    ],
+    "read_time_sec": 0.0007704889976594131,
+    "write_time_sec": 0.000571332002436975,
+    "read_time_ratio": 0.5742114615914239,
+    "read_time_samples_sec": [
+      0.0009924210025928915,
+      0.0007614280002599116,
+      0.0007704889976594131
+    ],
+    "write_time_samples_sec": [
+      0.0007990789999894332,
+      0.0004995720009901561,
+      0.000571332002436975
+    ],
+    "measured_at_utc": "2026-11-09T03:21:14.408233+00:00",
+    "database_profile": "hybench_mysql",
+    "dataset_row_counts": {
+      "customer": 300000,
+      "company": 2000,
+      "savingaccount": 302000,
+      "checkingaccount": 302000,
+      "transfer": 6000000,
+      "checking": 600000,
+      "loanapps": 600000,
+      "loantrans": 600000
+    },
+    "measurement_method": "client_wall real execution/full fetch + rollback",
+    "rollback": true,
+    "execution_profile": {
+      "provenance": {
+        "schema_sha256": "0ee37ed3215a0747fe78140d70a08549c57da1f1fb2e011a94b0c181e5254119",
+        "backend": "mysql",
+        "measurement_protocol": "client_wall",
+        "dataset_id": "be77e6dbbc5394ae5282e589125f1724a18b98b887dbb050e6202d2cfa869a17"
+      },
+      "median_read_time_ratio": 0.5742114615914239,
+      "calibration_only": true,
+      "rollback_verified": true,
+      "resource_measurement": {
+        "protocol": "linux_proc_rss_anon_rollback_v1",
+        "backend": "mysql",
+        "benchmark": "hybench",
+        "transaction_id": "hybench-calibration-1-64",
+        "dataset_id": "8f4b72edd1618d133367735edfd8589cd456a4d8259d6f5b305a3adfa6dd8738",
+        "dataset_row_counts": {
+          "customer": 3000000,
+          "company": 20000,
+          "savingaccount": 3020000,
+          "checkingaccount": 3020000,
+          "transfer": 60000000,
+          "checking": 6000000,
+          "loanapps": 6000000,
+          "loantrans": 6000000
+        },
+        "same_row_counts_as_original_history": false,
+        "cpu_scope": "mysql_connection_thread",
+        "memory_scope": "entire_mysqld_process",
+        "memory_field": "RssAnon",
+        "memory_mean": "sum of all active RssAnon samples divided by sample count",
+        "wall_window": "BEGIN through acknowledged ROLLBACK, including full result fetch",
+        "sampling_interval_requested_ms": 1.0,
+        "post_warm_idle_sample_sec": 0.25,
+        "warmup_rollbacks_per_instance": 1,
+        "min_measured_wall_sec_per_instance": 0.75,
+        "statement_timeout_sec": 180,
+        "fetch_batch_rows": 4096,
+        "requested_instances": [
+          1,
+          2,
+          3
+        ],
+        "status": "MEASURED",
+        "trials": [
+          {
+            "instance": 1,
+            "endpoint": "127.0.0.1:53308/hybench",
+            "server_version": "8.4.8",
+            "connection_id": 58,
+            "cpu_task_start_ticks": 2621585006,
+            "rss_process_start_ticks": 2621584104,
+            "cpu_source": "schedstat",
+            "rollback_executions": 125,
+            "statement_rows": [
+              64,
+              64
+            ],
+            "statement_rows_consistent": true,
+            "wall_ns": 751250607,
+            "cpu_ns": 427388651,
+            "rss_anon_sample_count": 619,
+            "rss_anon_sum_kib": 1808661052,
+            "rss_anon_peak_kib": 2921908,
+            "idle_rss_anon_sample_count": 210,
+            "idle_rss_anon_sum_kib": 613600680,
+            "sampling_interval_median_ms": 1.2150645,
+            "sampling_interval_max_ms": 1.327527,
+            "raw_samples_sha256": "ebb2ccf4589216bacfdff8bf0d81a066e40a1f9f3356fa37f3a0a15d7a1697c2"
+          },
+          {
+            "instance": 2,
+            "endpoint": "127.0.0.1:53309/hybench",
+            "server_version": "8.4.8",
+            "connection_id": 52,
+            "cpu_task_start_ticks": 2621585982,
+            "rss_process_start_ticks": 2621585079,
+            "cpu_source": "schedstat",
+            "rollback_executions": 122,
+            "statement_rows": [
+              64,
+              64
+            ],
+            "statement_rows_consistent": true,
+            "wall_ns": 753421492,
+            "cpu_ns": 440207273,
+            "rss_anon_sample_count": 603,
+            "rss_anon_sum_kib": 1763292600,
+            "rss_anon_peak_kib": 2924200,
+            "idle_rss_anon_sample_count": 208,
+            "idle_rss_anon_sum_kib": 608233600,
+            "sampling_interval_median_ms": 1.22483,
+            "sampling_interval_max_ms": 1.354559,
+            "raw_samples_sha256": "50b3c1bf95b46a30a76ce4dff135d0befaf906754ce9731a9e0d327bddfd341b"
+          },
+          {
+            "instance": 3,
+            "endpoint": "127.0.0.1:53310/hybench",
+            "server_version": "8.4.8",
+            "connection_id": 52,
+            "cpu_task_start_ticks": 2621706390,
+            "rss_process_start_ticks": 2621586052,
+            "cpu_source": "schedstat",
+            "rollback_executions": 125,
+            "statement_rows": [
+              64,
+              64
+            ],
+            "statement_rows_consistent": true,
+            "wall_ns": 750928634,
+            "cpu_ns": 433405789,
+            "rss_anon_sample_count": 612,
+            "rss_anon_sum_kib": 1780148880,
+            "rss_anon_peak_kib": 2908740,
+            "idle_rss_anon_sample_count": 206,
+            "idle_rss_anon_sum_kib": 599200440,
+            "sampling_interval_median_ms": 1.22023,
+            "sampling_interval_max_ms": 1.352473,
+            "raw_samples_sha256": "938ffec0d62628353eedcee5b5378e73de11359febb5d6248eeea1e0728ba2d7"
+          }
+        ],
+        "executed_sql_sha256": "d75fa2d8a7fd8ef8ef4c1a7dee7622de54d92d9cd584be80f356b9e07e54d62c",
+        "rollback_executions": 372,
+        "cpu_time_total_ns": 1301001713,
+        "transaction_wall_total_ns": 2255600733,
+        "cpu_time_mean_ms": 3.497316432795699,
+        "transaction_wall_mean_sec": 0.006063442830645162,
+        "cpu_utilization_percent_one_core": 57.678723630739306,
+        "rss_anon_sample_count": 1834,
+        "rss_anon_sum_kib": 5352102532,
+        "rss_anon_mean_mib": 2849.87057192271,
+        "rss_anon_peak_mib": 2855.6640625,
+        "post_warm_idle_rss_anon_mean_mib": 2849.87057192271,
+        "rss_anon_mean_minus_idle_mib": 0.0,
+        "measured_at_utc": "2026-11-15T15:34:49.026624+00:00",
+        "replay_timing": {
+          "latency_mean_sec_excluding_rollback": 0.004809618293010753,
+          "read_time_ratio": 0.5004068489155199,
+          "read_time_total_ns": 841410192,
+          "write_time_total_ns": 840041998,
+          "definition": "same executions as resource samples; read ratio based on full-fetch statement wall time"
+        }
+      }
+    },
+    "refresh_metadata": {},
+    "semantic_evaluation": {},
+    "business_closure": {},
+    "repair_metadata": {},
+    "execution_evidence": {
+      "status": "SUCCESS",
+      "latency_sec": 0.0026667749989428557,
+      "statement_execution_sum_sec": 0.0013418210000963882,
+      "statement_latencies_sec": [
+        0.0007704889976594131,
+        0.000571332002436975
+      ],
+      "statement_kinds": [
+        "SELECT",
+        "UPDATE"
+      ],
+      "statement_actual_rows": [
+        64,
+        64
+      ],
+      "statement_returned_rows": [
+        64,
+        0
+      ],
+      "statement_write_input_rows": [
+        null,
+        64
+      ],
+      "statement_work_metrics": [
+        {
+          "actual_rows_total": 0,
+          "shared_blocks_total": 0,
+          "temp_blocks_total": 0,
+          "work_index": 1.0
+        },
+        {
+          "actual_rows_total": 0,
+          "shared_blocks_total": 0,
+          "temp_blocks_total": 0,
+          "work_index": 1.0
+        }
+      ],
+      "read_execution_sec": 0.0007704889976594131,
+      "write_execution_sec": 0.000571332002436975,
+      "actual_read_time_ratio": 0.5742114615914239,
+      "work_metrics": {
+        "actual_rows_total": 128,
+        "work_index": 128.0,
+        "shared_blocks_total": 0,
+        "temp_blocks_total": 0,
+        "block_counters_available": false
+      },
+      "plans": [
+        {
+          "Plan": {
+            "Node Type": "mysql:query_block",
+            "Total Cost": 35.48,
+            "Plans": [
+              {
+                "Node Type": "mysql:nested_loop",
+                "Plans": [
+                  {
+                    "Node Type": "mysql:range",
+                    "Relation Name": "s",
+                    "Index Name": "PRIMARY",
+                    "Filter": "((`hybench`.`s`.`accountid` between 1 and 64) and (`hybench`.`s`.`userid` is not null))",
+                    "Plan Rows": 64,
+                    "Total Cost": 13.08
+                  }
+                ]
+              },
+              {
+                "Node Type": "mysql:nested_loop",
+                "Plans": [
+                  {
+                    "Node Type": "mysql:eq_ref",
+                    "Relation Name": "c",
+                    "Index Name": "PRIMARY",
+                    "Plan Rows": 64,
+                    "Total Cost": 22.4
+                  }
+                ]
+              }
+            ]
+          },
+          "backend": "mysql",
+          "raw_plan": {
+            "query_block": {
+              "select_id": 1,
+              "cost_info": {
+                "query_cost": "35.48"
+              },
+              "nested_loop": [
+                {
+                  "table": {
+                    "table_name": "s",
+                    "access_type": "range",
+                    "possible_keys": [
+                      "PRIMARY",
+                      "idx_sa_1"
+                    ],
+                    "key": "PRIMARY",
+                    "used_key_parts": [
+                      "accountid"
+                    ],
+                    "key_length": "4",
+                    "rows_examined_per_scan": 64,
+                    "rows_produced_per_join": 64,
+                    "filtered": "100.00",
+                    "cost_info": {
+                      "read_cost": "6.68",
+                      "eval_cost": "6.40",
+                      "prefix_cost": "13.08",
+                      "data_read_per_join": "2K"
+                    },
+                    "used_columns": [
+                      "accountid",
+                      "userid",
+                      "isblocked"
+                    ],
+                    "attached_condition": "((`hybench`.`s`.`accountid` between 1 and 64) and (`hybench`.`s`.`userid` is not null))"
+                  }
+                },
+                {
+                  "table": {
+                    "table_name": "c",
+                    "access_type": "eq_ref",
+                    "possible_keys": [
+                      "PRIMARY"
+                    ],
+                    "key": "PRIMARY",
+                    "used_key_parts": [
+                      "custid"
+                    ],
+                    "key_length": "4",
+                    "ref": [
+                      "hybench.s.userid"
+                    ],
+                    "rows_examined_per_scan": 1,
+                    "rows_produced_per_join": 64,
+                    "filtered": "100.00",
+                    "cost_info": {
+                      "read_cost": "16.00",
+                      "eval_cost": "6.40",
+                      "prefix_cost": "35.48",
+                      "data_read_per_join": "18K"
+                    },
+                    "used_columns": [
+                      "custid",
+                      "isblocked"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "Plan": {
+            "Node Type": "mysql:query_block",
+            "Total Cost": 35.48,
+            "Plans": [
+              {
+                "Node Type": "mysql:nested_loop",
+                "Plans": [
+                  {
+                    "Node Type": "mysql:range",
+                    "Relation Name": "s",
+                    "Index Name": "PRIMARY",
+                    "Filter": "((`hybench`.`s`.`accountid` between 1 and 64) and (`hybench`.`s`.`userid` is not null))",
+                    "Plan Rows": 64,
+                    "Total Cost": 13.08
+                  }
+                ]
+              },
+              {
+                "Node Type": "mysql:nested_loop",
+                "Plans": [
+                  {
+                    "Node Type": "mysql:eq_ref",
+                    "Relation Name": "c",
+                    "Index Name": "PRIMARY",
+                    "Plan Rows": 64,
+                    "Total Cost": 22.4
+                  }
+                ]
+              },
+              {
+                "Node Type": "mysql:update_value_subqueries",
+                "Plans": [
+                  {
+                    "Node Type": "mysql:query_block",
+                    "Total Cost": 0.35,
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:eq_ref",
+                        "Relation Name": "c",
+                        "Index Name": "PRIMARY",
+                        "Plan Rows": 1,
+                        "Total Cost": 0.35
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "backend": "mysql",
+          "raw_plan": {
+            "query_block": {
+              "select_id": 1,
+              "cost_info": {
+                "query_cost": "35.48"
+              },
+              "nested_loop": [
+                {
+                  "table": {
+                    "update": true,
+                    "table_name": "s",
+                    "access_type": "range",
+                    "possible_keys": [
+                      "PRIMARY",
+                      "idx_sa_1"
+                    ],
+                    "key": "PRIMARY",
+                    "used_key_parts": [
+                      "accountid"
+                    ],
+                    "key_length": "4",
+                    "rows_examined_per_scan": 64,
+                    "rows_produced_per_join": 64,
+                    "filtered": "100.00",
+                    "cost_info": {
+                      "read_cost": "6.68",
+                      "eval_cost": "6.40",
+                      "prefix_cost": "13.08",
+                      "data_read_per_join": "2K"
+                    },
+                    "used_columns": [
+                      "accountid",
+                      "userid",
+                      "balance",
+                      "isblocked",
+                      "timestamp",
+                      "fresh_ts"
+                    ],
+                    "attached_condition": "((`hybench`.`s`.`accountid` between 1 and 64) and (`hybench`.`s`.`userid` is not null))"
+                  }
+                },
+                {
+                  "table": {
+                    "table_name": "c",
+                    "access_type": "eq_ref",
+                    "possible_keys": [
+                      "PRIMARY"
+                    ],
+                    "key": "PRIMARY",
+                    "used_key_parts": [
+                      "custid"
+                    ],
+                    "key_length": "4",
+                    "ref": [
+                      "hybench.s.userid"
+                    ],
+                    "rows_examined_per_scan": 1,
+                    "rows_produced_per_join": 64,
+                    "filtered": "100.00",
+                    "using_index": true,
+                    "cost_info": {
+                      "read_cost": "16.00",
+                      "eval_cost": "6.40",
+                      "prefix_cost": "35.48",
+                      "data_read_per_join": "18K"
+                    },
+                    "used_columns": [
+                      "custid"
+                    ]
+                  }
+                }
+              ],
+              "update_value_subqueries": [
+                {
+                  "dependent": true,
+                  "cacheable": false,
+                  "query_block": {
+                    "select_id": 2,
+                    "cost_info": {
+                      "query_cost": "0.35"
+                    },
+                    "table": {
+                      "table_name": "c",
+                      "access_type": "eq_ref",
+                      "possible_keys": [
+                        "PRIMARY"
+                      ],
+                      "key": "PRIMARY",
+                      "used_key_parts": [
+                        "custid"
+                      ],
+                      "key_length": "4",
+                      "ref": [
+                        "hybench.s.userid"
+                      ],
+                      "rows_examined_per_scan": 1,
+                      "rows_produced_per_join": 1,
+                      "filtered": "100.00",
+                      "cost_info": {
+                        "read_cost": "0.25",
+                        "eval_cost": "0.10",
+                        "prefix_cost": "0.35",
+                        "data_read_per_join": "296"
+                      },
+                      "used_columns": [
+                        "custid",
+                        "isblocked"
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "rollback": true,
+      "latency_definition": "client wall-clock from BEGIN through final statement; rollback excluded",
+      "read_write_time_definition": "sum of client execution+full-fetch time for SELECT / total SELECT+UPDATE time; both engines use the same protocol",
+      "audit": {
+        "statement_counts": {
+          "SELECT": 1,
+          "UPDATE": 1
+        },
+        "tables": [
+          "customer",
+          "savingaccount"
+        ],
+        "columns": [
+          "customer.custid",
+          "customer.isblocked",
+          "savingaccount.accountid",
+          "savingaccount.isblocked",
+          "savingaccount.userid"
+        ],
+        "read_columns": [
+          "customer.custid",
+          "customer.isblocked",
+          "savingaccount.accountid",
+          "savingaccount.isblocked",
+          "savingaccount.userid"
+        ],
+        "write_columns": [
+          "savingaccount.isblocked"
+        ],
+        "column_count": 5
+      },
+      "backend": "mysql",
+      "measurement_protocol": "client_wall",
+      "executed_sql": [
+        "SELECT s.accountid, s.userid, s.isblocked, c.isblocked FROM hybench.savingaccount AS s JOIN hybench.customer AS c ON c.custid = s.userid WHERE s.accountid BETWEEN 1 AND 64",
+        "UPDATE hybench.savingaccount AS s SET isblocked = (SELECT c.isblocked FROM hybench.customer AS c WHERE c.custid = s.userid) WHERE s.accountid BETWEEN 1 AND 64 AND EXISTS(SELECT 1 FROM hybench.customer AS c WHERE c.custid = s.userid)"
+      ],
+      "select_fetch_protocol": "streaming full result in batches of 4096; PostgreSQL cursor_tuple_fraction=1.0",
+      "row_evidence_definition": "SELECT returned rows; UPDATE matched rows; no committed writes",
+      "plans_are": "non-executing EXPLAIN collected before timing with matching session settings",
+      "requested_repetitions": 3,
+      "effective_repetitions": 3,
+      "warmup_repetitions": 1,
+      "warmup_latencies_sec": [
+        0.008069819999946048
+      ],
+      "median_latency_sec": 0.0026667749989428557,
+      "median_read_time_ratio": 0.5742114615914239,
+      "measurement_aggregation": "observed sample nearest median latency; paired read/write evidence",
+      "latency_relative_spread": 0.29578273434376545,
+      "repetitions": 3,
+      "successful_repetitions": 3,
+      "validation_complete": true,
+      "budget_limited": false,
+      "latency_samples_sec": [
+        0.003235008000046946,
+        0.002446221998980036,
+        0.0026667749989428557
+      ],
+      "read_execution_samples_sec": [
+        0.0009924210025928915,
+        0.0007614280002599116,
+        0.0007704889976594131
+      ],
+      "write_execution_samples_sec": [
+        0.0007990789999894332,
+        0.0004995720009901561,
+        0.000571332002436975
+      ],
+      "read_time_ratio_samples": [
+        0.5539609272466561,
+        0.6038287069826208,
+        0.5742114615914239
+      ],
+      "median_work_metrics": {
+        "actual_rows_total": 128.0,
+        "shared_blocks_total": 0.0,
+        "temp_blocks_total": 0.0,
+        "work_index": 128.0
+      },
+      "measurement_samples": [
+        {
+          "status": "SUCCESS",
+          "latency_sec": 0.003235008000046946,
+          "statement_execution_sum_sec": 0.0017915000025823247,
+          "statement_latencies_sec": [
+            0.0009924210025928915,
+            0.0007990789999894332
+          ],
+          "statement_kinds": [
+            "SELECT",
+            "UPDATE"
+          ],
+          "statement_actual_rows": [
+            64,
+            64
+          ],
+          "statement_returned_rows": [
+            64,
+            0
+          ],
+          "statement_write_input_rows": [
+            null,
+            64
+          ],
+          "statement_work_metrics": [
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            },
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            }
+          ],
+          "read_execution_sec": 0.0009924210025928915,
+          "write_execution_sec": 0.0007990789999894332,
+          "actual_read_time_ratio": 0.5539609272466561,
+          "work_metrics": {
+            "actual_rows_total": 128,
+            "work_index": 128.0,
+            "shared_blocks_total": 0,
+            "temp_blocks_total": 0,
+            "block_counters_available": false
+          },
+          "plans": [
+            {
+              "Plan": {
+                "Node Type": "mysql:query_block",
+                "Total Cost": 35.48,
+                "Plans": [
+                  {
+                    "Node Type": "mysql:nested_loop",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:range",
+                        "Relation Name": "s",
+                        "Index Name": "PRIMARY",
+                        "Filter": "((`hybench`.`s`.`accountid` between 1 and 64) and (`hybench`.`s`.`userid` is not null))",
+                        "Plan Rows": 64,
+                        "Total Cost": 13.08
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "mysql:nested_loop",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:eq_ref",
+                        "Relation Name": "c",
+                        "Index Name": "PRIMARY",
+                        "Plan Rows": 64,
+                        "Total Cost": 22.4
+                      }
+                    ]
+                  }
+                ]
+              },
+              "backend": "mysql",
+              "raw_plan": {
+                "query_block": {
+                  "select_id": 1,
+                  "cost_info": {
+                    "query_cost": "35.48"
+                  },
+                  "nested_loop": [
+                    {
+                      "table": {
+                        "table_name": "s",
+                        "access_type": "range",
+                        "possible_keys": [
+                          "PRIMARY",
+                          "idx_sa_1"
+                        ],
+                        "key": "PRIMARY",
+                        "used_key_parts": [
+                          "accountid"
+                        ],
+                        "key_length": "4",
+                        "rows_examined_per_scan": 64,
+                        "rows_produced_per_join": 64,
+                        "filtered": "100.00",
+                        "cost_info": {
+                          "read_cost": "6.68",
+                          "eval_cost": "6.40",
+                          "prefix_cost": "13.08",
+                          "data_read_per_join": "2K"
+                        },
+                        "used_columns": [
+                          "accountid",
+                          "userid",
+                          "isblocked"
+                        ],
+                        "attached_condition": "((`hybench`.`s`.`accountid` between 1 and 64) and (`hybench`.`s`.`userid` is not null))"
+                      }
+                    },
+                    {
+                      "table": {
+                        "table_name": "c",
+                        "access_type": "eq_ref",
+                        "possible_keys": [
+                          "PRIMARY"
+                        ],
+                        "key": "PRIMARY",
+                        "used_key_parts": [
+                          "custid"
+                        ],
+                        "key_length": "4",
+                        "ref": [
+                          "hybench.s.userid"
+                        ],
+                        "rows_examined_per_scan": 1,
+                        "rows_produced_per_join": 64,
+                        "filtered": "100.00",
+                        "cost_info": {
+                          "read_cost": "16.00",
+                          "eval_cost": "6.40",
+                          "prefix_cost": "35.48",
+                          "data_read_per_join": "18K"
+                        },
+                        "used_columns": [
+                          "custid",
+                          "isblocked"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "Plan": {
+                "Node Type": "mysql:query_block",
+                "Total Cost": 35.48,
+                "Plans": [
+                  {
+                    "Node Type": "mysql:nested_loop",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:range",
+                        "Relation Name": "s",
+                        "Index Name": "PRIMARY",
+                        "Filter": "((`hybench`.`s`.`accountid` between 1 and 64) and (`hybench`.`s`.`userid` is not null))",
+                        "Plan Rows": 64,
+                        "Total Cost": 13.08
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "mysql:nested_loop",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:eq_ref",
+                        "Relation Name": "c",
+                        "Index Name": "PRIMARY",
+                        "Plan Rows": 64,
+                        "Total Cost": 22.4
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "mysql:update_value_subqueries",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:query_block",
+                        "Total Cost": 0.35,
+                        "Plans": [
+                          {
+                            "Node Type": "mysql:eq_ref",
+                            "Relation Name": "c",
+                            "Index Name": "PRIMARY",
+                            "Plan Rows": 1,
+                            "Total Cost": 0.35
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "backend": "mysql",
+              "raw_plan": {
+                "query_block": {
+                  "select_id": 1,
+                  "cost_info": {
+                    "query_cost": "35.48"
+                  },
+                  "nested_loop": [
+                    {
+                      "table": {
+                        "update": true,
+                        "table_name": "s",
+                        "access_type": "range",
+                        "possible_keys": [
+                          "PRIMARY",
+                          "idx_sa_1"
+                        ],
+                        "key": "PRIMARY",
+                        "used_key_parts": [
+                          "accountid"
+                        ],
+                        "key_length": "4",
+                        "rows_examined_per_scan": 64,
+                        "rows_produced_per_join": 64,
+                        "filtered": "100.00",
+                        "cost_info": {
+                          "read_cost": "6.68",
+                          "eval_cost": "6.40",
+                          "prefix_cost": "13.08",
+                          "data_read_per_join": "2K"
+                        },
+                        "used_columns": [
+                          "accountid",
+                          "userid",
+                          "balance",
+                          "isblocked",
+                          "timestamp",
+                          "fresh_ts"
+                        ],
+                        "attached_condition": "((`hybench`.`s`.`accountid` between 1 and 64) and (`hybench`.`s`.`userid` is not null))"
+                      }
+                    },
+                    {
+                      "table": {
+                        "table_name": "c",
+                        "access_type": "eq_ref",
+                        "possible_keys": [
+                          "PRIMARY"
+                        ],
+                        "key": "PRIMARY",
+                        "used_key_parts": [
+                          "custid"
+                        ],
+                        "key_length": "4",
+                        "ref": [
+                          "hybench.s.userid"
+                        ],
+                        "rows_examined_per_scan": 1,
+                        "rows_produced_per_join": 64,
+                        "filtered": "100.00",
+                        "using_index": true,
+                        "cost_info": {
+                          "read_cost": "16.00",
+                          "eval_cost": "6.40",
+                          "prefix_cost": "35.48",
+                          "data_read_per_join": "18K"
+                        },
+                        "used_columns": [
+                          "custid"
+                        ]
+                      }
+                    }
+                  ],
+                  "update_value_subqueries": [
+                    {
+                      "dependent": true,
+                      "cacheable": false,
+                      "query_block": {
+                        "select_id": 2,
+                        "cost_info": {
+                          "query_cost": "0.35"
+                        },
+                        "table": {
+                          "table_name": "c",
+                          "access_type": "eq_ref",
+                          "possible_keys": [
+                            "PRIMARY"
+                          ],
+                          "key": "PRIMARY",
+                          "used_key_parts": [
+                            "custid"
+                          ],
+                          "key_length": "4",
+                          "ref": [
+                            "hybench.s.userid"
+                          ],
+                          "rows_examined_per_scan": 1,
+                          "rows_produced_per_join": 1,
+                          "filtered": "100.00",
+                          "cost_info": {
+                            "read_cost": "0.25",
+                            "eval_cost": "0.10",
+                            "prefix_cost": "0.35",
+                            "data_read_per_join": "296"
+                          },
+                          "used_columns": [
+                            "custid",
+                            "isblocked"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "rollback": true,
+          "latency_definition": "client wall-clock from BEGIN through final statement; rollback excluded",
+          "read_write_time_definition": "sum of client execution+full-fetch time for SELECT / total SELECT+UPDATE time; both engines use the same protocol",
+          "audit": {
+            "statement_counts": {
+              "SELECT": 1,
+              "UPDATE": 1
+            },
+            "tables": [
+              "customer",
+              "savingaccount"
+            ],
+            "columns": [
+              "customer.custid",
+              "customer.isblocked",
+              "savingaccount.accountid",
+              "savingaccount.isblocked",
+              "savingaccount.userid"
+            ],
+            "read_columns": [
+              "customer.custid",
+              "customer.isblocked",
+              "savingaccount.accountid",
+              "savingaccount.isblocked",
+              "savingaccount.userid"
+            ],
+            "write_columns": [
+              "savingaccount.isblocked"
+            ],
+            "column_count": 5
+          },
+          "backend": "mysql",
+          "measurement_protocol": "client_wall",
+          "executed_sql": [
+            "SELECT s.accountid, s.userid, s.isblocked, c.isblocked FROM hybench.savingaccount AS s JOIN hybench.customer AS c ON c.custid = s.userid WHERE s.accountid BETWEEN 1 AND 64",
+            "UPDATE hybench.savingaccount AS s SET isblocked = (SELECT c.isblocked FROM hybench.customer AS c WHERE c.custid = s.userid) WHERE s.accountid BETWEEN 1 AND 64 AND EXISTS(SELECT 1 FROM hybench.customer AS c WHERE c.custid = s.userid)"
+          ],
+          "select_fetch_protocol": "streaming full result in batches of 4096; PostgreSQL cursor_tuple_fraction=1.0",
+          "row_evidence_definition": "SELECT returned rows; UPDATE matched rows; no committed writes",
+          "plans_are": "non-executing EXPLAIN collected before timing with matching session settings"
+        },
+        {
+          "status": "SUCCESS",
+          "latency_sec": 0.002446221998980036,
+          "statement_execution_sum_sec": 0.0012610000012500677,
+          "statement_latencies_sec": [
+            0.0007614280002599116,
+            0.0004995720009901561
+          ],
+          "statement_kinds": [
+            "SELECT",
+            "UPDATE"
+          ],
+          "statement_actual_rows": [
+            64,
+            64
+          ],
+          "statement_returned_rows": [
+            64,
+            0
+          ],
+          "statement_write_input_rows": [
+            null,
+            64
+          ],
+          "statement_work_metrics": [
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            },
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            }
+          ],
+          "read_execution_sec": 0.0007614280002599116,
+          "write_execution_sec": 0.0004995720009901561,
+          "actual_read_time_ratio": 0.6038287069826208,
+          "work_metrics": {
+            "actual_rows_total": 128,
+            "work_index": 128.0,
+            "shared_blocks_total": 0,
+            "temp_blocks_total": 0,
+            "block_counters_available": false
+          },
+          "plans": [
+            {
+              "Plan": {
+                "Node Type": "mysql:query_block",
+                "Total Cost": 35.48,
+                "Plans": [
+                  {
+                    "Node Type": "mysql:nested_loop",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:range",
+                        "Relation Name": "s",
+                        "Index Name": "PRIMARY",
+                        "Filter": "((`hybench`.`s`.`accountid` between 1 and 64) and (`hybench`.`s`.`userid` is not null))",
+                        "Plan Rows": 64,
+                        "Total Cost": 13.08
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "mysql:nested_loop",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:eq_ref",
+                        "Relation Name": "c",
+                        "Index Name": "PRIMARY",
+                        "Plan Rows": 64,
+                        "Total Cost": 22.4
+                      }
+                    ]
+                  }
+                ]
+              },
+              "backend": "mysql",
+              "raw_plan": {
+                "query_block": {
+                  "select_id": 1,
+                  "cost_info": {
+                    "query_cost": "35.48"
+                  },
+                  "nested_loop": [
+                    {
+                      "table": {
+                        "table_name": "s",
+                        "access_type": "range",
+                        "possible_keys": [
+                          "PRIMARY",
+                          "idx_sa_1"
+                        ],
+                        "key": "PRIMARY",
+                        "used_key_parts": [
+                          "accountid"
+                        ],
+                        "key_length": "4",
+                        "rows_examined_per_scan": 64,
+                        "rows_produced_per_join": 64,
+                        "filtered": "100.00",
+                        "cost_info": {
+                          "read_cost": "6.68",
+                          "eval_cost": "6.40",
+                          "prefix_cost": "13.08",
+                          "data_read_per_join": "2K"
+                        },
+                        "used_columns": [
+                          "accountid",
+                          "userid",
+                          "isblocked"
+                        ],
+                        "attached_condition": "((`hybench`.`s`.`accountid` between 1 and 64) and (`hybench`.`s`.`userid` is not null))"
+                      }
+                    },
+                    {
+                      "table": {
+                        "table_name": "c",
+                        "access_type": "eq_ref",
+                        "possible_keys": [
+                          "PRIMARY"
+                        ],
+                        "key": "PRIMARY",
+                        "used_key_parts": [
+                          "custid"
+                        ],
+                        "key_length": "4",
+                        "ref": [
+                          "hybench.s.userid"
+                        ],
+                        "rows_examined_per_scan": 1,
+                        "rows_produced_per_join": 64,
+                        "filtered": "100.00",
+                        "cost_info": {
+                          "read_cost": "16.00",
+                          "eval_cost": "6.40",
+                          "prefix_cost": "35.48",
+                          "data_read_per_join": "18K"
+                        },
+                        "used_columns": [
+                          "custid",
+                          "isblocked"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "Plan": {
+                "Node Type": "mysql:query_block",
+                "Total Cost": 35.48,
+                "Plans": [
+                  {
+                    "Node Type": "mysql:nested_loop",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:range",
+                        "Relation Name": "s",
+                        "Index Name": "PRIMARY",
+                        "Filter": "((`hybench`.`s`.`accountid` between 1 and 64) and (`hybench`.`s`.`userid` is not null))",
+                        "Plan Rows": 64,
+                        "Total Cost": 13.08
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "mysql:nested_loop",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:eq_ref",
+                        "Relation Name": "c",
+                        "Index Name": "PRIMARY",
+                        "Plan Rows": 64,
+                        "Total Cost": 22.4
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "mysql:update_value_subqueries",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:query_block",
+                        "Total Cost": 0.35,
+                        "Plans": [
+                          {
+                            "Node Type": "mysql:eq_ref",
+                            "Relation Name": "c",
+                            "Index Name": "PRIMARY",
+                            "Plan Rows": 1,
+                            "Total Cost": 0.35
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "backend": "mysql",
+              "raw_plan": {
+                "query_block": {
+                  "select_id": 1,
+                  "cost_info": {
+                    "query_cost": "35.48"
+                  },
+                  "nested_loop": [
+                    {
+                      "table": {
+                        "update": true,
+                        "table_name": "s",
+                        "access_type": "range",
+                        "possible_keys": [
+                          "PRIMARY",
+                          "idx_sa_1"
+                        ],
+                        "key": "PRIMARY",
+                        "used_key_parts": [
+                          "accountid"
+                        ],
+                        "key_length": "4",
+                        "rows_examined_per_scan": 64,
+                        "rows_produced_per_join": 64,
+                        "filtered": "100.00",
+                        "cost_info": {
+                          "read_cost": "6.68",
+                          "eval_cost": "6.40",
+                          "prefix_cost": "13.08",
+                          "data_read_per_join": "2K"
+                        },
+                        "used_columns": [
+                          "accountid",
+                          "userid",
+                          "balance",
+                          "isblocked",
+                          "timestamp",
+                          "fresh_ts"
+                        ],
+                        "attached_condition": "((`hybench`.`s`.`accountid` between 1 and 64) and (`hybench`.`s`.`userid` is not null))"
+                      }
+                    },
+                    {
+                      "table": {
+                        "table_name": "c",
+                        "access_type": "eq_ref",
+                        "possible_keys": [
+                          "PRIMARY"
+                        ],
+                        "key": "PRIMARY",
+                        "used_key_parts": [
+                          "custid"
+                        ],
+                        "key_length": "4",
+                        "ref": [
+                          "hybench.s.userid"
+                        ],
+                        "rows_examined_per_scan": 1,
+                        "rows_produced_per_join": 64,
+                        "filtered": "100.00",
+                        "using_index": true,
+                        "cost_info": {
+                          "read_cost": "16.00",
+                          "eval_cost": "6.40",
+                          "prefix_cost": "35.48",
+                          "data_read_per_join": "18K"
+                        },
+                        "used_columns": [
+                          "custid"
+                        ]
+                      }
+                    }
+                  ],
+                  "update_value_subqueries": [
+                    {
+                      "dependent": true,
+                      "cacheable": false,
+                      "query_block": {
+                        "select_id": 2,
+                        "cost_info": {
+                          "query_cost": "0.35"
+                        },
+                        "table": {
+                          "table_name": "c",
+                          "access_type": "eq_ref",
+                          "possible_keys": [
+                            "PRIMARY"
+                          ],
+                          "key": "PRIMARY",
+                          "used_key_parts": [
+                            "custid"
+                          ],
+                          "key_length": "4",
+                          "ref": [
+                            "hybench.s.userid"
+                          ],
+                          "rows_examined_per_scan": 1,
+                          "rows_produced_per_join": 1,
+                          "filtered": "100.00",
+                          "cost_info": {
+                            "read_cost": "0.25",
+                            "eval_cost": "0.10",
+                            "prefix_cost": "0.35",
+                            "data_read_per_join": "296"
+                          },
+                          "used_columns": [
+                            "custid",
+                            "isblocked"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "rollback": true,
+          "latency_definition": "client wall-clock from BEGIN through final statement; rollback excluded",
+          "read_write_time_definition": "sum of client execution+full-fetch time for SELECT / total SELECT+UPDATE time; both engines use the same protocol",
+          "audit": {
+            "statement_counts": {
+              "SELECT": 1,
+              "UPDATE": 1
+            },
+            "tables": [
+              "customer",
+              "savingaccount"
+            ],
+            "columns": [
+              "customer.custid",
+              "customer.isblocked",
+              "savingaccount.accountid",
+              "savingaccount.isblocked",
+              "savingaccount.userid"
+            ],
+            "read_columns": [
+              "customer.custid",
+              "customer.isblocked",
+              "savingaccount.accountid",
+              "savingaccount.isblocked",
+              "savingaccount.userid"
+            ],
+            "write_columns": [
+              "savingaccount.isblocked"
+            ],
+            "column_count": 5
+          },
+          "backend": "mysql",
+          "measurement_protocol": "client_wall",
+          "executed_sql": [
+            "SELECT s.accountid, s.userid, s.isblocked, c.isblocked FROM hybench.savingaccount AS s JOIN hybench.customer AS c ON c.custid = s.userid WHERE s.accountid BETWEEN 1 AND 64",
+            "UPDATE hybench.savingaccount AS s SET isblocked = (SELECT c.isblocked FROM hybench.customer AS c WHERE c.custid = s.userid) WHERE s.accountid BETWEEN 1 AND 64 AND EXISTS(SELECT 1 FROM hybench.customer AS c WHERE c.custid = s.userid)"
+          ],
+          "select_fetch_protocol": "streaming full result in batches of 4096; PostgreSQL cursor_tuple_fraction=1.0",
+          "row_evidence_definition": "SELECT returned rows; UPDATE matched rows; no committed writes",
+          "plans_are": "non-executing EXPLAIN collected before timing with matching session settings"
+        },
+        {
+          "status": "SUCCESS",
+          "latency_sec": 0.0026667749989428557,
+          "statement_execution_sum_sec": 0.0013418210000963882,
+          "statement_latencies_sec": [
+            0.0007704889976594131,
+            0.000571332002436975
+          ],
+          "statement_kinds": [
+            "SELECT",
+            "UPDATE"
+          ],
+          "statement_actual_rows": [
+            64,
+            64
+          ],
+          "statement_returned_rows": [
+            64,
+            0
+          ],
+          "statement_write_input_rows": [
+            null,
+            64
+          ],
+          "statement_work_metrics": [
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            },
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            }
+          ],
+          "read_execution_sec": 0.0007704889976594131,
+          "write_execution_sec": 0.000571332002436975,
+          "actual_read_time_ratio": 0.5742114615914239,
+          "work_metrics": {
+            "actual_rows_total": 128,
+            "work_index": 128.0,
+            "shared_blocks_total": 0,
+            "temp_blocks_total": 0,
+            "block_counters_available": false
+          },
+          "plans": [
+            {
+              "Plan": {
+                "Node Type": "mysql:query_block",
+                "Total Cost": 35.48,
+                "Plans": [
+                  {
+                    "Node Type": "mysql:nested_loop",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:range",
+                        "Relation Name": "s",
+                        "Index Name": "PRIMARY",
+                        "Filter": "((`hybench`.`s`.`accountid` between 1 and 64) and (`hybench`.`s`.`userid` is not null))",
+                        "Plan Rows": 64,
+                        "Total Cost": 13.08
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "mysql:nested_loop",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:eq_ref",
+                        "Relation Name": "c",
+                        "Index Name": "PRIMARY",
+                        "Plan Rows": 64,
+                        "Total Cost": 22.4
+                      }
+                    ]
+                  }
+                ]
+              },
+              "backend": "mysql",
+              "raw_plan": {
+                "query_block": {
+                  "select_id": 1,
+                  "cost_info": {
+                    "query_cost": "35.48"
+                  },
+                  "nested_loop": [
+                    {
+                      "table": {
+                        "table_name": "s",
+                        "access_type": "range",
+                        "possible_keys": [
+                          "PRIMARY",
+                          "idx_sa_1"
+                        ],
+                        "key": "PRIMARY",
+                        "used_key_parts": [
+                          "accountid"
+                        ],
+                        "key_length": "4",
+                        "rows_examined_per_scan": 64,
+                        "rows_produced_per_join": 64,
+                        "filtered": "100.00",
+                        "cost_info": {
+                          "read_cost": "6.68",
+                          "eval_cost": "6.40",
+                          "prefix_cost": "13.08",
+                          "data_read_per_join": "2K"
+                        },
+                        "used_columns": [
+                          "accountid",
+                          "userid",
+                          "isblocked"
+                        ],
+                        "attached_condition": "((`hybench`.`s`.`accountid` between 1 and 64) and (`hybench`.`s`.`userid` is not null))"
+                      }
+                    },
+                    {
+                      "table": {
+                        "table_name": "c",
+                        "access_type": "eq_ref",
+                        "possible_keys": [
+                          "PRIMARY"
+                        ],
+                        "key": "PRIMARY",
+                        "used_key_parts": [
+                          "custid"
+                        ],
+                        "key_length": "4",
+                        "ref": [
+                          "hybench.s.userid"
+                        ],
+                        "rows_examined_per_scan": 1,
+                        "rows_produced_per_join": 64,
+                        "filtered": "100.00",
+                        "cost_info": {
+                          "read_cost": "16.00",
+                          "eval_cost": "6.40",
+                          "prefix_cost": "35.48",
+                          "data_read_per_join": "18K"
+                        },
+                        "used_columns": [
+                          "custid",
+                          "isblocked"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "Plan": {
+                "Node Type": "mysql:query_block",
+                "Total Cost": 35.48,
+                "Plans": [
+                  {
+                    "Node Type": "mysql:nested_loop",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:range",
+                        "Relation Name": "s",
+                        "Index Name": "PRIMARY",
+                        "Filter": "((`hybench`.`s`.`accountid` between 1 and 64) and (`hybench`.`s`.`userid` is not null))",
+                        "Plan Rows": 64,
+                        "Total Cost": 13.08
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "mysql:nested_loop",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:eq_ref",
+                        "Relation Name": "c",
+                        "Index Name": "PRIMARY",
+                        "Plan Rows": 64,
+                        "Total Cost": 22.4
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "mysql:update_value_subqueries",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:query_block",
+                        "Total Cost": 0.35,
+                        "Plans": [
+                          {
+                            "Node Type": "mysql:eq_ref",
+                            "Relation Name": "c",
+                            "Index Name": "PRIMARY",
+                            "Plan Rows": 1,
+                            "Total Cost": 0.35
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "backend": "mysql",
+              "raw_plan": {
+                "query_block": {
+                  "select_id": 1,
+                  "cost_info": {
+                    "query_cost": "35.48"
+                  },
+                  "nested_loop": [
+                    {
+                      "table": {
+                        "update": true,
+                        "table_name": "s",
+                        "access_type": "range",
+                        "possible_keys": [
+                          "PRIMARY",
+                          "idx_sa_1"
+                        ],
+                        "key": "PRIMARY",
+                        "used_key_parts": [
+                          "accountid"
+                        ],
+                        "key_length": "4",
+                        "rows_examined_per_scan": 64,
+                        "rows_produced_per_join": 64,
+                        "filtered": "100.00",
+                        "cost_info": {
+                          "read_cost": "6.68",
+                          "eval_cost": "6.40",
+                          "prefix_cost": "13.08",
+                          "data_read_per_join": "2K"
+                        },
+                        "used_columns": [
+                          "accountid",
+                          "userid",
+                          "balance",
+                          "isblocked",
+                          "timestamp",
+                          "fresh_ts"
+                        ],
+                        "attached_condition": "((`hybench`.`s`.`accountid` between 1 and 64) and (`hybench`.`s`.`userid` is not null))"
+                      }
+                    },
+                    {
+                      "table": {
+                        "table_name": "c",
+                        "access_type": "eq_ref",
+                        "possible_keys": [
+                          "PRIMARY"
+                        ],
+                        "key": "PRIMARY",
+                        "used_key_parts": [
+                          "custid"
+                        ],
+                        "key_length": "4",
+                        "ref": [
+                          "hybench.s.userid"
+                        ],
+                        "rows_examined_per_scan": 1,
+                        "rows_produced_per_join": 64,
+                        "filtered": "100.00",
+                        "using_index": true,
+                        "cost_info": {
+                          "read_cost": "16.00",
+                          "eval_cost": "6.40",
+                          "prefix_cost": "35.48",
+                          "data_read_per_join": "18K"
+                        },
+                        "used_columns": [
+                          "custid"
+                        ]
+                      }
+                    }
+                  ],
+                  "update_value_subqueries": [
+                    {
+                      "dependent": true,
+                      "cacheable": false,
+                      "query_block": {
+                        "select_id": 2,
+                        "cost_info": {
+                          "query_cost": "0.35"
+                        },
+                        "table": {
+                          "table_name": "c",
+                          "access_type": "eq_ref",
+                          "possible_keys": [
+                            "PRIMARY"
+                          ],
+                          "key": "PRIMARY",
+                          "used_key_parts": [
+                            "custid"
+                          ],
+                          "key_length": "4",
+                          "ref": [
+                            "hybench.s.userid"
+                          ],
+                          "rows_examined_per_scan": 1,
+                          "rows_produced_per_join": 1,
+                          "filtered": "100.00",
+                          "cost_info": {
+                            "read_cost": "0.25",
+                            "eval_cost": "0.10",
+                            "prefix_cost": "0.35",
+                            "data_read_per_join": "296"
+                          },
+                          "used_columns": [
+                            "custid",
+                            "isblocked"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "rollback": true,
+          "latency_definition": "client wall-clock from BEGIN through final statement; rollback excluded",
+          "read_write_time_definition": "sum of client execution+full-fetch time for SELECT / total SELECT+UPDATE time; both engines use the same protocol",
+          "audit": {
+            "statement_counts": {
+              "SELECT": 1,
+              "UPDATE": 1
+            },
+            "tables": [
+              "customer",
+              "savingaccount"
+            ],
+            "columns": [
+              "customer.custid",
+              "customer.isblocked",
+              "savingaccount.accountid",
+              "savingaccount.isblocked",
+              "savingaccount.userid"
+            ],
+            "read_columns": [
+              "customer.custid",
+              "customer.isblocked",
+              "savingaccount.accountid",
+              "savingaccount.isblocked",
+              "savingaccount.userid"
+            ],
+            "write_columns": [
+              "savingaccount.isblocked"
+            ],
+            "column_count": 5
+          },
+          "backend": "mysql",
+          "measurement_protocol": "client_wall",
+          "executed_sql": [
+            "SELECT s.accountid, s.userid, s.isblocked, c.isblocked FROM hybench.savingaccount AS s JOIN hybench.customer AS c ON c.custid = s.userid WHERE s.accountid BETWEEN 1 AND 64",
+            "UPDATE hybench.savingaccount AS s SET isblocked = (SELECT c.isblocked FROM hybench.customer AS c WHERE c.custid = s.userid) WHERE s.accountid BETWEEN 1 AND 64 AND EXISTS(SELECT 1 FROM hybench.customer AS c WHERE c.custid = s.userid)"
+          ],
+          "select_fetch_protocol": "streaming full result in batches of 4096; PostgreSQL cursor_tuple_fraction=1.0",
+          "row_evidence_definition": "SELECT returned rows; UPDATE matched rows; no committed writes",
+          "plans_are": "non-executing EXPLAIN collected before timing with matching session settings"
+        }
+      ],
+      "measurement_stability": {
+        "sample_count": 3,
+        "latency_relative_spread": 0.29578273434376545,
+        "read_ratio_spread": 0.04986777973596468,
+        "plan_shape_changed": false,
+        "plan_estimates_changed": false,
+        "calibration_reliable": false
+      },
+      "work_quality": {
+        "effective_work": true,
+        "reason": "measured row-producing work is present",
+        "read_actual_rows": 64.0,
+        "write_actual_rows": 64.0,
+        "nonzero_statement_count": 2,
+        "select_statement_count": 1,
+        "update_statement_count": 1,
+        "write_input_rows": 64,
+        "empty_write_input": false
+      }
+    },
+    "score": {},
+    "target_latency_sec": null,
+    "target_read_time_ratio": null
+  },
+  {
+    "latency_sec": 0.002928951998910634,
+    "tables": 2,
+    "columns": 5,
+    "statement_read_ratio": 0.6,
+    "transaction_id": "hybench-calibration-1-128",
+    "business_intent": "Synchronize customer-owned savings-account blocked flags with the owning customer risk state.",
+    "table_names": [
+      "customer",
+      "savingaccount"
+    ],
+    "column_names": [
+      "customer.custid",
+      "customer.isblocked",
+      "savingaccount.accountid",
+      "savingaccount.isblocked",
+      "savingaccount.userid"
+    ],
+    "statement_counts": {},
+    "sql_statements": [
+      {
+        "kind": "SELECT",
+        "sql": "SELECT s.accountid,s.userid,s.isblocked,c.isblocked FROM hybench.savingaccount s JOIN hybench.customer c ON c.custid=s.userid WHERE s.accountid BETWEEN 1 AND 128"
+      },
+      {
+        "kind": "UPDATE",
+        "sql": "UPDATE hybench.savingaccount s SET isblocked=(SELECT c.isblocked FROM hybench.customer c WHERE c.custid=s.userid) WHERE s.accountid BETWEEN 1 AND 128 AND EXISTS (SELECT 1 FROM hybench.customer c WHERE c.custid=s.userid)"
+      }
+    ],
+    "latency_samples_sec": [
+      0.002419035001366865,
+      0.003973177997977473,
+      0.002928951998910634
+    ],
+    "read_time_sec": 0.0008756179995543789,
+    "write_time_sec": 0.0009487280003668275,
+    "read_time_ratio": 0.4799626822939272,
+    "read_time_samples_sec": [
+      0.0007751720004307572,
+      0.0009253030002582818,
+      0.0008756179995543789
+    ],
+    "write_time_samples_sec": [
+      0.0005960779999441002,
+      0.00199567999879946,
+      0.0009487280003668275
+    ],
+    "measured_at_utc": "2026-11-09T03:21:14.512320+00:00",
+    "database_profile": "hybench_mysql",
+    "dataset_row_counts": {
+      "customer": 300000,
+      "company": 2000,
+      "savingaccount": 302000,
+      "checkingaccount": 302000,
+      "transfer": 6000000,
+      "checking": 600000,
+      "loanapps": 600000,
+      "loantrans": 600000
+    },
+    "measurement_method": "client_wall real execution/full fetch + rollback",
+    "rollback": true,
+    "execution_profile": {
+      "provenance": {
+        "schema_sha256": "0ee37ed3215a0747fe78140d70a08549c57da1f1fb2e011a94b0c181e5254119",
+        "backend": "mysql",
+        "measurement_protocol": "client_wall",
+        "dataset_id": "be77e6dbbc5394ae5282e589125f1724a18b98b887dbb050e6202d2cfa869a17"
+      },
+      "median_read_time_ratio": 0.4799626822939272,
+      "calibration_only": true,
+      "rollback_verified": true,
+      "resource_measurement": {
+        "protocol": "linux_proc_rss_anon_rollback_v1",
+        "backend": "mysql",
+        "benchmark": "hybench",
+        "transaction_id": "hybench-calibration-1-128",
+        "dataset_id": "8f4b72edd1618d133367735edfd8589cd456a4d8259d6f5b305a3adfa6dd8738",
+        "dataset_row_counts": {
+          "customer": 3000000,
+          "company": 20000,
+          "savingaccount": 3020000,
+          "checkingaccount": 3020000,
+          "transfer": 60000000,
+          "checking": 6000000,
+          "loanapps": 6000000,
+          "loantrans": 6000000
+        },
+        "same_row_counts_as_original_history": false,
+        "cpu_scope": "mysql_connection_thread",
+        "memory_scope": "entire_mysqld_process",
+        "memory_field": "RssAnon",
+        "memory_mean": "sum of all active RssAnon samples divided by sample count",
+        "wall_window": "BEGIN through acknowledged ROLLBACK, including full result fetch",
+        "sampling_interval_requested_ms": 1.0,
+        "post_warm_idle_sample_sec": 0.25,
+        "warmup_rollbacks_per_instance": 1,
+        "min_measured_wall_sec_per_instance": 0.75,
+        "statement_timeout_sec": 180,
+        "fetch_batch_rows": 4096,
+        "requested_instances": [
+          1,
+          2,
+          3
+        ],
+        "status": "MEASURED",
+        "trials": [
+          {
+            "instance": 1,
+            "endpoint": "127.0.0.1:53308/hybench",
+            "server_version": "8.4.8",
+            "connection_id": 61,
+            "cpu_task_start_ticks": 2622038381,
+            "rss_process_start_ticks": 2621584104,
+            "cpu_source": "schedstat",
+            "rollback_executions": 82,
+            "statement_rows": [
+              128,
+              128
+            ],
+            "statement_rows_consistent": true,
+            "wall_ns": 758116368,
+            "cpu_ns": 472620547,
+            "rss_anon_sample_count": 630,
+            "rss_anon_sum_kib": 1840802040,
+            "rss_anon_peak_kib": 2921908,
+            "idle_rss_anon_sample_count": 210,
+            "idle_rss_anon_sum_kib": 613600680,
+            "sampling_interval_median_ms": 1.2164890000000002,
+            "sampling_interval_max_ms": 1.393413,
+            "raw_samples_sha256": "09137d8c7fb4440c2cc19343c0de68b8d192cceb2fea1b7fdc4368d32efa7984"
+          },
+          {
+            "instance": 2,
+            "endpoint": "127.0.0.1:53309/hybench",
+            "server_version": "8.4.8",
+            "connection_id": 55,
+            "cpu_task_start_ticks": 2621706385,
+            "rss_process_start_ticks": 2621585079,
+            "cpu_source": "schedstat",
+            "rollback_executions": 82,
+            "statement_rows": [
+              128,
+              128
+            ],
+            "statement_rows_consistent": true,
+            "wall_ns": 753482654,
+            "cpu_ns": 471046311,
+            "rss_anon_sample_count": 618,
+            "rss_anon_sum_kib": 1807155600,
+            "rss_anon_peak_kib": 2924200,
+            "idle_rss_anon_sample_count": 210,
+            "idle_rss_anon_sum_kib": 614082000,
+            "sampling_interval_median_ms": 1.2121,
+            "sampling_interval_max_ms": 1.283588,
+            "raw_samples_sha256": "a7ac5edeb4a1701cfdb0edc402b729f84cc39484d18f068a71d7176031515357"
+          },
+          {
+            "instance": 3,
+            "endpoint": "127.0.0.1:53310/hybench",
+            "server_version": "8.4.8",
+            "connection_id": 55,
+            "cpu_task_start_ticks": 2621586954,
+            "rss_process_start_ticks": 2621586052,
+            "cpu_source": "schedstat",
+            "rollback_executions": 81,
+            "statement_rows": [
+              128,
+              128
+            ],
+            "statement_rows_consistent": true,
+            "wall_ns": 753430595,
+            "cpu_ns": 473359584,
+            "rss_anon_sample_count": 608,
+            "rss_anon_sum_kib": 1768513920,
+            "rss_anon_peak_kib": 2908740,
+            "idle_rss_anon_sample_count": 210,
+            "idle_rss_anon_sum_kib": 610835400,
+            "sampling_interval_median_ms": 1.220101,
+            "sampling_interval_max_ms": 1.493857,
+            "raw_samples_sha256": "c38e5ada21bf03bde47039e07e7a044ad288b13624e0ec37f9450e44b4b53f06"
+          }
+        ],
+        "executed_sql_sha256": "ca1684cf077715999c8331c0016ca1a228dcabf234f9e7ab16bad2438093f60b",
+        "rollback_executions": 245,
+        "cpu_time_total_ns": 1417026442,
+        "transaction_wall_total_ns": 2265029617,
+        "cpu_time_mean_ms": 5.783781395918368,
+        "transaction_wall_mean_sec": 0.00924501884489796,
+        "cpu_utilization_percent_one_core": 62.56105577448615,
+        "rss_anon_sample_count": 1856,
+        "rss_anon_sum_kib": 5416471560,
+        "rss_anon_mean_mib": 2849.9585171403555,
+        "rss_anon_peak_mib": 2855.6640625,
+        "post_warm_idle_rss_anon_mean_mib": 2849.9585171403555,
+        "rss_anon_mean_minus_idle_mib": 0.0,
+        "measured_at_utc": "2026-11-15T15:34:52.958603+00:00",
+        "replay_timing": {
+          "latency_mean_sec_excluding_rollback": 0.007244090995918367,
+          "read_time_ratio": 0.5132708738771613,
+          "read_time_total_ns": 874348303,
+          "write_time_total_ns": 829134882,
+          "definition": "same executions as resource samples; read ratio based on full-fetch statement wall time"
+        }
+      }
+    },
+    "refresh_metadata": {},
+    "semantic_evaluation": {},
+    "business_closure": {},
+    "repair_metadata": {},
+    "execution_evidence": {
+      "status": "SUCCESS",
+      "latency_sec": 0.002928951998910634,
+      "statement_execution_sum_sec": 0.0018243459999212064,
+      "statement_latencies_sec": [
+        0.0008756179995543789,
+        0.0009487280003668275
+      ],
+      "statement_kinds": [
+        "SELECT",
+        "UPDATE"
+      ],
+      "statement_actual_rows": [
+        128,
+        128
+      ],
+      "statement_returned_rows": [
+        128,
+        0
+      ],
+      "statement_write_input_rows": [
+        null,
+        128
+      ],
+      "statement_work_metrics": [
+        {
+          "actual_rows_total": 0,
+          "shared_blocks_total": 0,
+          "temp_blocks_total": 0,
+          "work_index": 1.0
+        },
+        {
+          "actual_rows_total": 0,
+          "shared_blocks_total": 0,
+          "temp_blocks_total": 0,
+          "work_index": 1.0
+        }
+      ],
+      "read_execution_sec": 0.0008756179995543789,
+      "write_execution_sec": 0.0009487280003668275,
+      "actual_read_time_ratio": 0.4799626822939272,
+      "work_metrics": {
+        "actual_rows_total": 256,
+        "work_index": 256.0,
+        "shared_blocks_total": 0,
+        "temp_blocks_total": 0,
+        "block_counters_available": false
+      },
+      "plans": [
+        {
+          "Plan": {
+            "Node Type": "mysql:query_block",
+            "Total Cost": 70.71,
+            "Plans": [
+              {
+                "Node Type": "mysql:nested_loop",
+                "Plans": [
+                  {
+                    "Node Type": "mysql:range",
+                    "Relation Name": "s",
+                    "Index Name": "PRIMARY",
+                    "Filter": "((`hybench`.`s`.`accountid` between 1 and 128) and (`hybench`.`s`.`userid` is not null))",
+                    "Plan Rows": 128,
+                    "Total Cost": 25.91
+                  }
+                ]
+              },
+              {
+                "Node Type": "mysql:nested_loop",
+                "Plans": [
+                  {
+                    "Node Type": "mysql:eq_ref",
+                    "Relation Name": "c",
+                    "Index Name": "PRIMARY",
+                    "Plan Rows": 128,
+                    "Total Cost": 44.8
+                  }
+                ]
+              }
+            ]
+          },
+          "backend": "mysql",
+          "raw_plan": {
+            "query_block": {
+              "select_id": 1,
+              "cost_info": {
+                "query_cost": "70.71"
+              },
+              "nested_loop": [
+                {
+                  "table": {
+                    "table_name": "s",
+                    "access_type": "range",
+                    "possible_keys": [
+                      "PRIMARY",
+                      "idx_sa_1"
+                    ],
+                    "key": "PRIMARY",
+                    "used_key_parts": [
+                      "accountid"
+                    ],
+                    "key_length": "4",
+                    "rows_examined_per_scan": 128,
+                    "rows_produced_per_join": 128,
+                    "filtered": "100.00",
+                    "cost_info": {
+                      "read_cost": "13.11",
+                      "eval_cost": "12.80",
+                      "prefix_cost": "25.91",
+                      "data_read_per_join": "5K"
+                    },
+                    "used_columns": [
+                      "accountid",
+                      "userid",
+                      "isblocked"
+                    ],
+                    "attached_condition": "((`hybench`.`s`.`accountid` between 1 and 128) and (`hybench`.`s`.`userid` is not null))"
+                  }
+                },
+                {
+                  "table": {
+                    "table_name": "c",
+                    "access_type": "eq_ref",
+                    "possible_keys": [
+                      "PRIMARY"
+                    ],
+                    "key": "PRIMARY",
+                    "used_key_parts": [
+                      "custid"
+                    ],
+                    "key_length": "4",
+                    "ref": [
+                      "hybench.s.userid"
+                    ],
+                    "rows_examined_per_scan": 1,
+                    "rows_produced_per_join": 128,
+                    "filtered": "100.00",
+                    "cost_info": {
+                      "read_cost": "32.00",
+                      "eval_cost": "12.80",
+                      "prefix_cost": "70.71",
+                      "data_read_per_join": "37K"
+                    },
+                    "used_columns": [
+                      "custid",
+                      "isblocked"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "Plan": {
+            "Node Type": "mysql:query_block",
+            "Total Cost": 70.71,
+            "Plans": [
+              {
+                "Node Type": "mysql:nested_loop",
+                "Plans": [
+                  {
+                    "Node Type": "mysql:range",
+                    "Relation Name": "s",
+                    "Index Name": "PRIMARY",
+                    "Filter": "((`hybench`.`s`.`accountid` between 1 and 128) and (`hybench`.`s`.`userid` is not null))",
+                    "Plan Rows": 128,
+                    "Total Cost": 25.91
+                  }
+                ]
+              },
+              {
+                "Node Type": "mysql:nested_loop",
+                "Plans": [
+                  {
+                    "Node Type": "mysql:eq_ref",
+                    "Relation Name": "c",
+                    "Index Name": "PRIMARY",
+                    "Plan Rows": 128,
+                    "Total Cost": 44.8
+                  }
+                ]
+              },
+              {
+                "Node Type": "mysql:update_value_subqueries",
+                "Plans": [
+                  {
+                    "Node Type": "mysql:query_block",
+                    "Total Cost": 0.35,
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:eq_ref",
+                        "Relation Name": "c",
+                        "Index Name": "PRIMARY",
+                        "Plan Rows": 1,
+                        "Total Cost": 0.35
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "backend": "mysql",
+          "raw_plan": {
+            "query_block": {
+              "select_id": 1,
+              "cost_info": {
+                "query_cost": "70.71"
+              },
+              "nested_loop": [
+                {
+                  "table": {
+                    "update": true,
+                    "table_name": "s",
+                    "access_type": "range",
+                    "possible_keys": [
+                      "PRIMARY",
+                      "idx_sa_1"
+                    ],
+                    "key": "PRIMARY",
+                    "used_key_parts": [
+                      "accountid"
+                    ],
+                    "key_length": "4",
+                    "rows_examined_per_scan": 128,
+                    "rows_produced_per_join": 128,
+                    "filtered": "100.00",
+                    "cost_info": {
+                      "read_cost": "13.11",
+                      "eval_cost": "12.80",
+                      "prefix_cost": "25.91",
+                      "data_read_per_join": "5K"
+                    },
+                    "used_columns": [
+                      "accountid",
+                      "userid",
+                      "balance",
+                      "isblocked",
+                      "timestamp",
+                      "fresh_ts"
+                    ],
+                    "attached_condition": "((`hybench`.`s`.`accountid` between 1 and 128) and (`hybench`.`s`.`userid` is not null))"
+                  }
+                },
+                {
+                  "table": {
+                    "table_name": "c",
+                    "access_type": "eq_ref",
+                    "possible_keys": [
+                      "PRIMARY"
+                    ],
+                    "key": "PRIMARY",
+                    "used_key_parts": [
+                      "custid"
+                    ],
+                    "key_length": "4",
+                    "ref": [
+                      "hybench.s.userid"
+                    ],
+                    "rows_examined_per_scan": 1,
+                    "rows_produced_per_join": 128,
+                    "filtered": "100.00",
+                    "using_index": true,
+                    "cost_info": {
+                      "read_cost": "32.00",
+                      "eval_cost": "12.80",
+                      "prefix_cost": "70.71",
+                      "data_read_per_join": "37K"
+                    },
+                    "used_columns": [
+                      "custid"
+                    ]
+                  }
+                }
+              ],
+              "update_value_subqueries": [
+                {
+                  "dependent": true,
+                  "cacheable": false,
+                  "query_block": {
+                    "select_id": 2,
+                    "cost_info": {
+                      "query_cost": "0.35"
+                    },
+                    "table": {
+                      "table_name": "c",
+                      "access_type": "eq_ref",
+                      "possible_keys": [
+                        "PRIMARY"
+                      ],
+                      "key": "PRIMARY",
+                      "used_key_parts": [
+                        "custid"
+                      ],
+                      "key_length": "4",
+                      "ref": [
+                        "hybench.s.userid"
+                      ],
+                      "rows_examined_per_scan": 1,
+                      "rows_produced_per_join": 1,
+                      "filtered": "100.00",
+                      "cost_info": {
+                        "read_cost": "0.25",
+                        "eval_cost": "0.10",
+                        "prefix_cost": "0.35",
+                        "data_read_per_join": "296"
+                      },
+                      "used_columns": [
+                        "custid",
+                        "isblocked"
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "rollback": true,
+      "latency_definition": "client wall-clock from BEGIN through final statement; rollback excluded",
+      "read_write_time_definition": "sum of client execution+full-fetch time for SELECT / total SELECT+UPDATE time; both engines use the same protocol",
+      "audit": {
+        "statement_counts": {
+          "SELECT": 1,
+          "UPDATE": 1
+        },
+        "tables": [
+          "customer",
+          "savingaccount"
+        ],
+        "columns": [
+          "customer.custid",
+          "customer.isblocked",
+          "savingaccount.accountid",
+          "savingaccount.isblocked",
+          "savingaccount.userid"
+        ],
+        "read_columns": [
+          "customer.custid",
+          "customer.isblocked",
+          "savingaccount.accountid",
+          "savingaccount.isblocked",
+          "savingaccount.userid"
+        ],
+        "write_columns": [
+          "savingaccount.isblocked"
+        ],
+        "column_count": 5
+      },
+      "backend": "mysql",
+      "measurement_protocol": "client_wall",
+      "executed_sql": [
+        "SELECT s.accountid, s.userid, s.isblocked, c.isblocked FROM hybench.savingaccount AS s JOIN hybench.customer AS c ON c.custid = s.userid WHERE s.accountid BETWEEN 1 AND 128",
+        "UPDATE hybench.savingaccount AS s SET isblocked = (SELECT c.isblocked FROM hybench.customer AS c WHERE c.custid = s.userid) WHERE s.accountid BETWEEN 1 AND 128 AND EXISTS(SELECT 1 FROM hybench.customer AS c WHERE c.custid = s.userid)"
+      ],
+      "select_fetch_protocol": "streaming full result in batches of 4096; PostgreSQL cursor_tuple_fraction=1.0",
+      "row_evidence_definition": "SELECT returned rows; UPDATE matched rows; no committed writes",
+      "plans_are": "non-executing EXPLAIN collected before timing with matching session settings",
+      "requested_repetitions": 3,
+      "effective_repetitions": 3,
+      "warmup_repetitions": 1,
+      "warmup_latencies_sec": [
+        0.0030892690010659862
+      ],
+      "median_latency_sec": 0.002928951998910634,
+      "median_read_time_ratio": 0.4799626822939272,
+      "measurement_aggregation": "observed sample nearest median latency; paired read/write evidence",
+      "latency_relative_spread": 0.5306140207106982,
+      "repetitions": 3,
+      "successful_repetitions": 3,
+      "validation_complete": true,
+      "budget_limited": false,
+      "latency_samples_sec": [
+        0.002419035001366865,
+        0.003973177997977473,
+        0.002928951998910634
+      ],
+      "read_execution_samples_sec": [
+        0.0007751720004307572,
+        0.0009253030002582818,
+        0.0008756179995543789
+      ],
+      "write_execution_samples_sec": [
+        0.0005960779999441002,
+        0.00199567999879946,
+        0.0009487280003668275
+      ],
+      "read_time_ratio_samples": [
+        0.5653031906791972,
+        0.31677794788835417,
+        0.4799626822939272
+      ],
+      "median_work_metrics": {
+        "actual_rows_total": 256.0,
+        "shared_blocks_total": 0.0,
+        "temp_blocks_total": 0.0,
+        "work_index": 256.0
+      },
+      "measurement_samples": [
+        {
+          "status": "SUCCESS",
+          "latency_sec": 0.002419035001366865,
+          "statement_execution_sum_sec": 0.0013712500003748573,
+          "statement_latencies_sec": [
+            0.0007751720004307572,
+            0.0005960779999441002
+          ],
+          "statement_kinds": [
+            "SELECT",
+            "UPDATE"
+          ],
+          "statement_actual_rows": [
+            128,
+            128
+          ],
+          "statement_returned_rows": [
+            128,
+            0
+          ],
+          "statement_write_input_rows": [
+            null,
+            128
+          ],
+          "statement_work_metrics": [
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            },
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            }
+          ],
+          "read_execution_sec": 0.0007751720004307572,
+          "write_execution_sec": 0.0005960779999441002,
+          "actual_read_time_ratio": 0.5653031906791972,
+          "work_metrics": {
+            "actual_rows_total": 256,
+            "work_index": 256.0,
+            "shared_blocks_total": 0,
+            "temp_blocks_total": 0,
+            "block_counters_available": false
+          },
+          "plans": [
+            {
+              "Plan": {
+                "Node Type": "mysql:query_block",
+                "Total Cost": 70.71,
+                "Plans": [
+                  {
+                    "Node Type": "mysql:nested_loop",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:range",
+                        "Relation Name": "s",
+                        "Index Name": "PRIMARY",
+                        "Filter": "((`hybench`.`s`.`accountid` between 1 and 128) and (`hybench`.`s`.`userid` is not null))",
+                        "Plan Rows": 128,
+                        "Total Cost": 25.91
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "mysql:nested_loop",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:eq_ref",
+                        "Relation Name": "c",
+                        "Index Name": "PRIMARY",
+                        "Plan Rows": 128,
+                        "Total Cost": 44.8
+                      }
+                    ]
+                  }
+                ]
+              },
+              "backend": "mysql",
+              "raw_plan": {
+                "query_block": {
+                  "select_id": 1,
+                  "cost_info": {
+                    "query_cost": "70.71"
+                  },
+                  "nested_loop": [
+                    {
+                      "table": {
+                        "table_name": "s",
+                        "access_type": "range",
+                        "possible_keys": [
+                          "PRIMARY",
+                          "idx_sa_1"
+                        ],
+                        "key": "PRIMARY",
+                        "used_key_parts": [
+                          "accountid"
+                        ],
+                        "key_length": "4",
+                        "rows_examined_per_scan": 128,
+                        "rows_produced_per_join": 128,
+                        "filtered": "100.00",
+                        "cost_info": {
+                          "read_cost": "13.11",
+                          "eval_cost": "12.80",
+                          "prefix_cost": "25.91",
+                          "data_read_per_join": "5K"
+                        },
+                        "used_columns": [
+                          "accountid",
+                          "userid",
+                          "isblocked"
+                        ],
+                        "attached_condition": "((`hybench`.`s`.`accountid` between 1 and 128) and (`hybench`.`s`.`userid` is not null))"
+                      }
+                    },
+                    {
+                      "table": {
+                        "table_name": "c",
+                        "access_type": "eq_ref",
+                        "possible_keys": [
+                          "PRIMARY"
+                        ],
+                        "key": "PRIMARY",
+                        "used_key_parts": [
+                          "custid"
+                        ],
+                        "key_length": "4",
+                        "ref": [
+                          "hybench.s.userid"
+                        ],
+                        "rows_examined_per_scan": 1,
+                        "rows_produced_per_join": 128,
+                        "filtered": "100.00",
+                        "cost_info": {
+                          "read_cost": "32.00",
+                          "eval_cost": "12.80",
+                          "prefix_cost": "70.71",
+                          "data_read_per_join": "37K"
+                        },
+                        "used_columns": [
+                          "custid",
+                          "isblocked"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "Plan": {
+                "Node Type": "mysql:query_block",
+                "Total Cost": 70.71,
+                "Plans": [
+                  {
+                    "Node Type": "mysql:nested_loop",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:range",
+                        "Relation Name": "s",
+                        "Index Name": "PRIMARY",
+                        "Filter": "((`hybench`.`s`.`accountid` between 1 and 128) and (`hybench`.`s`.`userid` is not null))",
+                        "Plan Rows": 128,
+                        "Total Cost": 25.91
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "mysql:nested_loop",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:eq_ref",
+                        "Relation Name": "c",
+                        "Index Name": "PRIMARY",
+                        "Plan Rows": 128,
+                        "Total Cost": 44.8
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "mysql:update_value_subqueries",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:query_block",
+                        "Total Cost": 0.35,
+                        "Plans": [
+                          {
+                            "Node Type": "mysql:eq_ref",
+                            "Relation Name": "c",
+                            "Index Name": "PRIMARY",
+                            "Plan Rows": 1,
+                            "Total Cost": 0.35
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "backend": "mysql",
+              "raw_plan": {
+                "query_block": {
+                  "select_id": 1,
+                  "cost_info": {
+                    "query_cost": "70.71"
+                  },
+                  "nested_loop": [
+                    {
+                      "table": {
+                        "update": true,
+                        "table_name": "s",
+                        "access_type": "range",
+                        "possible_keys": [
+                          "PRIMARY",
+                          "idx_sa_1"
+                        ],
+                        "key": "PRIMARY",
+                        "used_key_parts": [
+                          "accountid"
+                        ],
+                        "key_length": "4",
+                        "rows_examined_per_scan": 128,
+                        "rows_produced_per_join": 128,
+                        "filtered": "100.00",
+                        "cost_info": {
+                          "read_cost": "13.11",
+                          "eval_cost": "12.80",
+                          "prefix_cost": "25.91",
+                          "data_read_per_join": "5K"
+                        },
+                        "used_columns": [
+                          "accountid",
+                          "userid",
+                          "balance",
+                          "isblocked",
+                          "timestamp",
+                          "fresh_ts"
+                        ],
+                        "attached_condition": "((`hybench`.`s`.`accountid` between 1 and 128) and (`hybench`.`s`.`userid` is not null))"
+                      }
+                    },
+                    {
+                      "table": {
+                        "table_name": "c",
+                        "access_type": "eq_ref",
+                        "possible_keys": [
+                          "PRIMARY"
+                        ],
+                        "key": "PRIMARY",
+                        "used_key_parts": [
+                          "custid"
+                        ],
+                        "key_length": "4",
+                        "ref": [
+                          "hybench.s.userid"
+                        ],
+                        "rows_examined_per_scan": 1,
+                        "rows_produced_per_join": 128,
+                        "filtered": "100.00",
+                        "using_index": true,
+                        "cost_info": {
+                          "read_cost": "32.00",
+                          "eval_cost": "12.80",
+                          "prefix_cost": "70.71",
+                          "data_read_per_join": "37K"
+                        },
+                        "used_columns": [
+                          "custid"
+                        ]
+                      }
+                    }
+                  ],
+                  "update_value_subqueries": [
+                    {
+                      "dependent": true,
+                      "cacheable": false,
+                      "query_block": {
+                        "select_id": 2,
+                        "cost_info": {
+                          "query_cost": "0.35"
+                        },
+                        "table": {
+                          "table_name": "c",
+                          "access_type": "eq_ref",
+                          "possible_keys": [
+                            "PRIMARY"
+                          ],
+                          "key": "PRIMARY",
+                          "used_key_parts": [
+                            "custid"
+                          ],
+                          "key_length": "4",
+                          "ref": [
+                            "hybench.s.userid"
+                          ],
+                          "rows_examined_per_scan": 1,
+                          "rows_produced_per_join": 1,
+                          "filtered": "100.00",
+                          "cost_info": {
+                            "read_cost": "0.25",
+                            "eval_cost": "0.10",
+                            "prefix_cost": "0.35",
+                            "data_read_per_join": "296"
+                          },
+                          "used_columns": [
+                            "custid",
+                            "isblocked"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "rollback": true,
+          "latency_definition": "client wall-clock from BEGIN through final statement; rollback excluded",
+          "read_write_time_definition": "sum of client execution+full-fetch time for SELECT / total SELECT+UPDATE time; both engines use the same protocol",
+          "audit": {
+            "statement_counts": {
+              "SELECT": 1,
+              "UPDATE": 1
+            },
+            "tables": [
+              "customer",
+              "savingaccount"
+            ],
+            "columns": [
+              "customer.custid",
+              "customer.isblocked",
+              "savingaccount.accountid",
+              "savingaccount.isblocked",
+              "savingaccount.userid"
+            ],
+            "read_columns": [
+              "customer.custid",
+              "customer.isblocked",
+              "savingaccount.accountid",
+              "savingaccount.isblocked",
+              "savingaccount.userid"
+            ],
+            "write_columns": [
+              "savingaccount.isblocked"
+            ],
+            "column_count": 5
+          },
+          "backend": "mysql",
+          "measurement_protocol": "client_wall",
+          "executed_sql": [
+            "SELECT s.accountid, s.userid, s.isblocked, c.isblocked FROM hybench.savingaccount AS s JOIN hybench.customer AS c ON c.custid = s.userid WHERE s.accountid BETWEEN 1 AND 128",
+            "UPDATE hybench.savingaccount AS s SET isblocked = (SELECT c.isblocked FROM hybench.customer AS c WHERE c.custid = s.userid) WHERE s.accountid BETWEEN 1 AND 128 AND EXISTS(SELECT 1 FROM hybench.customer AS c WHERE c.custid = s.userid)"
+          ],
+          "select_fetch_protocol": "streaming full result in batches of 4096; PostgreSQL cursor_tuple_fraction=1.0",
+          "row_evidence_definition": "SELECT returned rows; UPDATE matched rows; no committed writes",
+          "plans_are": "non-executing EXPLAIN collected before timing with matching session settings"
+        },
+        {
+          "status": "SUCCESS",
+          "latency_sec": 0.003973177997977473,
+          "statement_execution_sum_sec": 0.002920982999057742,
+          "statement_latencies_sec": [
+            0.0009253030002582818,
+            0.00199567999879946
+          ],
+          "statement_kinds": [
+            "SELECT",
+            "UPDATE"
+          ],
+          "statement_actual_rows": [
+            128,
+            128
+          ],
+          "statement_returned_rows": [
+            128,
+            0
+          ],
+          "statement_write_input_rows": [
+            null,
+            128
+          ],
+          "statement_work_metrics": [
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            },
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            }
+          ],
+          "read_execution_sec": 0.0009253030002582818,
+          "write_execution_sec": 0.00199567999879946,
+          "actual_read_time_ratio": 0.31677794788835417,
+          "work_metrics": {
+            "actual_rows_total": 256,
+            "work_index": 256.0,
+            "shared_blocks_total": 0,
+            "temp_blocks_total": 0,
+            "block_counters_available": false
+          },
+          "plans": [
+            {
+              "Plan": {
+                "Node Type": "mysql:query_block",
+                "Total Cost": 70.71,
+                "Plans": [
+                  {
+                    "Node Type": "mysql:nested_loop",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:range",
+                        "Relation Name": "s",
+                        "Index Name": "PRIMARY",
+                        "Filter": "((`hybench`.`s`.`accountid` between 1 and 128) and (`hybench`.`s`.`userid` is not null))",
+                        "Plan Rows": 128,
+                        "Total Cost": 25.91
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "mysql:nested_loop",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:eq_ref",
+                        "Relation Name": "c",
+                        "Index Name": "PRIMARY",
+                        "Plan Rows": 128,
+                        "Total Cost": 44.8
+                      }
+                    ]
+                  }
+                ]
+              },
+              "backend": "mysql",
+              "raw_plan": {
+                "query_block": {
+                  "select_id": 1,
+                  "cost_info": {
+                    "query_cost": "70.71"
+                  },
+                  "nested_loop": [
+                    {
+                      "table": {
+                        "table_name": "s",
+                        "access_type": "range",
+                        "possible_keys": [
+                          "PRIMARY",
+                          "idx_sa_1"
+                        ],
+                        "key": "PRIMARY",
+                        "used_key_parts": [
+                          "accountid"
+                        ],
+                        "key_length": "4",
+                        "rows_examined_per_scan": 128,
+                        "rows_produced_per_join": 128,
+                        "filtered": "100.00",
+                        "cost_info": {
+                          "read_cost": "13.11",
+                          "eval_cost": "12.80",
+                          "prefix_cost": "25.91",
+                          "data_read_per_join": "5K"
+                        },
+                        "used_columns": [
+                          "accountid",
+                          "userid",
+                          "isblocked"
+                        ],
+                        "attached_condition": "((`hybench`.`s`.`accountid` between 1 and 128) and (`hybench`.`s`.`userid` is not null))"
+                      }
+                    },
+                    {
+                      "table": {
+                        "table_name": "c",
+                        "access_type": "eq_ref",
+                        "possible_keys": [
+                          "PRIMARY"
+                        ],
+                        "key": "PRIMARY",
+                        "used_key_parts": [
+                          "custid"
+                        ],
+                        "key_length": "4",
+                        "ref": [
+                          "hybench.s.userid"
+                        ],
+                        "rows_examined_per_scan": 1,
+                        "rows_produced_per_join": 128,
+                        "filtered": "100.00",
+                        "cost_info": {
+                          "read_cost": "32.00",
+                          "eval_cost": "12.80",
+                          "prefix_cost": "70.71",
+                          "data_read_per_join": "37K"
+                        },
+                        "used_columns": [
+                          "custid",
+                          "isblocked"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "Plan": {
+                "Node Type": "mysql:query_block",
+                "Total Cost": 70.71,
+                "Plans": [
+                  {
+                    "Node Type": "mysql:nested_loop",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:range",
+                        "Relation Name": "s",
+                        "Index Name": "PRIMARY",
+                        "Filter": "((`hybench`.`s`.`accountid` between 1 and 128) and (`hybench`.`s`.`userid` is not null))",
+                        "Plan Rows": 128,
+                        "Total Cost": 25.91
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "mysql:nested_loop",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:eq_ref",
+                        "Relation Name": "c",
+                        "Index Name": "PRIMARY",
+                        "Plan Rows": 128,
+                        "Total Cost": 44.8
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "mysql:update_value_subqueries",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:query_block",
+                        "Total Cost": 0.35,
+                        "Plans": [
+                          {
+                            "Node Type": "mysql:eq_ref",
+                            "Relation Name": "c",
+                            "Index Name": "PRIMARY",
+                            "Plan Rows": 1,
+                            "Total Cost": 0.35
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "backend": "mysql",
+              "raw_plan": {
+                "query_block": {
+                  "select_id": 1,
+                  "cost_info": {
+                    "query_cost": "70.71"
+                  },
+                  "nested_loop": [
+                    {
+                      "table": {
+                        "update": true,
+                        "table_name": "s",
+                        "access_type": "range",
+                        "possible_keys": [
+                          "PRIMARY",
+                          "idx_sa_1"
+                        ],
+                        "key": "PRIMARY",
+                        "used_key_parts": [
+                          "accountid"
+                        ],
+                        "key_length": "4",
+                        "rows_examined_per_scan": 128,
+                        "rows_produced_per_join": 128,
+                        "filtered": "100.00",
+                        "cost_info": {
+                          "read_cost": "13.11",
+                          "eval_cost": "12.80",
+                          "prefix_cost": "25.91",
+                          "data_read_per_join": "5K"
+                        },
+                        "used_columns": [
+                          "accountid",
+                          "userid",
+                          "balance",
+                          "isblocked",
+                          "timestamp",
+                          "fresh_ts"
+                        ],
+                        "attached_condition": "((`hybench`.`s`.`accountid` between 1 and 128) and (`hybench`.`s`.`userid` is not null))"
+                      }
+                    },
+                    {
+                      "table": {
+                        "table_name": "c",
+                        "access_type": "eq_ref",
+                        "possible_keys": [
+                          "PRIMARY"
+                        ],
+                        "key": "PRIMARY",
+                        "used_key_parts": [
+                          "custid"
+                        ],
+                        "key_length": "4",
+                        "ref": [
+                          "hybench.s.userid"
+                        ],
+                        "rows_examined_per_scan": 1,
+                        "rows_produced_per_join": 128,
+                        "filtered": "100.00",
+                        "using_index": true,
+                        "cost_info": {
+                          "read_cost": "32.00",
+                          "eval_cost": "12.80",
+                          "prefix_cost": "70.71",
+                          "data_read_per_join": "37K"
+                        },
+                        "used_columns": [
+                          "custid"
+                        ]
+                      }
+                    }
+                  ],
+                  "update_value_subqueries": [
+                    {
+                      "dependent": true,
+                      "cacheable": false,
+                      "query_block": {
+                        "select_id": 2,
+                        "cost_info": {
+                          "query_cost": "0.35"
+                        },
+                        "table": {
+                          "table_name": "c",
+                          "access_type": "eq_ref",
+                          "possible_keys": [
+                            "PRIMARY"
+                          ],
+                          "key": "PRIMARY",
+                          "used_key_parts": [
+                            "custid"
+                          ],
+                          "key_length": "4",
+                          "ref": [
+                            "hybench.s.userid"
+                          ],
+                          "rows_examined_per_scan": 1,
+                          "rows_produced_per_join": 1,
+                          "filtered": "100.00",
+                          "cost_info": {
+                            "read_cost": "0.25",
+                            "eval_cost": "0.10",
+                            "prefix_cost": "0.35",
+                            "data_read_per_join": "296"
+                          },
+                          "used_columns": [
+                            "custid",
+                            "isblocked"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "rollback": true,
+          "latency_definition": "client wall-clock from BEGIN through final statement; rollback excluded",
+          "read_write_time_definition": "sum of client execution+full-fetch time for SELECT / total SELECT+UPDATE time; both engines use the same protocol",
+          "audit": {
+            "statement_counts": {
+              "SELECT": 1,
+              "UPDATE": 1
+            },
+            "tables": [
+              "customer",
+              "savingaccount"
+            ],
+            "columns": [
+              "customer.custid",
+              "customer.isblocked",
+              "savingaccount.accountid",
+              "savingaccount.isblocked",
+              "savingaccount.userid"
+            ],
+            "read_columns": [
+              "customer.custid",
+              "customer.isblocked",
+              "savingaccount.accountid",
+              "savingaccount.isblocked",
+              "savingaccount.userid"
+            ],
+            "write_columns": [
+              "savingaccount.isblocked"
+            ],
+            "column_count": 5
+          },
+          "backend": "mysql",
+          "measurement_protocol": "client_wall",
+          "executed_sql": [
+            "SELECT s.accountid, s.userid, s.isblocked, c.isblocked FROM hybench.savingaccount AS s JOIN hybench.customer AS c ON c.custid = s.userid WHERE s.accountid BETWEEN 1 AND 128",
+            "UPDATE hybench.savingaccount AS s SET isblocked = (SELECT c.isblocked FROM hybench.customer AS c WHERE c.custid = s.userid) WHERE s.accountid BETWEEN 1 AND 128 AND EXISTS(SELECT 1 FROM hybench.customer AS c WHERE c.custid = s.userid)"
+          ],
+          "select_fetch_protocol": "streaming full result in batches of 4096; PostgreSQL cursor_tuple_fraction=1.0",
+          "row_evidence_definition": "SELECT returned rows; UPDATE matched rows; no committed writes",
+          "plans_are": "non-executing EXPLAIN collected before timing with matching session settings"
+        },
+        {
+          "status": "SUCCESS",
+          "latency_sec": 0.002928951998910634,
+          "statement_execution_sum_sec": 0.0018243459999212064,
+          "statement_latencies_sec": [
+            0.0008756179995543789,
+            0.0009487280003668275
+          ],
+          "statement_kinds": [
+            "SELECT",
+            "UPDATE"
+          ],
+          "statement_actual_rows": [
+            128,
+            128
+          ],
+          "statement_returned_rows": [
+            128,
+            0
+          ],
+          "statement_write_input_rows": [
+            null,
+            128
+          ],
+          "statement_work_metrics": [
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            },
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            }
+          ],
+          "read_execution_sec": 0.0008756179995543789,
+          "write_execution_sec": 0.0009487280003668275,
+          "actual_read_time_ratio": 0.4799626822939272,
+          "work_metrics": {
+            "actual_rows_total": 256,
+            "work_index": 256.0,
+            "shared_blocks_total": 0,
+            "temp_blocks_total": 0,
+            "block_counters_available": false
+          },
+          "plans": [
+            {
+              "Plan": {
+                "Node Type": "mysql:query_block",
+                "Total Cost": 70.71,
+                "Plans": [
+                  {
+                    "Node Type": "mysql:nested_loop",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:range",
+                        "Relation Name": "s",
+                        "Index Name": "PRIMARY",
+                        "Filter": "((`hybench`.`s`.`accountid` between 1 and 128) and (`hybench`.`s`.`userid` is not null))",
+                        "Plan Rows": 128,
+                        "Total Cost": 25.91
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "mysql:nested_loop",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:eq_ref",
+                        "Relation Name": "c",
+                        "Index Name": "PRIMARY",
+                        "Plan Rows": 128,
+                        "Total Cost": 44.8
+                      }
+                    ]
+                  }
+                ]
+              },
+              "backend": "mysql",
+              "raw_plan": {
+                "query_block": {
+                  "select_id": 1,
+                  "cost_info": {
+                    "query_cost": "70.71"
+                  },
+                  "nested_loop": [
+                    {
+                      "table": {
+                        "table_name": "s",
+                        "access_type": "range",
+                        "possible_keys": [
+                          "PRIMARY",
+                          "idx_sa_1"
+                        ],
+                        "key": "PRIMARY",
+                        "used_key_parts": [
+                          "accountid"
+                        ],
+                        "key_length": "4",
+                        "rows_examined_per_scan": 128,
+                        "rows_produced_per_join": 128,
+                        "filtered": "100.00",
+                        "cost_info": {
+                          "read_cost": "13.11",
+                          "eval_cost": "12.80",
+                          "prefix_cost": "25.91",
+                          "data_read_per_join": "5K"
+                        },
+                        "used_columns": [
+                          "accountid",
+                          "userid",
+                          "isblocked"
+                        ],
+                        "attached_condition": "((`hybench`.`s`.`accountid` between 1 and 128) and (`hybench`.`s`.`userid` is not null))"
+                      }
+                    },
+                    {
+                      "table": {
+                        "table_name": "c",
+                        "access_type": "eq_ref",
+                        "possible_keys": [
+                          "PRIMARY"
+                        ],
+                        "key": "PRIMARY",
+                        "used_key_parts": [
+                          "custid"
+                        ],
+                        "key_length": "4",
+                        "ref": [
+                          "hybench.s.userid"
+                        ],
+                        "rows_examined_per_scan": 1,
+                        "rows_produced_per_join": 128,
+                        "filtered": "100.00",
+                        "cost_info": {
+                          "read_cost": "32.00",
+                          "eval_cost": "12.80",
+                          "prefix_cost": "70.71",
+                          "data_read_per_join": "37K"
+                        },
+                        "used_columns": [
+                          "custid",
+                          "isblocked"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "Plan": {
+                "Node Type": "mysql:query_block",
+                "Total Cost": 70.71,
+                "Plans": [
+                  {
+                    "Node Type": "mysql:nested_loop",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:range",
+                        "Relation Name": "s",
+                        "Index Name": "PRIMARY",
+                        "Filter": "((`hybench`.`s`.`accountid` between 1 and 128) and (`hybench`.`s`.`userid` is not null))",
+                        "Plan Rows": 128,
+                        "Total Cost": 25.91
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "mysql:nested_loop",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:eq_ref",
+                        "Relation Name": "c",
+                        "Index Name": "PRIMARY",
+                        "Plan Rows": 128,
+                        "Total Cost": 44.8
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "mysql:update_value_subqueries",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:query_block",
+                        "Total Cost": 0.35,
+                        "Plans": [
+                          {
+                            "Node Type": "mysql:eq_ref",
+                            "Relation Name": "c",
+                            "Index Name": "PRIMARY",
+                            "Plan Rows": 1,
+                            "Total Cost": 0.35
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "backend": "mysql",
+              "raw_plan": {
+                "query_block": {
+                  "select_id": 1,
+                  "cost_info": {
+                    "query_cost": "70.71"
+                  },
+                  "nested_loop": [
+                    {
+                      "table": {
+                        "update": true,
+                        "table_name": "s",
+                        "access_type": "range",
+                        "possible_keys": [
+                          "PRIMARY",
+                          "idx_sa_1"
+                        ],
+                        "key": "PRIMARY",
+                        "used_key_parts": [
+                          "accountid"
+                        ],
+                        "key_length": "4",
+                        "rows_examined_per_scan": 128,
+                        "rows_produced_per_join": 128,
+                        "filtered": "100.00",
+                        "cost_info": {
+                          "read_cost": "13.11",
+                          "eval_cost": "12.80",
+                          "prefix_cost": "25.91",
+                          "data_read_per_join": "5K"
+                        },
+                        "used_columns": [
+                          "accountid",
+                          "userid",
+                          "balance",
+                          "isblocked",
+                          "timestamp",
+                          "fresh_ts"
+                        ],
+                        "attached_condition": "((`hybench`.`s`.`accountid` between 1 and 128) and (`hybench`.`s`.`userid` is not null))"
+                      }
+                    },
+                    {
+                      "table": {
+                        "table_name": "c",
+                        "access_type": "eq_ref",
+                        "possible_keys": [
+                          "PRIMARY"
+                        ],
+                        "key": "PRIMARY",
+                        "used_key_parts": [
+                          "custid"
+                        ],
+                        "key_length": "4",
+                        "ref": [
+                          "hybench.s.userid"
+                        ],
+                        "rows_examined_per_scan": 1,
+                        "rows_produced_per_join": 128,
+                        "filtered": "100.00",
+                        "using_index": true,
+                        "cost_info": {
+                          "read_cost": "32.00",
+                          "eval_cost": "12.80",
+                          "prefix_cost": "70.71",
+                          "data_read_per_join": "37K"
+                        },
+                        "used_columns": [
+                          "custid"
+                        ]
+                      }
+                    }
+                  ],
+                  "update_value_subqueries": [
+                    {
+                      "dependent": true,
+                      "cacheable": false,
+                      "query_block": {
+                        "select_id": 2,
+                        "cost_info": {
+                          "query_cost": "0.35"
+                        },
+                        "table": {
+                          "table_name": "c",
+                          "access_type": "eq_ref",
+                          "possible_keys": [
+                            "PRIMARY"
+                          ],
+                          "key": "PRIMARY",
+                          "used_key_parts": [
+                            "custid"
+                          ],
+                          "key_length": "4",
+                          "ref": [
+                            "hybench.s.userid"
+                          ],
+                          "rows_examined_per_scan": 1,
+                          "rows_produced_per_join": 1,
+                          "filtered": "100.00",
+                          "cost_info": {
+                            "read_cost": "0.25",
+                            "eval_cost": "0.10",
+                            "prefix_cost": "0.35",
+                            "data_read_per_join": "296"
+                          },
+                          "used_columns": [
+                            "custid",
+                            "isblocked"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "rollback": true,
+          "latency_definition": "client wall-clock from BEGIN through final statement; rollback excluded",
+          "read_write_time_definition": "sum of client execution+full-fetch time for SELECT / total SELECT+UPDATE time; both engines use the same protocol",
+          "audit": {
+            "statement_counts": {
+              "SELECT": 1,
+              "UPDATE": 1
+            },
+            "tables": [
+              "customer",
+              "savingaccount"
+            ],
+            "columns": [
+              "customer.custid",
+              "customer.isblocked",
+              "savingaccount.accountid",
+              "savingaccount.isblocked",
+              "savingaccount.userid"
+            ],
+            "read_columns": [
+              "customer.custid",
+              "customer.isblocked",
+              "savingaccount.accountid",
+              "savingaccount.isblocked",
+              "savingaccount.userid"
+            ],
+            "write_columns": [
+              "savingaccount.isblocked"
+            ],
+            "column_count": 5
+          },
+          "backend": "mysql",
+          "measurement_protocol": "client_wall",
+          "executed_sql": [
+            "SELECT s.accountid, s.userid, s.isblocked, c.isblocked FROM hybench.savingaccount AS s JOIN hybench.customer AS c ON c.custid = s.userid WHERE s.accountid BETWEEN 1 AND 128",
+            "UPDATE hybench.savingaccount AS s SET isblocked = (SELECT c.isblocked FROM hybench.customer AS c WHERE c.custid = s.userid) WHERE s.accountid BETWEEN 1 AND 128 AND EXISTS(SELECT 1 FROM hybench.customer AS c WHERE c.custid = s.userid)"
+          ],
+          "select_fetch_protocol": "streaming full result in batches of 4096; PostgreSQL cursor_tuple_fraction=1.0",
+          "row_evidence_definition": "SELECT returned rows; UPDATE matched rows; no committed writes",
+          "plans_are": "non-executing EXPLAIN collected before timing with matching session settings"
+        }
+      ],
+      "measurement_stability": {
+        "sample_count": 3,
+        "latency_relative_spread": 0.5306140207106982,
+        "read_ratio_spread": 0.24852524279084304,
+        "plan_shape_changed": false,
+        "plan_estimates_changed": false,
+        "calibration_reliable": false
+      },
+      "work_quality": {
+        "effective_work": true,
+        "reason": "measured row-producing work is present",
+        "read_actual_rows": 128.0,
+        "write_actual_rows": 128.0,
+        "nonzero_statement_count": 2,
+        "select_statement_count": 1,
+        "update_statement_count": 1,
+        "write_input_rows": 128,
+        "empty_write_input": false
+      }
+    },
+    "score": {},
+    "target_latency_sec": null,
+    "target_read_time_ratio": null
+  },
+  {
+    "latency_sec": 0.0027046030008932576,
+    "tables": 2,
+    "columns": 5,
+    "statement_read_ratio": 0.6,
+    "transaction_id": "hybench-calibration-1-256",
+    "business_intent": "Synchronize customer-owned savings-account blocked flags with the owning customer risk state.",
+    "table_names": [
+      "customer",
+      "savingaccount"
+    ],
+    "column_names": [
+      "customer.custid",
+      "customer.isblocked",
+      "savingaccount.accountid",
+      "savingaccount.isblocked",
+      "savingaccount.userid"
+    ],
+    "statement_counts": {},
+    "sql_statements": [
+      {
+        "kind": "SELECT",
+        "sql": "SELECT s.accountid,s.userid,s.isblocked,c.isblocked FROM hybench.savingaccount s JOIN hybench.customer c ON c.custid=s.userid WHERE s.accountid BETWEEN 1 AND 256"
+      },
+      {
+        "kind": "UPDATE",
+        "sql": "UPDATE hybench.savingaccount s SET isblocked=(SELECT c.isblocked FROM hybench.customer c WHERE c.custid=s.userid) WHERE s.accountid BETWEEN 1 AND 256 AND EXISTS (SELECT 1 FROM hybench.customer c WHERE c.custid=s.userid)"
+      }
+    ],
+    "latency_samples_sec": [
+      0.002867203002097085,
+      0.0027046030008932576,
+      0.0023787159989296924
+    ],
+    "read_time_sec": 0.0009872420014289673,
+    "write_time_sec": 0.0007373280022875406,
+    "read_time_ratio": 0.5724569018952126,
+    "read_time_samples_sec": [
+      0.0010315430008631665,
+      0.0009872420014289673,
+      0.0010400909995951224
+    ],
+    "write_time_samples_sec": [
+      0.0007726249968982302,
+      0.0007373280022875406,
+      0.0007002950005698949
+    ],
+    "measured_at_utc": "2026-11-09T03:21:14.602434+00:00",
+    "database_profile": "hybench_mysql",
+    "dataset_row_counts": {
+      "customer": 300000,
+      "company": 2000,
+      "savingaccount": 302000,
+      "checkingaccount": 302000,
+      "transfer": 6000000,
+      "checking": 600000,
+      "loanapps": 600000,
+      "loantrans": 600000
+    },
+    "measurement_method": "client_wall real execution/full fetch + rollback",
+    "rollback": true,
+    "execution_profile": {
+      "provenance": {
+        "schema_sha256": "0ee37ed3215a0747fe78140d70a08549c57da1f1fb2e011a94b0c181e5254119",
+        "backend": "mysql",
+        "measurement_protocol": "client_wall",
+        "dataset_id": "be77e6dbbc5394ae5282e589125f1724a18b98b887dbb050e6202d2cfa869a17"
+      },
+      "median_read_time_ratio": 0.5724569018952126,
+      "calibration_only": true,
+      "rollback_verified": true,
+      "resource_measurement": {
+        "protocol": "linux_proc_rss_anon_rollback_v1",
+        "backend": "mysql",
+        "benchmark": "hybench",
+        "transaction_id": "hybench-calibration-1-256",
+        "dataset_id": "8f4b72edd1618d133367735edfd8589cd456a4d8259d6f5b305a3adfa6dd8738",
+        "dataset_row_counts": {
+          "customer": 3000000,
+          "company": 20000,
+          "savingaccount": 3020000,
+          "checkingaccount": 3020000,
+          "transfer": 60000000,
+          "checking": 6000000,
+          "loanapps": 6000000,
+          "loantrans": 6000000
+        },
+        "same_row_counts_as_original_history": false,
+        "cpu_scope": "mysql_connection_thread",
+        "memory_scope": "entire_mysqld_process",
+        "memory_field": "RssAnon",
+        "memory_mean": "sum of all active RssAnon samples divided by sample count",
+        "wall_window": "BEGIN through acknowledged ROLLBACK, including full result fetch",
+        "sampling_interval_requested_ms": 1.0,
+        "post_warm_idle_sample_sec": 0.25,
+        "warmup_rollbacks_per_instance": 1,
+        "min_measured_wall_sec_per_instance": 0.75,
+        "statement_timeout_sec": 180,
+        "fetch_batch_rows": 4096,
+        "requested_instances": [
+          1,
+          2,
+          3
+        ],
+        "status": "MEASURED",
+        "trials": [
+          {
+            "instance": 1,
+            "endpoint": "127.0.0.1:53308/hybench",
+            "server_version": "8.4.8",
+            "connection_id": 64,
+            "cpu_task_start_ticks": 2621706380,
+            "rss_process_start_ticks": 2621584104,
+            "cpu_source": "schedstat",
+            "rollback_executions": 50,
+            "statement_rows": [
+              256,
+              256
+            ],
+            "statement_rows_consistent": true,
+            "wall_ns": 758917441,
+            "cpu_ns": 483614856,
+            "rss_anon_sample_count": 628,
+            "rss_anon_sum_kib": 1834958224,
+            "rss_anon_peak_kib": 2921908,
+            "idle_rss_anon_sample_count": 207,
+            "idle_rss_anon_sum_kib": 604834956,
+            "sampling_interval_median_ms": 1.21409,
+            "sampling_interval_max_ms": 1.323963,
+            "raw_samples_sha256": "a70852c9f4cdcb4cb3e5df0c5f73fae502260545acf011d07d39588f04598dd4"
+          },
+          {
+            "instance": 2,
+            "endpoint": "127.0.0.1:53309/hybench",
+            "server_version": "8.4.8",
+            "connection_id": 58,
+            "cpu_task_start_ticks": 2622041241,
+            "rss_process_start_ticks": 2621585079,
+            "cpu_source": "schedstat",
+            "rollback_executions": 48,
+            "statement_rows": [
+              256,
+              256
+            ],
+            "statement_rows_consistent": true,
+            "wall_ns": 761955433,
+            "cpu_ns": 499872410,
+            "rss_anon_sample_count": 629,
+            "rss_anon_sum_kib": 1839321800,
+            "rss_anon_peak_kib": 2924200,
+            "idle_rss_anon_sample_count": 208,
+            "idle_rss_anon_sum_kib": 608233600,
+            "sampling_interval_median_ms": 1.214922,
+            "sampling_interval_max_ms": 1.37625,
+            "raw_samples_sha256": "413795be557bdf1df0513c2014d8bddcdb1b6a5430072be2dddf8e9c1e063b0d"
+          },
+          {
+            "instance": 3,
+            "endpoint": "127.0.0.1:53310/hybench",
+            "server_version": "8.4.8",
+            "connection_id": 58,
+            "cpu_task_start_ticks": 2622046226,
+            "rss_process_start_ticks": 2621586052,
+            "cpu_source": "schedstat",
+            "rollback_executions": 39,
+            "statement_rows": [
+              256,
+              256
+            ],
+            "statement_rows_consistent": true,
+            "wall_ns": 763624571,
+            "cpu_ns": 429346647,
+            "rss_anon_sample_count": 546,
+            "rss_anon_sum_kib": 1588172040,
+            "rss_anon_peak_kib": 2908740,
+            "idle_rss_anon_sample_count": 203,
+            "idle_rss_anon_sum_kib": 590474220,
+            "sampling_interval_median_ms": 1.4145085,
+            "sampling_interval_max_ms": 1.524918,
+            "raw_samples_sha256": "6d77c384750b4ba2ee0a7d87bc7535b7628bd1df8604b753769ad5b319610cc8"
+          }
+        ],
+        "executed_sql_sha256": "c95006671b0e77069625b7640634023eabd4a4ca0793046a5e34cbc8166c23cd",
+        "rollback_executions": 137,
+        "cpu_time_total_ns": 1412833913,
+        "transaction_wall_total_ns": 2284497445,
+        "cpu_time_mean_ms": 10.312656299270072,
+        "transaction_wall_mean_sec": 0.01667516383211679,
+        "cpu_utilization_percent_one_core": 61.84440766577438,
+        "rss_anon_sample_count": 1803,
+        "rss_anon_sum_kib": 5262452064,
+        "rss_anon_mean_mib": 2850.312448003328,
+        "rss_anon_peak_mib": 2855.6640625,
+        "post_warm_idle_rss_anon_mean_mib": 2850.312448003328,
+        "rss_anon_mean_minus_idle_mib": 0.0,
+        "measured_at_utc": "2026-11-15T15:34:56.901075+00:00",
+        "replay_timing": {
+          "latency_mean_sec_excluding_rollback": 0.013018802686131386,
+          "read_time_ratio": 0.5274669173280943,
+          "read_time_total_ns": 904917589,
+          "write_time_total_ns": 810673587,
+          "definition": "same executions as resource samples; read ratio based on full-fetch statement wall time"
+        }
+      }
+    },
+    "refresh_metadata": {},
+    "semantic_evaluation": {},
+    "business_closure": {},
+    "repair_metadata": {},
+    "execution_evidence": {
+      "status": "SUCCESS",
+      "latency_sec": 0.0027046030008932576,
+      "statement_execution_sum_sec": 0.001724570003716508,
+      "statement_latencies_sec": [
+        0.0009872420014289673,
+        0.0007373280022875406
+      ],
+      "statement_kinds": [
+        "SELECT",
+        "UPDATE"
+      ],
+      "statement_actual_rows": [
+        256,
+        256
+      ],
+      "statement_returned_rows": [
+        256,
+        0
+      ],
+      "statement_write_input_rows": [
+        null,
+        256
+      ],
+      "statement_work_metrics": [
+        {
+          "actual_rows_total": 0,
+          "shared_blocks_total": 0,
+          "temp_blocks_total": 0,
+          "work_index": 1.0
+        },
+        {
+          "actual_rows_total": 0,
+          "shared_blocks_total": 0,
+          "temp_blocks_total": 0,
+          "work_index": 1.0
+        }
+      ],
+      "read_execution_sec": 0.0009872420014289673,
+      "write_execution_sec": 0.0007373280022875406,
+      "actual_read_time_ratio": 0.5724569018952126,
+      "work_metrics": {
+        "actual_rows_total": 512,
+        "work_index": 512.0,
+        "shared_blocks_total": 0,
+        "temp_blocks_total": 0,
+        "block_counters_available": false
+      },
+      "plans": [
+        {
+          "Plan": {
+            "Node Type": "mysql:query_block",
+            "Total Cost": 141.16,
+            "Plans": [
+              {
+                "Node Type": "mysql:nested_loop",
+                "Plans": [
+                  {
+                    "Node Type": "mysql:range",
+                    "Relation Name": "s",
+                    "Index Name": "PRIMARY",
+                    "Filter": "((`hybench`.`s`.`accountid` between 1 and 256) and (`hybench`.`s`.`userid` is not null))",
+                    "Plan Rows": 256,
+                    "Total Cost": 51.56
+                  }
+                ]
+              },
+              {
+                "Node Type": "mysql:nested_loop",
+                "Plans": [
+                  {
+                    "Node Type": "mysql:eq_ref",
+                    "Relation Name": "c",
+                    "Index Name": "PRIMARY",
+                    "Plan Rows": 256,
+                    "Total Cost": 89.6
+                  }
+                ]
+              }
+            ]
+          },
+          "backend": "mysql",
+          "raw_plan": {
+            "query_block": {
+              "select_id": 1,
+              "cost_info": {
+                "query_cost": "141.16"
+              },
+              "nested_loop": [
+                {
+                  "table": {
+                    "table_name": "s",
+                    "access_type": "range",
+                    "possible_keys": [
+                      "PRIMARY",
+                      "idx_sa_1"
+                    ],
+                    "key": "PRIMARY",
+                    "used_key_parts": [
+                      "accountid"
+                    ],
+                    "key_length": "4",
+                    "rows_examined_per_scan": 256,
+                    "rows_produced_per_join": 256,
+                    "filtered": "100.00",
+                    "cost_info": {
+                      "read_cost": "25.96",
+                      "eval_cost": "25.60",
+                      "prefix_cost": "51.56",
+                      "data_read_per_join": "10K"
+                    },
+                    "used_columns": [
+                      "accountid",
+                      "userid",
+                      "isblocked"
+                    ],
+                    "attached_condition": "((`hybench`.`s`.`accountid` between 1 and 256) and (`hybench`.`s`.`userid` is not null))"
+                  }
+                },
+                {
+                  "table": {
+                    "table_name": "c",
+                    "access_type": "eq_ref",
+                    "possible_keys": [
+                      "PRIMARY"
+                    ],
+                    "key": "PRIMARY",
+                    "used_key_parts": [
+                      "custid"
+                    ],
+                    "key_length": "4",
+                    "ref": [
+                      "hybench.s.userid"
+                    ],
+                    "rows_examined_per_scan": 1,
+                    "rows_produced_per_join": 256,
+                    "filtered": "100.00",
+                    "cost_info": {
+                      "read_cost": "64.00",
+                      "eval_cost": "25.60",
+                      "prefix_cost": "141.16",
+                      "data_read_per_join": "74K"
+                    },
+                    "used_columns": [
+                      "custid",
+                      "isblocked"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "Plan": {
+            "Node Type": "mysql:query_block",
+            "Total Cost": 141.16,
+            "Plans": [
+              {
+                "Node Type": "mysql:nested_loop",
+                "Plans": [
+                  {
+                    "Node Type": "mysql:range",
+                    "Relation Name": "s",
+                    "Index Name": "PRIMARY",
+                    "Filter": "((`hybench`.`s`.`accountid` between 1 and 256) and (`hybench`.`s`.`userid` is not null))",
+                    "Plan Rows": 256,
+                    "Total Cost": 51.56
+                  }
+                ]
+              },
+              {
+                "Node Type": "mysql:nested_loop",
+                "Plans": [
+                  {
+                    "Node Type": "mysql:eq_ref",
+                    "Relation Name": "c",
+                    "Index Name": "PRIMARY",
+                    "Plan Rows": 256,
+                    "Total Cost": 89.6
+                  }
+                ]
+              },
+              {
+                "Node Type": "mysql:update_value_subqueries",
+                "Plans": [
+                  {
+                    "Node Type": "mysql:query_block",
+                    "Total Cost": 0.35,
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:eq_ref",
+                        "Relation Name": "c",
+                        "Index Name": "PRIMARY",
+                        "Plan Rows": 1,
+                        "Total Cost": 0.35
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "backend": "mysql",
+          "raw_plan": {
+            "query_block": {
+              "select_id": 1,
+              "cost_info": {
+                "query_cost": "141.16"
+              },
+              "nested_loop": [
+                {
+                  "table": {
+                    "update": true,
+                    "table_name": "s",
+                    "access_type": "range",
+                    "possible_keys": [
+                      "PRIMARY",
+                      "idx_sa_1"
+                    ],
+                    "key": "PRIMARY",
+                    "used_key_parts": [
+                      "accountid"
+                    ],
+                    "key_length": "4",
+                    "rows_examined_per_scan": 256,
+                    "rows_produced_per_join": 256,
+                    "filtered": "100.00",
+                    "cost_info": {
+                      "read_cost": "25.96",
+                      "eval_cost": "25.60",
+                      "prefix_cost": "51.56",
+                      "data_read_per_join": "10K"
+                    },
+                    "used_columns": [
+                      "accountid",
+                      "userid",
+                      "balance",
+                      "isblocked",
+                      "timestamp",
+                      "fresh_ts"
+                    ],
+                    "attached_condition": "((`hybench`.`s`.`accountid` between 1 and 256) and (`hybench`.`s`.`userid` is not null))"
+                  }
+                },
+                {
+                  "table": {
+                    "table_name": "c",
+                    "access_type": "eq_ref",
+                    "possible_keys": [
+                      "PRIMARY"
+                    ],
+                    "key": "PRIMARY",
+                    "used_key_parts": [
+                      "custid"
+                    ],
+                    "key_length": "4",
+                    "ref": [
+                      "hybench.s.userid"
+                    ],
+                    "rows_examined_per_scan": 1,
+                    "rows_produced_per_join": 256,
+                    "filtered": "100.00",
+                    "using_index": true,
+                    "cost_info": {
+                      "read_cost": "64.00",
+                      "eval_cost": "25.60",
+                      "prefix_cost": "141.16",
+                      "data_read_per_join": "74K"
+                    },
+                    "used_columns": [
+                      "custid"
+                    ]
+                  }
+                }
+              ],
+              "update_value_subqueries": [
+                {
+                  "dependent": true,
+                  "cacheable": false,
+                  "query_block": {
+                    "select_id": 2,
+                    "cost_info": {
+                      "query_cost": "0.35"
+                    },
+                    "table": {
+                      "table_name": "c",
+                      "access_type": "eq_ref",
+                      "possible_keys": [
+                        "PRIMARY"
+                      ],
+                      "key": "PRIMARY",
+                      "used_key_parts": [
+                        "custid"
+                      ],
+                      "key_length": "4",
+                      "ref": [
+                        "hybench.s.userid"
+                      ],
+                      "rows_examined_per_scan": 1,
+                      "rows_produced_per_join": 1,
+                      "filtered": "100.00",
+                      "cost_info": {
+                        "read_cost": "0.25",
+                        "eval_cost": "0.10",
+                        "prefix_cost": "0.35",
+                        "data_read_per_join": "296"
+                      },
+                      "used_columns": [
+                        "custid",
+                        "isblocked"
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "rollback": true,
+      "latency_definition": "client wall-clock from BEGIN through final statement; rollback excluded",
+      "read_write_time_definition": "sum of client execution+full-fetch time for SELECT / total SELECT+UPDATE time; both engines use the same protocol",
+      "audit": {
+        "statement_counts": {
+          "SELECT": 1,
+          "UPDATE": 1
+        },
+        "tables": [
+          "customer",
+          "savingaccount"
+        ],
+        "columns": [
+          "customer.custid",
+          "customer.isblocked",
+          "savingaccount.accountid",
+          "savingaccount.isblocked",
+          "savingaccount.userid"
+        ],
+        "read_columns": [
+          "customer.custid",
+          "customer.isblocked",
+          "savingaccount.accountid",
+          "savingaccount.isblocked",
+          "savingaccount.userid"
+        ],
+        "write_columns": [
+          "savingaccount.isblocked"
+        ],
+        "column_count": 5
+      },
+      "backend": "mysql",
+      "measurement_protocol": "client_wall",
+      "executed_sql": [
+        "SELECT s.accountid, s.userid, s.isblocked, c.isblocked FROM hybench.savingaccount AS s JOIN hybench.customer AS c ON c.custid = s.userid WHERE s.accountid BETWEEN 1 AND 256",
+        "UPDATE hybench.savingaccount AS s SET isblocked = (SELECT c.isblocked FROM hybench.customer AS c WHERE c.custid = s.userid) WHERE s.accountid BETWEEN 1 AND 256 AND EXISTS(SELECT 1 FROM hybench.customer AS c WHERE c.custid = s.userid)"
+      ],
+      "select_fetch_protocol": "streaming full result in batches of 4096; PostgreSQL cursor_tuple_fraction=1.0",
+      "row_evidence_definition": "SELECT returned rows; UPDATE matched rows; no committed writes",
+      "plans_are": "non-executing EXPLAIN collected before timing with matching session settings",
+      "requested_repetitions": 3,
+      "effective_repetitions": 3,
+      "warmup_repetitions": 1,
+      "warmup_latencies_sec": [
+        0.00456061899967608
+      ],
+      "median_latency_sec": 0.0027046030008932576,
+      "median_read_time_ratio": 0.5724569018952126,
+      "measurement_aggregation": "observed sample nearest median latency; paired read/write evidence",
+      "latency_relative_spread": 0.18061320016507362,
+      "repetitions": 3,
+      "successful_repetitions": 3,
+      "validation_complete": true,
+      "budget_limited": false,
+      "latency_samples_sec": [
+        0.002867203002097085,
+        0.0027046030008932576,
+        0.0023787159989296924
+      ],
+      "read_execution_samples_sec": [
+        0.0010315430008631665,
+        0.0009872420014289673,
+        0.0010400909995951224
+      ],
+      "write_execution_samples_sec": [
+        0.0007726249968982302,
+        0.0007373280022875406,
+        0.0007002950005698949
+      ],
+      "read_time_ratio_samples": [
+        0.5717555139782439,
+        0.5724569018952126,
+        0.5976208723217175
+      ],
+      "median_work_metrics": {
+        "actual_rows_total": 512.0,
+        "shared_blocks_total": 0.0,
+        "temp_blocks_total": 0.0,
+        "work_index": 512.0
+      },
+      "measurement_samples": [
+        {
+          "status": "SUCCESS",
+          "latency_sec": 0.002867203002097085,
+          "statement_execution_sum_sec": 0.0018041679977613967,
+          "statement_latencies_sec": [
+            0.0010315430008631665,
+            0.0007726249968982302
+          ],
+          "statement_kinds": [
+            "SELECT",
+            "UPDATE"
+          ],
+          "statement_actual_rows": [
+            256,
+            256
+          ],
+          "statement_returned_rows": [
+            256,
+            0
+          ],
+          "statement_write_input_rows": [
+            null,
+            256
+          ],
+          "statement_work_metrics": [
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            },
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            }
+          ],
+          "read_execution_sec": 0.0010315430008631665,
+          "write_execution_sec": 0.0007726249968982302,
+          "actual_read_time_ratio": 0.5717555139782439,
+          "work_metrics": {
+            "actual_rows_total": 512,
+            "work_index": 512.0,
+            "shared_blocks_total": 0,
+            "temp_blocks_total": 0,
+            "block_counters_available": false
+          },
+          "plans": [
+            {
+              "Plan": {
+                "Node Type": "mysql:query_block",
+                "Total Cost": 141.16,
+                "Plans": [
+                  {
+                    "Node Type": "mysql:nested_loop",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:range",
+                        "Relation Name": "s",
+                        "Index Name": "PRIMARY",
+                        "Filter": "((`hybench`.`s`.`accountid` between 1 and 256) and (`hybench`.`s`.`userid` is not null))",
+                        "Plan Rows": 256,
+                        "Total Cost": 51.56
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "mysql:nested_loop",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:eq_ref",
+                        "Relation Name": "c",
+                        "Index Name": "PRIMARY",
+                        "Plan Rows": 256,
+                        "Total Cost": 89.6
+                      }
+                    ]
+                  }
+                ]
+              },
+              "backend": "mysql",
+              "raw_plan": {
+                "query_block": {
+                  "select_id": 1,
+                  "cost_info": {
+                    "query_cost": "141.16"
+                  },
+                  "nested_loop": [
+                    {
+                      "table": {
+                        "table_name": "s",
+                        "access_type": "range",
+                        "possible_keys": [
+                          "PRIMARY",
+                          "idx_sa_1"
+                        ],
+                        "key": "PRIMARY",
+                        "used_key_parts": [
+                          "accountid"
+                        ],
+                        "key_length": "4",
+                        "rows_examined_per_scan": 256,
+                        "rows_produced_per_join": 256,
+                        "filtered": "100.00",
+                        "cost_info": {
+                          "read_cost": "25.96",
+                          "eval_cost": "25.60",
+                          "prefix_cost": "51.56",
+                          "data_read_per_join": "10K"
+                        },
+                        "used_columns": [
+                          "accountid",
+                          "userid",
+                          "isblocked"
+                        ],
+                        "attached_condition": "((`hybench`.`s`.`accountid` between 1 and 256) and (`hybench`.`s`.`userid` is not null))"
+                      }
+                    },
+                    {
+                      "table": {
+                        "table_name": "c",
+                        "access_type": "eq_ref",
+                        "possible_keys": [
+                          "PRIMARY"
+                        ],
+                        "key": "PRIMARY",
+                        "used_key_parts": [
+                          "custid"
+                        ],
+                        "key_length": "4",
+                        "ref": [
+                          "hybench.s.userid"
+                        ],
+                        "rows_examined_per_scan": 1,
+                        "rows_produced_per_join": 256,
+                        "filtered": "100.00",
+                        "cost_info": {
+                          "read_cost": "64.00",
+                          "eval_cost": "25.60",
+                          "prefix_cost": "141.16",
+                          "data_read_per_join": "74K"
+                        },
+                        "used_columns": [
+                          "custid",
+                          "isblocked"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "Plan": {
+                "Node Type": "mysql:query_block",
+                "Total Cost": 141.16,
+                "Plans": [
+                  {
+                    "Node Type": "mysql:nested_loop",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:range",
+                        "Relation Name": "s",
+                        "Index Name": "PRIMARY",
+                        "Filter": "((`hybench`.`s`.`accountid` between 1 and 256) and (`hybench`.`s`.`userid` is not null))",
+                        "Plan Rows": 256,
+                        "Total Cost": 51.56
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "mysql:nested_loop",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:eq_ref",
+                        "Relation Name": "c",
+                        "Index Name": "PRIMARY",
+                        "Plan Rows": 256,
+                        "Total Cost": 89.6
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "mysql:update_value_subqueries",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:query_block",
+                        "Total Cost": 0.35,
+                        "Plans": [
+                          {
+                            "Node Type": "mysql:eq_ref",
+                            "Relation Name": "c",
+                            "Index Name": "PRIMARY",
+                            "Plan Rows": 1,
+                            "Total Cost": 0.35
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "backend": "mysql",
+              "raw_plan": {
+                "query_block": {
+                  "select_id": 1,
+                  "cost_info": {
+                    "query_cost": "141.16"
+                  },
+                  "nested_loop": [
+                    {
+                      "table": {
+                        "update": true,
+                        "table_name": "s",
+                        "access_type": "range",
+                        "possible_keys": [
+                          "PRIMARY",
+                          "idx_sa_1"
+                        ],
+                        "key": "PRIMARY",
+                        "used_key_parts": [
+                          "accountid"
+                        ],
+                        "key_length": "4",
+                        "rows_examined_per_scan": 256,
+                        "rows_produced_per_join": 256,
+                        "filtered": "100.00",
+                        "cost_info": {
+                          "read_cost": "25.96",
+                          "eval_cost": "25.60",
+                          "prefix_cost": "51.56",
+                          "data_read_per_join": "10K"
+                        },
+                        "used_columns": [
+                          "accountid",
+                          "userid",
+                          "balance",
+                          "isblocked",
+                          "timestamp",
+                          "fresh_ts"
+                        ],
+                        "attached_condition": "((`hybench`.`s`.`accountid` between 1 and 256) and (`hybench`.`s`.`userid` is not null))"
+                      }
+                    },
+                    {
+                      "table": {
+                        "table_name": "c",
+                        "access_type": "eq_ref",
+                        "possible_keys": [
+                          "PRIMARY"
+                        ],
+                        "key": "PRIMARY",
+                        "used_key_parts": [
+                          "custid"
+                        ],
+                        "key_length": "4",
+                        "ref": [
+                          "hybench.s.userid"
+                        ],
+                        "rows_examined_per_scan": 1,
+                        "rows_produced_per_join": 256,
+                        "filtered": "100.00",
+                        "using_index": true,
+                        "cost_info": {
+                          "read_cost": "64.00",
+                          "eval_cost": "25.60",
+                          "prefix_cost": "141.16",
+                          "data_read_per_join": "74K"
+                        },
+                        "used_columns": [
+                          "custid"
+                        ]
+                      }
+                    }
+                  ],
+                  "update_value_subqueries": [
+                    {
+                      "dependent": true,
+                      "cacheable": false,
+                      "query_block": {
+                        "select_id": 2,
+                        "cost_info": {
+                          "query_cost": "0.35"
+                        },
+                        "table": {
+                          "table_name": "c",
+                          "access_type": "eq_ref",
+                          "possible_keys": [
+                            "PRIMARY"
+                          ],
+                          "key": "PRIMARY",
+                          "used_key_parts": [
+                            "custid"
+                          ],
+                          "key_length": "4",
+                          "ref": [
+                            "hybench.s.userid"
+                          ],
+                          "rows_examined_per_scan": 1,
+                          "rows_produced_per_join": 1,
+                          "filtered": "100.00",
+                          "cost_info": {
+                            "read_cost": "0.25",
+                            "eval_cost": "0.10",
+                            "prefix_cost": "0.35",
+                            "data_read_per_join": "296"
+                          },
+                          "used_columns": [
+                            "custid",
+                            "isblocked"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "rollback": true,
+          "latency_definition": "client wall-clock from BEGIN through final statement; rollback excluded",
+          "read_write_time_definition": "sum of client execution+full-fetch time for SELECT / total SELECT+UPDATE time; both engines use the same protocol",
+          "audit": {
+            "statement_counts": {
+              "SELECT": 1,
+              "UPDATE": 1
+            },
+            "tables": [
+              "customer",
+              "savingaccount"
+            ],
+            "columns": [
+              "customer.custid",
+              "customer.isblocked",
+              "savingaccount.accountid",
+              "savingaccount.isblocked",
+              "savingaccount.userid"
+            ],
+            "read_columns": [
+              "customer.custid",
+              "customer.isblocked",
+              "savingaccount.accountid",
+              "savingaccount.isblocked",
+              "savingaccount.userid"
+            ],
+            "write_columns": [
+              "savingaccount.isblocked"
+            ],
+            "column_count": 5
+          },
+          "backend": "mysql",
+          "measurement_protocol": "client_wall",
+          "executed_sql": [
+            "SELECT s.accountid, s.userid, s.isblocked, c.isblocked FROM hybench.savingaccount AS s JOIN hybench.customer AS c ON c.custid = s.userid WHERE s.accountid BETWEEN 1 AND 256",
+            "UPDATE hybench.savingaccount AS s SET isblocked = (SELECT c.isblocked FROM hybench.customer AS c WHERE c.custid = s.userid) WHERE s.accountid BETWEEN 1 AND 256 AND EXISTS(SELECT 1 FROM hybench.customer AS c WHERE c.custid = s.userid)"
+          ],
+          "select_fetch_protocol": "streaming full result in batches of 4096; PostgreSQL cursor_tuple_fraction=1.0",
+          "row_evidence_definition": "SELECT returned rows; UPDATE matched rows; no committed writes",
+          "plans_are": "non-executing EXPLAIN collected before timing with matching session settings"
+        },
+        {
+          "status": "SUCCESS",
+          "latency_sec": 0.0027046030008932576,
+          "statement_execution_sum_sec": 0.001724570003716508,
+          "statement_latencies_sec": [
+            0.0009872420014289673,
+            0.0007373280022875406
+          ],
+          "statement_kinds": [
+            "SELECT",
+            "UPDATE"
+          ],
+          "statement_actual_rows": [
+            256,
+            256
+          ],
+          "statement_returned_rows": [
+            256,
+            0
+          ],
+          "statement_write_input_rows": [
+            null,
+            256
+          ],
+          "statement_work_metrics": [
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            },
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            }
+          ],
+          "read_execution_sec": 0.0009872420014289673,
+          "write_execution_sec": 0.0007373280022875406,
+          "actual_read_time_ratio": 0.5724569018952126,
+          "work_metrics": {
+            "actual_rows_total": 512,
+            "work_index": 512.0,
+            "shared_blocks_total": 0,
+            "temp_blocks_total": 0,
+            "block_counters_available": false
+          },
+          "plans": [
+            {
+              "Plan": {
+                "Node Type": "mysql:query_block",
+                "Total Cost": 141.16,
+                "Plans": [
+                  {
+                    "Node Type": "mysql:nested_loop",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:range",
+                        "Relation Name": "s",
+                        "Index Name": "PRIMARY",
+                        "Filter": "((`hybench`.`s`.`accountid` between 1 and 256) and (`hybench`.`s`.`userid` is not null))",
+                        "Plan Rows": 256,
+                        "Total Cost": 51.56
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "mysql:nested_loop",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:eq_ref",
+                        "Relation Name": "c",
+                        "Index Name": "PRIMARY",
+                        "Plan Rows": 256,
+                        "Total Cost": 89.6
+                      }
+                    ]
+                  }
+                ]
+              },
+              "backend": "mysql",
+              "raw_plan": {
+                "query_block": {
+                  "select_id": 1,
+                  "cost_info": {
+                    "query_cost": "141.16"
+                  },
+                  "nested_loop": [
+                    {
+                      "table": {
+                        "table_name": "s",
+                        "access_type": "range",
+                        "possible_keys": [
+                          "PRIMARY",
+                          "idx_sa_1"
+                        ],
+                        "key": "PRIMARY",
+                        "used_key_parts": [
+                          "accountid"
+                        ],
+                        "key_length": "4",
+                        "rows_examined_per_scan": 256,
+                        "rows_produced_per_join": 256,
+                        "filtered": "100.00",
+                        "cost_info": {
+                          "read_cost": "25.96",
+                          "eval_cost": "25.60",
+                          "prefix_cost": "51.56",
+                          "data_read_per_join": "10K"
+                        },
+                        "used_columns": [
+                          "accountid",
+                          "userid",
+                          "isblocked"
+                        ],
+                        "attached_condition": "((`hybench`.`s`.`accountid` between 1 and 256) and (`hybench`.`s`.`userid` is not null))"
+                      }
+                    },
+                    {
+                      "table": {
+                        "table_name": "c",
+                        "access_type": "eq_ref",
+                        "possible_keys": [
+                          "PRIMARY"
+                        ],
+                        "key": "PRIMARY",
+                        "used_key_parts": [
+                          "custid"
+                        ],
+                        "key_length": "4",
+                        "ref": [
+                          "hybench.s.userid"
+                        ],
+                        "rows_examined_per_scan": 1,
+                        "rows_produced_per_join": 256,
+                        "filtered": "100.00",
+                        "cost_info": {
+                          "read_cost": "64.00",
+                          "eval_cost": "25.60",
+                          "prefix_cost": "141.16",
+                          "data_read_per_join": "74K"
+                        },
+                        "used_columns": [
+                          "custid",
+                          "isblocked"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "Plan": {
+                "Node Type": "mysql:query_block",
+                "Total Cost": 141.16,
+                "Plans": [
+                  {
+                    "Node Type": "mysql:nested_loop",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:range",
+                        "Relation Name": "s",
+                        "Index Name": "PRIMARY",
+                        "Filter": "((`hybench`.`s`.`accountid` between 1 and 256) and (`hybench`.`s`.`userid` is not null))",
+                        "Plan Rows": 256,
+                        "Total Cost": 51.56
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "mysql:nested_loop",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:eq_ref",
+                        "Relation Name": "c",
+                        "Index Name": "PRIMARY",
+                        "Plan Rows": 256,
+                        "Total Cost": 89.6
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "mysql:update_value_subqueries",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:query_block",
+                        "Total Cost": 0.35,
+                        "Plans": [
+                          {
+                            "Node Type": "mysql:eq_ref",
+                            "Relation Name": "c",
+                            "Index Name": "PRIMARY",
+                            "Plan Rows": 1,
+                            "Total Cost": 0.35
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "backend": "mysql",
+              "raw_plan": {
+                "query_block": {
+                  "select_id": 1,
+                  "cost_info": {
+                    "query_cost": "141.16"
+                  },
+                  "nested_loop": [
+                    {
+                      "table": {
+                        "update": true,
+                        "table_name": "s",
+                        "access_type": "range",
+                        "possible_keys": [
+                          "PRIMARY",
+                          "idx_sa_1"
+                        ],
+                        "key": "PRIMARY",
+                        "used_key_parts": [
+                          "accountid"
+                        ],
+                        "key_length": "4",
+                        "rows_examined_per_scan": 256,
+                        "rows_produced_per_join": 256,
+                        "filtered": "100.00",
+                        "cost_info": {
+                          "read_cost": "25.96",
+                          "eval_cost": "25.60",
+                          "prefix_cost": "51.56",
+                          "data_read_per_join": "10K"
+                        },
+                        "used_columns": [
+                          "accountid",
+                          "userid",
+                          "balance",
+                          "isblocked",
+                          "timestamp",
+                          "fresh_ts"
+                        ],
+                        "attached_condition": "((`hybench`.`s`.`accountid` between 1 and 256) and (`hybench`.`s`.`userid` is not null))"
+                      }
+                    },
+                    {
+                      "table": {
+                        "table_name": "c",
+                        "access_type": "eq_ref",
+                        "possible_keys": [
+                          "PRIMARY"
+                        ],
+                        "key": "PRIMARY",
+                        "used_key_parts": [
+                          "custid"
+                        ],
+                        "key_length": "4",
+                        "ref": [
+                          "hybench.s.userid"
+                        ],
+                        "rows_examined_per_scan": 1,
+                        "rows_produced_per_join": 256,
+                        "filtered": "100.00",
+                        "using_index": true,
+                        "cost_info": {
+                          "read_cost": "64.00",
+                          "eval_cost": "25.60",
+                          "prefix_cost": "141.16",
+                          "data_read_per_join": "74K"
+                        },
+                        "used_columns": [
+                          "custid"
+                        ]
+                      }
+                    }
+                  ],
+                  "update_value_subqueries": [
+                    {
+                      "dependent": true,
+                      "cacheable": false,
+                      "query_block": {
+                        "select_id": 2,
+                        "cost_info": {
+                          "query_cost": "0.35"
+                        },
+                        "table": {
+                          "table_name": "c",
+                          "access_type": "eq_ref",
+                          "possible_keys": [
+                            "PRIMARY"
+                          ],
+                          "key": "PRIMARY",
+                          "used_key_parts": [
+                            "custid"
+                          ],
+                          "key_length": "4",
+                          "ref": [
+                            "hybench.s.userid"
+                          ],
+                          "rows_examined_per_scan": 1,
+                          "rows_produced_per_join": 1,
+                          "filtered": "100.00",
+                          "cost_info": {
+                            "read_cost": "0.25",
+                            "eval_cost": "0.10",
+                            "prefix_cost": "0.35",
+                            "data_read_per_join": "296"
+                          },
+                          "used_columns": [
+                            "custid",
+                            "isblocked"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "rollback": true,
+          "latency_definition": "client wall-clock from BEGIN through final statement; rollback excluded",
+          "read_write_time_definition": "sum of client execution+full-fetch time for SELECT / total SELECT+UPDATE time; both engines use the same protocol",
+          "audit": {
+            "statement_counts": {
+              "SELECT": 1,
+              "UPDATE": 1
+            },
+            "tables": [
+              "customer",
+              "savingaccount"
+            ],
+            "columns": [
+              "customer.custid",
+              "customer.isblocked",
+              "savingaccount.accountid",
+              "savingaccount.isblocked",
+              "savingaccount.userid"
+            ],
+            "read_columns": [
+              "customer.custid",
+              "customer.isblocked",
+              "savingaccount.accountid",
+              "savingaccount.isblocked",
+              "savingaccount.userid"
+            ],
+            "write_columns": [
+              "savingaccount.isblocked"
+            ],
+            "column_count": 5
+          },
+          "backend": "mysql",
+          "measurement_protocol": "client_wall",
+          "executed_sql": [
+            "SELECT s.accountid, s.userid, s.isblocked, c.isblocked FROM hybench.savingaccount AS s JOIN hybench.customer AS c ON c.custid = s.userid WHERE s.accountid BETWEEN 1 AND 256",
+            "UPDATE hybench.savingaccount AS s SET isblocked = (SELECT c.isblocked FROM hybench.customer AS c WHERE c.custid = s.userid) WHERE s.accountid BETWEEN 1 AND 256 AND EXISTS(SELECT 1 FROM hybench.customer AS c WHERE c.custid = s.userid)"
+          ],
+          "select_fetch_protocol": "streaming full result in batches of 4096; PostgreSQL cursor_tuple_fraction=1.0",
+          "row_evidence_definition": "SELECT returned rows; UPDATE matched rows; no committed writes",
+          "plans_are": "non-executing EXPLAIN collected before timing with matching session settings"
+        },
+        {
+          "status": "SUCCESS",
+          "latency_sec": 0.0023787159989296924,
+          "statement_execution_sum_sec": 0.0017403860001650173,
+          "statement_latencies_sec": [
+            0.0010400909995951224,
+            0.0007002950005698949
+          ],
+          "statement_kinds": [
+            "SELECT",
+            "UPDATE"
+          ],
+          "statement_actual_rows": [
+            256,
+            256
+          ],
+          "statement_returned_rows": [
+            256,
+            0
+          ],
+          "statement_write_input_rows": [
+            null,
+            256
+          ],
+          "statement_work_metrics": [
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            },
+            {
+              "actual_rows_total": 0,
+              "shared_blocks_total": 0,
+              "temp_blocks_total": 0,
+              "work_index": 1.0
+            }
+          ],
+          "read_execution_sec": 0.0010400909995951224,
+          "write_execution_sec": 0.0007002950005698949,
+          "actual_read_time_ratio": 0.5976208723217175,
+          "work_metrics": {
+            "actual_rows_total": 512,
+            "work_index": 512.0,
+            "shared_blocks_total": 0,
+            "temp_blocks_total": 0,
+            "block_counters_available": false
+          },
+          "plans": [
+            {
+              "Plan": {
+                "Node Type": "mysql:query_block",
+                "Total Cost": 141.16,
+                "Plans": [
+                  {
+                    "Node Type": "mysql:nested_loop",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:range",
+                        "Relation Name": "s",
+                        "Index Name": "PRIMARY",
+                        "Filter": "((`hybench`.`s`.`accountid` between 1 and 256) and (`hybench`.`s`.`userid` is not null))",
+                        "Plan Rows": 256,
+                        "Total Cost": 51.56
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "mysql:nested_loop",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:eq_ref",
+                        "Relation Name": "c",
+                        "Index Name": "PRIMARY",
+                        "Plan Rows": 256,
+                        "Total Cost": 89.6
+                      }
+                    ]
+                  }
+                ]
+              },
+              "backend": "mysql",
+              "raw_plan": {
+                "query_block": {
+                  "select_id": 1,
+                  "cost_info": {
+                    "query_cost": "141.16"
+                  },
+                  "nested_loop": [
+                    {
+                      "table": {
+                        "table_name": "s",
+                        "access_type": "range",
+                        "possible_keys": [
+                          "PRIMARY",
+                          "idx_sa_1"
+                        ],
+                        "key": "PRIMARY",
+                        "used_key_parts": [
+                          "accountid"
+                        ],
+                        "key_length": "4",
+                        "rows_examined_per_scan": 256,
+                        "rows_produced_per_join": 256,
+                        "filtered": "100.00",
+                        "cost_info": {
+                          "read_cost": "25.96",
+                          "eval_cost": "25.60",
+                          "prefix_cost": "51.56",
+                          "data_read_per_join": "10K"
+                        },
+                        "used_columns": [
+                          "accountid",
+                          "userid",
+                          "isblocked"
+                        ],
+                        "attached_condition": "((`hybench`.`s`.`accountid` between 1 and 256) and (`hybench`.`s`.`userid` is not null))"
+                      }
+                    },
+                    {
+                      "table": {
+                        "table_name": "c",
+                        "access_type": "eq_ref",
+                        "possible_keys": [
+                          "PRIMARY"
+                        ],
+                        "key": "PRIMARY",
+                        "used_key_parts": [
+                          "custid"
+                        ],
+                        "key_length": "4",
+                        "ref": [
+                          "hybench.s.userid"
+                        ],
+                        "rows_examined_per_scan": 1,
+                        "rows_produced_per_join": 256,
+                        "filtered": "100.00",
+                        "cost_info": {
+                          "read_cost": "64.00",
+                          "eval_cost": "25.60",
+                          "prefix_cost": "141.16",
+                          "data_read_per_join": "74K"
+                        },
+                        "used_columns": [
+                          "custid",
+                          "isblocked"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "Plan": {
+                "Node Type": "mysql:query_block",
+                "Total Cost": 141.16,
+                "Plans": [
+                  {
+                    "Node Type": "mysql:nested_loop",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:range",
+                        "Relation Name": "s",
+                        "Index Name": "PRIMARY",
+                        "Filter": "((`hybench`.`s`.`accountid` between 1 and 256) and (`hybench`.`s`.`userid` is not null))",
+                        "Plan Rows": 256,
+                        "Total Cost": 51.56
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "mysql:nested_loop",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:eq_ref",
+                        "Relation Name": "c",
+                        "Index Name": "PRIMARY",
+                        "Plan Rows": 256,
+                        "Total Cost": 89.6
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "mysql:update_value_subqueries",
+                    "Plans": [
+                      {
+                        "Node Type": "mysql:query_block",
+                        "Total Cost": 0.35,
+                        "Plans": [
+                          {
+                            "Node Type": "mysql:eq_ref",
+                            "Relation Name": "c",
+                            "Index Name": "PRIMARY",
+                            "Plan Rows": 1,
+                            "Total Cost": 0.35
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "backend": "mysql",
+              "raw_plan": {
+                "query_block": {
+                  "select_id": 1,
+                  "cost_info": {
+                    "query_cost": "141.16"
+                  },
+                  "nested_loop": [
+                    {
+                      "table": {
+                        "update": true,
+                        "table_name": "s",
+                        "access_type": "range",
+                        "possible_keys": [
+                          "PRIMARY",
+                          "idx_sa_1"
+                        ],
+                        "key": "PRIMARY",
+                        "used_key_parts": [
+                          "accountid"
+                        ],
+                        "key_length": "4",
+                        "rows_examined_per_scan": 256,
+                        "rows_produced_per_join": 256,
+                        "filtered": "100.00",
+                        "cost_info": {
+                          "read_cost": "25.96",
+                          "eval_cost": "25.60",
+                          "prefix_cost": "51.56",
+                          "data_read_per_join": "10K"
+                        },
+                        "used_columns": [
+                          "accountid",
+                          "userid",
+                          "balance",
+                          "isblocked",
+                          "timestamp",
+                          "fresh_ts"
+                        ],
+                        "attached_condition": "((`hybench`.`s`.`accountid` between 1 and 256) and (`hybench`.`s`.`userid` is not null))"
+                      }
+                    },
+                    {
+                      "table": {
+                        "table_name": "c",
+                        "access_type": "eq_ref",
+                        "possible_keys": [
+                          "PRIMARY"
+                        ],
+                        "key": "PRIMARY",
+                        "used_key_parts": [
+                          "custid"
+                        ],
+                        "key_length": "4",
+                        "ref": [
+                          "hybench.s.userid"
+                        ],
+                        "rows_examined_per_scan": 1,
+                        "rows_produced_per_join": 256,
+                        "filtered": "100.00",
+                        "using_index": true,
+                        "cost_info": {
+                          "read_cost": "64.00",
+                          "eval_cost": "25.60",
+                          "prefix_cost": "141.16",
+                          "data_read_per_join": "74K"
+                        },
+                        "used_columns": [
+                          "custid"
+                        ]
+                      }
+                    }
+                  ],
+                  "update_value_subqueries": [
+                    {
+                      "dependent": true,
+                      "cacheable": false,
+                      "query_block": {
+                        "select_id": 2,
+                        "cost_info": {
+                          "query_cost": "0.35"
+                        },
+                        "table": {
+                          "table_name": "c",
+                          "access_type": "eq_ref",
+                          "possible_keys": [
+                            "PRIMARY"
+                          ],
+                          "key": "PRIMARY",
+                          "used_key_parts": [
+                            "custid"
+                          ],
+                          "key_length": "4",
+                          "ref": [
+                            "hybench.s.userid"
+                          ],
+                          "rows_examined_per_scan": 1,
+                          "rows_produced_per_join": 1,
+                          "filtered": "100.00",
+                          "cost_info": {
+                            "read_cost": "0.25",
+                            "eval_cost": "0.10",
+                            "prefix_cost": "0.35",
+                            "data_read_per_join": "296"
+                          },
+                          "used_columns": [
+                            "custid",
+                            "isblocked"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "rollback": true,
+          "latency_definition": "client wall-clock from BEGIN through final statement; rollback excluded",
+          "read_write_time_definition": "sum of client execution+full-fetch time for SELECT / total SELECT+UPDATE time; both engines use the same protocol",
+          "audit": {
+            "statement_counts": {
+              "SELECT": 1,
+              "UPDATE": 1
+            },
+            "tables": [
+              "customer",
+              "savingaccount"
+            ],
+            "columns": [
+              "customer.custid",
+              "customer.isblocked",
+              "savingaccount.accountid",
+              "savingaccount.isblocked",
+              "savingaccount.userid"
+            ],
+            "read_columns": [
+              "customer.custid",
+              "customer.isblocked",
+              "savingaccount.accountid",
+              "savingaccount.isblocked",
+              "savingaccount.userid"
+            ],
+            "write_columns": [
+              "savingaccount.isblocked"
+            ],
+            "column_count": 5
+          },
+          "backend": "mysql",
+          "measurement_protocol": "client_wall",
+          "executed_sql": [
+            "SELECT s.accountid, s.userid, s.isblocked, c.isblocked FROM hybench.savingaccount AS s JOIN hybench.customer AS c ON c.custid = s.userid WHERE s.accountid BETWEEN 1 AND 256",
+            "UPDATE hybench.savingaccount AS s SET isblocked = (SELECT c.isblocked FROM hybench.customer AS c WHERE c.custid = s.userid) WHERE s.accountid BETWEEN 1 AND 256 AND EXISTS(SELECT 1 FROM hybench.customer AS c WHERE c.custid = s.userid)"
+          ],
+          "select_fetch_protocol": "streaming full result in batches of 4096; PostgreSQL cursor_tuple_fraction=1.0",
+          "row_evidence_definition": "SELECT returned rows; UPDATE matched rows; no committed writes",
+          "plans_are": "non-executing EXPLAIN collected before timing with matching session settings"
+        }
+      ],
+      "measurement_stability": {
+        "sample_count": 3,
+        "latency_relative_spread": 0.18061320016507362,
+        "read_ratio_spread": 0.025865358343473588,
+        "plan_shape_changed": false,
+        "plan_estimates_changed": false,
+        "calibration_reliable": false
+      },
+      "work_quality": {
+        "effective_work": true,
+        "reason": "measured row-producing work is present",
+        "read_actual_rows": 256.0,
+        "write_actual_rows": 256.0,
+        "nonzero_statement_count": 2,
+        "select_statement_count": 1,
+        "update_statement_count": 1,
+        "write_input_rows": 256,
+        "empty_write_input": false
+      }
+    },
+    "score": {},
+    "target_latency_sec": null,
+    "target_read_time_ratio": null
+  }
+]

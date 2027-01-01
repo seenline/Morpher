@@ -1,0 +1,52 @@
+cpu_low = """
+For this lower CPU target, begin by considering a genuinely useful small indexed report and guarded \
+maintenance cohort, potentially tens of key values rather than thousands. A large available key domain is \
+expansion headroom, not a requirement to start with a large batch. Fix leading composite-key prefixes when \
+appropriate to avoid accidental warehouse/district multiplication. Keep both independent axes and actual \
+changed writes. Ordinary protocol/result-transfer time is included in this CPU definition; never add waits or \
+dummy results. Small batches and detail transfer are hypotheses to measure, not guarantees."""
+
+cpu_high = """
+For this high CPU target, prefer substantive server-side aggregation and set-based maintenance with a \
+genuinely compact report. ONE JSON row containing thousands of per-entity objects is still a large payload: \
+transfer and client JSON decoding are in transaction wall time. Choose the business outcome to need a compact \
+summary, rather than freezing a mandatory huge detail array and later deleting required results. Both read \
+and write scopes need enough legitimate scaling capacity; a warehouse fixed to one may exhaust the write \
+population early. Choose a justified wider cohort or useful source-dependent maintenance when needed, with \
+complete keys, guards and independently adjustable ranges. The read-time interval also limits compensation \
+between sides: a CPU-busy SELECT cannot make the whole transaction nearly 100% CPU if a substantial UPDATE \
+phase mainly waits. Consider the useful computational work of BOTH roles. Source aggregation belongs in \
+maintenance only when it really derives the required new business value, never as padding. Do not add \
+artificial computation or redefine historical counters to reach CPU utilization."""
+
+memory_low = """
+For this small absolute memory target, first consider a simple single-entity streaming/indexed report and a \
+genuinely useful guarded maintenance operation on that entity. Keep independent fine-grained read/write \
+ranges and fixed leading composite-key columns. Avoid starting with several joined tables, grouped sources, \
+windows or nested reports: shrinking their row ranges may not release resident planner/executor allocations. \
+Business clarity matters, but extra tables or SQL complexity are not required for correctness or a clear \
+purpose. This is a design hypothesis to validate with the unchanged sampler, not a guaranteed memory value."""
+
+memory_high = """
+For this larger absolute backend-memory target, consider the actual configured work_mem and the necessary \
+business result shape. Increasing input rows to a spilling sort or many small streamed groups can mainly \
+increase execution time while resident memory stays nearly flat. Design a useful report with genuinely \
+required aggregation or structured detail whose group cardinality and result state can vary with the read \
+population; maintenance must also retain a real purpose and independent population. Do not add redundant \
+groups, duplicated payloads, unused joins or artificial intermediate state to consume memory. The target is \
+the mean across the whole transaction, including both read and write phases, not the SELECT peak. Use actual \
+measured response to decide between range changes and a different business design."""
+
+mysql_session_memory = """
+For a 1 MiB target consider modest genuine grouped or sorted working state; validated session allocations in \
+useful reports have often been near 1.1 MiB. For 3 or 5 MiB allow larger genuine business rollups or \
+source-dependent updates using materialized groups, meaningful ordered windows or wide grouped reports whose \
+state scales with the bounded eligible cohort. Some measured customer reports and maintenance sustained 4.2 \
+MiB; a different long report briefly reached 32 MiB while averaging only 1.3 MiB. Design both phases together \
+given the read-time interval. Record hypotheses only and let actual execution determine each candidate \
+response."""
+
+mysql_process_memory = """
+The MySQL process memory target includes steady residency. Vary real sort, join, aggregation and report \
+populations. Use measured feedback, since allocator and storage-engine state can persist across fresh \
+sessions."""

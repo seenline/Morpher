@@ -1,0 +1,39 @@
+scope_evidence = """
+No listed group means the optimizer leaves that SQL scope fixed. Groups with zero independent knobs use a \
+coupled scope. All bindings within one controlled side change together; multiple bound columns or repeated \
+CTE/outer predicates are not independent knobs. Normalization records describe structure creation, not \
+current interval endpoints. An equality-derived predicate can express the same population as the original \
+key. Still independently audit SQL equivalence, frozen business policies and real population constraints; \
+this evidence does not waive any business invariant."""
+
+postgres = """
+Review PostgreSQL SQL and PostgreSQL execution semantics ONLY. This run is not MySQL. For PostgreSQL text, \
+LENGTH(text) and CHAR_LENGTH(text) both count characters; OCTET_LENGTH(text) counts bytes. The || operator \
+concatenates text. Do not apply MySQL SQL-mode or byte-length rules to these expressions.
+"""
+
+mysql = """
+Review the actual executable SQL below using MySQL 8.4 semantics. Canonical PostgreSQL SQL and scope locators \
+only describe the controller input. Check the actual MySQL assignment, guard, NULL handling, character \
+lengths and full join keys.
+EXECUTED_MYSQL_SQL="""
+
+evaluation = """
+
+Return ResourceReview with the original business verdict plus purpose_clarity and reference_similarities. \
+Independently judge actual SQL. The design description records structural intent; current scope_plan and SQL \
+give current authorized batch sizes. Legal scope tuning is not a new business promise. source_columns are \
+mandatory dependencies, not a closed reading whitelist. The independent_of_write_population and \
+independent_of_read_population control flags mean independent range tuning, not disjoint physical row sets. \
+Overlap alone is not a correctness violation. Separately enforce any actual frozen invariant that promises \
+unchanged or disjoint rows. Only WHERE BETWEEN bounds are tuned. If SELECT/JSON outputs claim to report \
+R_SCOPE/W_SCOPE endpoints using fixed initial numeric literals, identify this control correctness problem \
+even when the initial literals happen to match. Observed MIN/MAX from the filtered rows is different from the \
+requested bounds and must be labelled accordingly. Do not treat fixed business policy values as adjustable \
+scope metadata. Do not reject a correctly batched aggregate merely because it does not project every primary \
+key. Judge correctness separately from diversity and resource performance. Score the four clarity rubric \
+dimensions 0..1: 0 absent/contradictory, .5 partly clear, 1 explicit and implemented. For EVERY reference ID \
+give business-purpose similarity 0..1 and a concise substantive reason: 1 same entity + outcome + maintenance \
+logic, .5 related entity but different real business outcome, 0 unrelated business purpose. Alias, range or \
+wording changes do not establish business diversity. Do not fabricate reference IDs. SQL diversity is \
+computed separately by Python. These references are for independent evaluation only. REFERENCE_PURPOSES="""

@@ -1,0 +1,3 @@
+SELECT st.s_w_id, COUNT(*) AS sku_count, COUNT(*) FILTER(WHERE st.s_quantity < 60) AS below_reorder_skus, SUM(CASE WHEN st.s_quantity < 60 THEN 60 - st.s_quantity ELSE 0 END) AS total_shortfall_units, ROUND(CAST(AVG(st.s_quantity) AS DECIMAL), 2) AS avg_on_hand, ROUND(CAST(AVG(it.i_price) AS DECIMAL), 2) AS avg_carried_item_price FROM chbenchmark.stock AS st JOIN chbenchmark.item AS it ON it.i_id = st.s_i_id WHERE st.s_w_id BETWEEN 1 AND 22 GROUP BY st.s_w_id ORDER BY below_reorder_skus DESC, st.s_w_id;
+
+UPDATE chbenchmark.stock SET s_quantity = LEAST(s_quantity + 40, 100) WHERE s_w_id BETWEEN 1 AND 5 AND s_quantity < 60;

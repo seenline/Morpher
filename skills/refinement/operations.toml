@@ -1,0 +1,45 @@
+apply_selected_operation = """
+ Apply ONLY the selected structural operation in its selected statement. Preserve all other SQL statements \
+exactly. Preserve business entity, root keys and existing invariants. No dummy work. A permission is not \
+proof of correctness; the new SQL must implement its business purpose and pass independent review. Retain the \
+existing numeric range controls and their bounds. If this operation cannot be justified, report failure \
+instead of adding padding."""
+
+aggregation_add = """
+Add useful aggregate/grouping work."""
+
+aggregation_remove = """
+Remove an explicitly optional aggregate/grouping calculation."""
+
+order_add = """
+Add business-required ranking/output ordering."""
+
+order_remove = """
+Remove an explicitly optional ordering."""
+
+window_add = """
+Add a useful per-entity window calculation."""
+
+window_remove = """
+Remove an optional window calculation."""
+
+distinct_add = """
+Add business-justified duplicate elimination."""
+
+distinct_remove = """
+Remove duplicate elimination only when its absence is permitted."""
+
+filter_add = """
+Add an authorized non-range population filter; source work may shrink."""
+
+filter_remove = """
+Remove an explicitly optional non-range filter; source work may grow."""
+
+permissions = """
+
+Optionally declare structural_permissions: side (read/write), operation, business_reason. For \
+filter_add/filter_remove, target must be the exact optional SQL predicate. Allowed operation names: {names}. \
+Only authorize optional changes that genuinely preserve this business purpose and invariants. Never authorize \
+removing required filters, deduplication, ordering, aggregation or mandatory calculations. An empty list is \
+valid. UPDATE-side aggregation/order/window/distinct edits concern its source query, not arbitrary SET work. \
+No artificial operations just to consume time."""

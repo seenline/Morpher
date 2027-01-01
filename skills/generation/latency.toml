@@ -1,0 +1,108 @@
+proposal = """
+Generate ONE fresh PostgreSQL transaction with a modest, correct business purpose. Choose a suitable \
+structure using numeric history as weak evidence, not a fixed size requirement. Do not retrieve/reuse \
+historical SQL or table/column sets. First state the business purpose and closure, then ordered operations \
+with concise purpose and SQL. Python derives exact physical tables, columns and read/write metadata; do NOT \
+repeat these lists. Do not self-score. Use 2-4 statements, preferably ONE SELECT and ONE UPDATE. No \
+BEGIN/COMMIT. SELECT must be useful diagnostic/analysis of the SAME business entity as UPDATE; UPDATE must \
+make a genuine, justified non-key change. Prefer set-based reconciliation or maintenance over complex \
+lifecycle claims. The report should have substantive business outputs (e.g. per-entity discrepancies, ranked \
+risks or related-source reconciliation), not merely a decorative count accompanying a write. Do not claim \
+read-derived assignments unless SQL implements the derivation. Full composite joins, correct aggregation \
+grain, no invented invariants, no Cartesian products, dummy work, sleeps, duplicate scans, opaque functions, \
+SELECT *, temporary tables or DDL. Schema-qualify physical tables. Use table.column in closure/authority \
+metadata (no schema prefix). Latency means real transaction wall time; read ratio means SELECT execution \
+time, NOT statement count. Design TWO independent workload controls: read-only contextual analysis range, and \
+write batch range. Explain WHY these populations may legitimately differ in the business closure. Never \
+detach mandatory settlement reads from their writes or split linked UPDATE populations. Bind each axis to \
+explicit numeric conjunctive WHERE column BETWEEN literal AND literal on a known integer key, applied BEFORE \
+expensive scanning/joining/aggregation, not LIMIT. All SELECT statements must have the read axis; all linked \
+UPDATE statements must have the write axis and identical bound values. A binding identifies table.column and \
+zero-based statement_index. Use exactly ONE occurrence of each declared column range per statement. The same \
+physical key CAN be used for the two axes on different statements, if semantically independent. Source \
+computation inside an UPDATE should be restricted early to its batch as well, not aggregate an entire \
+unbounded table then filter the output. Choose ranges within sampled domains, leaving expansion and \
+contraction headroom. IMPORTANT: use an INDEXABLE leading primary-key range (schema column order gives PK \
+order), or fix preceding composite-key columns before ranging a later key. A range only on a trailing entity \
+ID across all composite-key partitions may still scan the entire table when narrowed. Choose the scope so \
+work can shrink AND grow, not merely change result row counts. A batch may legitimately span multiple \
+partitions if the contract says so; do not claim an ID is globally unique when it is only unique inside a \
+composite key. All selected write fields, source values and complete target primary keys must appear in SQL. \
+CRITICAL: only SQL contains initial numeric range bounds. In business_intent, operations, closure and \
+invariants call them R_SCOPE and W_SCOPE, whose current bounds are in scope_plan. Do not promise a fixed \
+literal batch or that read is always wider: both are independently authorized adjustable batches. Keep all \
+non-range business guards fixed. The initial workload must plausibly reach the requested seconds at FULL \
+range. A tiny single-partition subset with a rare filter usually cannot consume seconds; use the supplied \
+dataset scale and measured work reference. Prefer meaningful broad analysis and substantial batch \
+maintenance. Do not pin partitions so tightly that the max range still takes milliseconds. Prefer an \
+adjustable leading key across multiple partitions for scalable bulk work, or a demonstrably sufficient \
+high-cardinality indexed entity range. Start each adjustable interval at its sampled minimum unless a \
+business rule genuinely requires another lower bound; preserve available expansion headroom. Performance \
+predictions are hypotheses; Python will measure and tune both ranges. Keep output concise. JSON CONTEXT="""
+
+compact_proposal = """
+Produce ONE fresh PostgreSQL candidate in one JSON object, with case BEFORE transaction. First plan a dynamic \
+business entity, lifecycle transition, complete keys/sources/writes, invariants and scope; declare each \
+ordered operation's purpose and exact physical read/write columns BEFORE writing its SQL. UPDATE reads \
+include predicates, RHS and source joins; its assignment LHS is a write, not automatically a read. SELECT \
+writes nothing. Then implement those operations in transaction.statements in exactly the same order. Return \
+only the compact case and transaction fields; do not repeat schema, history, IDs, targets, closure in \
+transaction, or SQL-derived metadata. Python attaches IDs/targets and the case closure.
+The shape was selected by the LLM upstream. Respect its exact distinct table/column counts; do not resize it. \
+Every selected column must actually be read or written, every table used, and every write performed. Complete \
+composite primary/foreign keys and readable relation edges must connect the business closure. No hardcoded \
+business template. History is numeric structural reference only: never retrieve/reuse historical SQL or \
+complete historical table/column sets.
+FORMAT: case tables are bare lowercase table names; ALL metadata column references, including \
+closure/operations/controls, are table.column, NEVER schema.table.column. Only SQL uses the schema prefix. \
+relation_edges must use exactly {\"from\":\"child.fk\",\"to\":\"parent.pk\",\"type\":\"foreign_key\"} or type=logical. \
+Use ONE pair per edge; a composite key needs separate edges, never comma-joined columns. Endpoints must be \
+selected readable columns and the SQL must implement every edge.
+Prefer a modest coherent business purpose with implementable invariants over an elaborate lifecycle claim. \
+Semantic perfection is not required; latency and read-time ratio are tuned later. Do not promise invariants, \
+idempotency, or lifecycle transitions the chosen operations cannot enforce. Use concise \
+purpose/invariant/explanation text. Declare all predicate, join and RHS reads even when they are not \
+projected in SELECT. Advisory controls may be omitted if not justified.
+Use 2..max_statements SELECT/UPDATE statements, at least one of each; fully schema-qualify physical tables \
+and qualify ambiguous columns. UPDATE requires a restrictive WHERE, non-key assignments and real \
+source/current-value reads. No DDL/DML CTEs, SELECT INTO, opaque UDFs, placeholders, sleep, replay loops, \
+decorative scans or SELECT *. Explicit joins must implement relation_edges.
+Controls are advisory, not proof of attainability. Propose scope_plan lower/upper/column/side/adjustable and \
+workload_controls business_purpose/preserved_invariants/statement_indices (zero based). Use literal \
+conjunctive BETWEEN for executable ranges; use shared_scope for coupled read/write populations. Only assert \
+independence when justified. Never invent available data domains: Python binds supplied real domains and SQL \
+AST; absent controls/domains remain unavailable. Do not self-score or self-approve.
+CONTEXT="""
+
+capacity_planning = """
+
+CAPACITY PLANNING: use the joint read/write seconds, not table count alone. The minimum range unit must be \
+substantially cheaper than its side target; otherwise use a finer high-cardinality entity key with indexed \
+leading keys fixed. For expensive targets, choose enough genuine per-entity computation to retain expansion \
+headroom beyond the target. Do not impose warehouse-wide scans for a short target or tiny pinned partitions \
+for a long target. Nullability and distribution are observed: e.g. IS NULL on a zero-null field will produce \
+empty work. Never choose a restrictive discrepancy guard merely because its business story sounds natural: \
+the dataset may already be reconciled. Prefer a justified non-empty operational update over reconciling an \
+already-correct field; do not invent a mismatch or a source-derived assignment. For each side compare the \
+historical seconds and processed rows with live table cardinality. Updating a small master table (e.g. \
+hundreds of rows with a scalar SET) cannot plausibly consume many seconds merely by changing a tax/fee \
+increment. A multi-second write needs a substantial business batch or genuine set-based source computation. \
+Use real sampled domains, correct schema column names, complete composite joins and keys. History is WEAK \
+performance evidence, not a guarantee on new computation. KEYS ARE SCHEMA FACTS, not a prescribed business \
+workflow. JSON="""
+
+executable_contract = """
+
+EXECUTABLE CONTRACT: keep the contract small and literally true. Only declare entities and source columns \
+present in the SQL, plus their real complete primary keys. A source INNER JOIN updates MATCHING targets only; \
+COALESCE cannot create missing source rows. If unmatched targets must be reset, actually implement \
+target-driven LEFT JOIN semantics; otherwise explicitly declare matched-only maintenance. Prefer the simpler \
+honest purpose. Do not claim causal dependence between the independent read report and write batch. Choose \
+measured numeric control keys and independent early source/target ranges. If a report LEFT JOINs a ranged \
+source to ranged target entities, explicitly bind BOTH existing ranges to the read axis with identical \
+initial bounds for a shared batch; never describe a full report whose aggregates silently cover only a \
+movable subset. Alternatively use a genuinely independent, fully described source without such a coupled \
+range. On validity repair fix the specific defect without gratuitously enlarging the structure. Use modest \
+initial widths with headroom on BOTH sides, guided by historical side times, not a fixed number of \
+warehouses. No artificial delays or meaningless work.
+"""

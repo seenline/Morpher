@@ -1,0 +1,294 @@
+{
+  "history-v2-tpcds-cost_reconciliation-256": [
+    {
+      "statement_index": 0,
+      "between_index": 0,
+      "predicate": "i.i_item_sk BETWEEN 1 AND 256"
+    },
+    {
+      "statement_index": 0,
+      "between_index": 1,
+      "predicate": "ss.ss_item_sk BETWEEN 1 AND 256"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 0,
+      "predicate": "i.i_item_sk BETWEEN 1 AND 256"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 1,
+      "predicate": "ss.ss_item_sk BETWEEN 1 AND 256"
+    }
+  ],
+  "history-v2-tpcds-cost_reconciliation-1024": [
+    {
+      "statement_index": 0,
+      "between_index": 0,
+      "predicate": "i.i_item_sk BETWEEN 1 AND 1024"
+    },
+    {
+      "statement_index": 0,
+      "between_index": 1,
+      "predicate": "ss.ss_item_sk BETWEEN 1 AND 1024"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 0,
+      "predicate": "i.i_item_sk BETWEEN 1 AND 1024"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 1,
+      "predicate": "ss.ss_item_sk BETWEEN 1 AND 1024"
+    }
+  ],
+  "history-v2-tpcds-cost_reconciliation-4096": [
+    {
+      "statement_index": 0,
+      "between_index": 0,
+      "predicate": "i.i_item_sk BETWEEN 1 AND 4096"
+    },
+    {
+      "statement_index": 0,
+      "between_index": 1,
+      "predicate": "ss.ss_item_sk BETWEEN 1 AND 4096"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 0,
+      "predicate": "i.i_item_sk BETWEEN 1 AND 4096"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 1,
+      "predicate": "ss.ss_item_sk BETWEEN 1 AND 4096"
+    }
+  ],
+  "history-v2-tpcds-cost_reconciliation-16384": [
+    {
+      "statement_index": 0,
+      "between_index": 0,
+      "predicate": "i.i_item_sk BETWEEN 1 AND 16384"
+    },
+    {
+      "statement_index": 0,
+      "between_index": 1,
+      "predicate": "ss.ss_item_sk BETWEEN 1 AND 16384"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 0,
+      "predicate": "i.i_item_sk BETWEEN 1 AND 16384"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 1,
+      "predicate": "ss.ss_item_sk BETWEEN 1 AND 16384"
+    }
+  ],
+  "history-v2-tpcds-cost_reconciliation-65536": [
+    {
+      "statement_index": 0,
+      "between_index": 0,
+      "predicate": "i.i_item_sk BETWEEN 1 AND 65536"
+    },
+    {
+      "statement_index": 0,
+      "between_index": 1,
+      "predicate": "ss.ss_item_sk BETWEEN 1 AND 65536"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 0,
+      "predicate": "i.i_item_sk BETWEEN 1 AND 65536"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 1,
+      "predicate": "ss.ss_item_sk BETWEEN 1 AND 65536"
+    }
+  ],
+  "history-v2-tpcds-cost_reconciliation-102000": [
+    {
+      "statement_index": 0,
+      "between_index": 0,
+      "predicate": "i.i_item_sk BETWEEN 1 AND 102000"
+    },
+    {
+      "statement_index": 0,
+      "between_index": 1,
+      "predicate": "ss.ss_item_sk BETWEEN 1 AND 102000"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 0,
+      "predicate": "i.i_item_sk BETWEEN 1 AND 102000"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 1,
+      "predicate": "ss.ss_item_sk BETWEEN 1 AND 102000"
+    }
+  ],
+  "history-v2-tpcds-inventory_pricing-256": [
+    {
+      "statement_index": 0,
+      "between_index": 0,
+      "predicate": "i.i_item_sk BETWEEN 1 AND 256"
+    },
+    {
+      "statement_index": 0,
+      "between_index": 1,
+      "predicate": "inv.inv_item_sk BETWEEN 1 AND 256"
+    },
+    {
+      "statement_index": 0,
+      "between_index": 2,
+      "predicate": "ss.ss_item_sk BETWEEN 1 AND 256"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 0,
+      "predicate": "i.i_item_sk BETWEEN 1 AND 256"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 1,
+      "predicate": "inv.inv_item_sk BETWEEN 1 AND 256"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 2,
+      "predicate": "ss.ss_item_sk BETWEEN 1 AND 256"
+    }
+  ],
+  "history-v2-tpcds-inventory_pricing-1024": [
+    {
+      "statement_index": 0,
+      "between_index": 0,
+      "predicate": "i.i_item_sk BETWEEN 1 AND 1024"
+    },
+    {
+      "statement_index": 0,
+      "between_index": 1,
+      "predicate": "inv.inv_item_sk BETWEEN 1 AND 1024"
+    },
+    {
+      "statement_index": 0,
+      "between_index": 2,
+      "predicate": "ss.ss_item_sk BETWEEN 1 AND 1024"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 0,
+      "predicate": "i.i_item_sk BETWEEN 1 AND 1024"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 1,
+      "predicate": "inv.inv_item_sk BETWEEN 1 AND 1024"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 2,
+      "predicate": "ss.ss_item_sk BETWEEN 1 AND 1024"
+    }
+  ],
+  "history-v2-tpcds-inventory_pricing-4096": [
+    {
+      "statement_index": 0,
+      "between_index": 0,
+      "predicate": "i.i_item_sk BETWEEN 1 AND 4096"
+    },
+    {
+      "statement_index": 0,
+      "between_index": 1,
+      "predicate": "inv.inv_item_sk BETWEEN 1 AND 4096"
+    },
+    {
+      "statement_index": 0,
+      "between_index": 2,
+      "predicate": "ss.ss_item_sk BETWEEN 1 AND 4096"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 0,
+      "predicate": "i.i_item_sk BETWEEN 1 AND 4096"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 1,
+      "predicate": "inv.inv_item_sk BETWEEN 1 AND 4096"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 2,
+      "predicate": "ss.ss_item_sk BETWEEN 1 AND 4096"
+    }
+  ],
+  "history-v2-tpcds-inventory_pricing-16384": [
+    {
+      "statement_index": 0,
+      "between_index": 0,
+      "predicate": "i.i_item_sk BETWEEN 1 AND 16384"
+    },
+    {
+      "statement_index": 0,
+      "between_index": 1,
+      "predicate": "inv.inv_item_sk BETWEEN 1 AND 16384"
+    },
+    {
+      "statement_index": 0,
+      "between_index": 2,
+      "predicate": "ss.ss_item_sk BETWEEN 1 AND 16384"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 0,
+      "predicate": "i.i_item_sk BETWEEN 1 AND 16384"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 1,
+      "predicate": "inv.inv_item_sk BETWEEN 1 AND 16384"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 2,
+      "predicate": "ss.ss_item_sk BETWEEN 1 AND 16384"
+    }
+  ],
+  "history-v2-tpcds-inventory_pricing-65536": [
+    {
+      "statement_index": 0,
+      "between_index": 0,
+      "predicate": "i.i_item_sk BETWEEN 1 AND 65536"
+    },
+    {
+      "statement_index": 0,
+      "between_index": 1,
+      "predicate": "inv.inv_item_sk BETWEEN 1 AND 65536"
+    },
+    {
+      "statement_index": 0,
+      "between_index": 2,
+      "predicate": "ss.ss_item_sk BETWEEN 1 AND 65536"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 0,
+      "predicate": "i.i_item_sk BETWEEN 1 AND 65536"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 1,
+      "predicate": "inv.inv_item_sk BETWEEN 1 AND 65536"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 2,
+      "predicate": "ss.ss_item_sk BETWEEN 1 AND 65536"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+column_semantics = """
+
+CH-benCHmark stock/order-line fields retain their TPC-C business units. In particular,
+stock.s_ytd accumulates ordered QUANTITY, not revenue or payment amounts. A decimal SQL
+type does not change that meaning. order_line.ol_quantity is quantity; ol_amount is money.
+Thus SUM(ol_amount), even renamed total_units or routed through a CTE/derived table, cannot
+be assigned to s_ytd. Trace UPDATE right-hand sides through aliases and aggregates to real
+physical inputs. A generated business contract cannot redefine an established column.
+stock.s_order_cnt counts order-line stock-update events; s_remote_cnt counts remote ones.
+COUNT(DISTINCT (ol_w_id, ol_d_id, ol_o_id)) counts orders, not order-line events: it
+must not redefine s_order_cnt. The order-line identity also includes ol_number;
+the schema does not guarantee one occurrence of an item per order.
+stock.s_quantity is current on-hand quantity, not a sales counter or monetary valuation.
+Quantity changes need an explicit valid business event/policy; existing counters must not
+be incremented merely to manufacture work. Reconciliation needs justified source coverage
+and a clear distinction from historical counters whose initial population is not zero.
+TPC-C initialization loads already-delivered orders while customer.c_delivery_cnt starts at zero;
+the Delivery transaction increments that counter for subsequently processed deliveries. Therefore a
+zero counter next to seeded delivered orders is NOT evidence of drift. Do not reset c_delivery_cnt
+to COUNT(all orders with non-null carrier) without an independently justified counter baseline and
+event boundary. Likewise stock.s_order_cnt/s_remote_cnt/s_ytd start at zero despite seeded order lines;
+the seeded rows must not be reclassified as post-initialization stock-update events. Current-corpus
+aggregates can be reported as diagnostics, but they cannot silently redefine cumulative counters.
+This initialization distinction is specified by TPC-C 5.10 population and Delivery rules and was
+confirmed in this corpus's warehouse-1 audit; it is not permission to fabricate an event cutoff.
+Year-to-date fields cannot be relabeled as lifetime totals in a contract. In particular,
+replacing customer.c_ytd_payment with SUM(history.h_amount) requires a justified matching
+accounting period and source coverage; an unfiltered lifetime sum is not automatically YTD.
+The same coverage issue applies to stock.s_ytd. Absence of an accounting calendar does not
+prove that all recorded rows belong to the counter's intended period. If that evidence is
+unavailable, choose a different justified maintenance outcome rather than inventing it.
+These facts constrain generated business semantics, not SQL shape or resource targets.
+
+For text-marker maintenance, prove suffix preservation and repeat-application behavior for EACH
+marker. Different-length prefixes need their own recognition and substring offsets. For example,
+LEFT(s_data,4) IN ('LOW|','OK|') does not recognize 'OK|note': OK| has length 3, so applying the
+same expression again can produce 'OK|OK|note'. IS DISTINCT FROM does not make a non-idempotent
+assignment idempotent. Test NULL, bare marker, nonempty suffix, each old/new marker transition and
+the column length limit in the review. Do not accept a claim of preserved old suffix or corrected
+stale prefix when the concrete expression keeps prepending the marker.
+"""

@@ -1,0 +1,214 @@
+{
+  "history-v2-hybench-owner_flags-256": [
+    {
+      "statement_index": 0,
+      "between_index": 0,
+      "predicate": "c.custid BETWEEN 1 AND 256"
+    },
+    {
+      "statement_index": 0,
+      "between_index": 1,
+      "predicate": "t.sourceid BETWEEN 1 AND 256"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 0,
+      "predicate": "c.custid BETWEEN 1 AND 256"
+    }
+  ],
+  "history-v2-hybench-owner_flags-4096": [
+    {
+      "statement_index": 0,
+      "between_index": 0,
+      "predicate": "c.custid BETWEEN 1 AND 4096"
+    },
+    {
+      "statement_index": 0,
+      "between_index": 1,
+      "predicate": "t.sourceid BETWEEN 1 AND 4096"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 0,
+      "predicate": "c.custid BETWEEN 1 AND 4096"
+    }
+  ],
+  "history-v2-hybench-owner_flags-65536": [
+    {
+      "statement_index": 0,
+      "between_index": 0,
+      "predicate": "c.custid BETWEEN 1 AND 65536"
+    },
+    {
+      "statement_index": 0,
+      "between_index": 1,
+      "predicate": "t.sourceid BETWEEN 1 AND 65536"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 0,
+      "predicate": "c.custid BETWEEN 1 AND 65536"
+    }
+  ],
+  "history-v2-hybench-owner_flags-262144": [
+    {
+      "statement_index": 0,
+      "between_index": 0,
+      "predicate": "c.custid BETWEEN 1 AND 262144"
+    },
+    {
+      "statement_index": 0,
+      "between_index": 1,
+      "predicate": "t.sourceid BETWEEN 1 AND 262144"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 0,
+      "predicate": "c.custid BETWEEN 1 AND 262144"
+    }
+  ],
+  "history-v2-hybench-owner_flags-1048576": [
+    {
+      "statement_index": 0,
+      "between_index": 0,
+      "predicate": "c.custid BETWEEN 1 AND 1048576"
+    },
+    {
+      "statement_index": 0,
+      "between_index": 1,
+      "predicate": "t.sourceid BETWEEN 1 AND 1048576"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 0,
+      "predicate": "c.custid BETWEEN 1 AND 1048576"
+    }
+  ],
+  "history-v2-hybench-owner_flags-3000000": [
+    {
+      "statement_index": 0,
+      "between_index": 0,
+      "predicate": "c.custid BETWEEN 1 AND 3000000"
+    },
+    {
+      "statement_index": 0,
+      "between_index": 1,
+      "predicate": "t.sourceid BETWEEN 1 AND 3000000"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 0,
+      "predicate": "c.custid BETWEEN 1 AND 3000000"
+    }
+  ],
+  "history-v2-hybench-counterparty_risk-256": [
+    {
+      "statement_index": 0,
+      "between_index": 0,
+      "predicate": "c.custid BETWEEN 1 AND 256"
+    },
+    {
+      "statement_index": 0,
+      "between_index": 1,
+      "predicate": "t.sourceid BETWEEN 1 AND 256"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 0,
+      "predicate": "c.custid BETWEEN 1 AND 256"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 1,
+      "predicate": "t.sourceid BETWEEN 1 AND 256"
+    }
+  ],
+  "history-v2-hybench-counterparty_risk-4096": [
+    {
+      "statement_index": 0,
+      "between_index": 0,
+      "predicate": "c.custid BETWEEN 1 AND 4096"
+    },
+    {
+      "statement_index": 0,
+      "between_index": 1,
+      "predicate": "t.sourceid BETWEEN 1 AND 4096"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 0,
+      "predicate": "c.custid BETWEEN 1 AND 4096"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 1,
+      "predicate": "t.sourceid BETWEEN 1 AND 4096"
+    }
+  ],
+  "history-v2-hybench-counterparty_risk-65536": [
+    {
+      "statement_index": 0,
+      "between_index": 0,
+      "predicate": "c.custid BETWEEN 1 AND 65536"
+    },
+    {
+      "statement_index": 0,
+      "between_index": 1,
+      "predicate": "t.sourceid BETWEEN 1 AND 65536"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 0,
+      "predicate": "c.custid BETWEEN 1 AND 65536"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 1,
+      "predicate": "t.sourceid BETWEEN 1 AND 65536"
+    }
+  ],
+  "history-v2-hybench-counterparty_risk-262144": [
+    {
+      "statement_index": 0,
+      "between_index": 0,
+      "predicate": "c.custid BETWEEN 1 AND 262144"
+    },
+    {
+      "statement_index": 0,
+      "between_index": 1,
+      "predicate": "t.sourceid BETWEEN 1 AND 262144"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 0,
+      "predicate": "c.custid BETWEEN 1 AND 262144"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 1,
+      "predicate": "t.sourceid BETWEEN 1 AND 262144"
+    }
+  ],
+  "history-v2-hybench-counterparty_risk-1048576": [
+    {
+      "statement_index": 0,
+      "between_index": 0,
+      "predicate": "c.custid BETWEEN 1 AND 1048576"
+    },
+    {
+      "statement_index": 0,
+      "between_index": 1,
+      "predicate": "t.sourceid BETWEEN 1 AND 1048576"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 0,
+      "predicate": "c.custid BETWEEN 1 AND 1048576"
+    },
+    {
+      "statement_index": 1,
+      "between_index": 1,
+      "predicate": "t.sourceid BETWEEN 1 AND 1048576"
+    }
+  ]
+}
